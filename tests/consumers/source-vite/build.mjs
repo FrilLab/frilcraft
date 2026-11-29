@@ -58,12 +58,11 @@ try {
 import { EnvelopeReveal } from "./components/envelope-reveal/index";
 import "./components/wedding-journey/wedding-journey.css";
 import { WeddingJourney } from "./components/wedding-journey/index";
-import { weddingJourneyArtwork } from "./components/wedding-journey/WeddingJourneyArtwork";
 import "./consumer.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Consumer root was not found.");
-createRoot(root).render(<><EnvelopeReveal title="Source consumer validation" /><WeddingJourney names="Copied source validation" locale="en" artwork={weddingJourneyArtwork} /></>);
+createRoot(root).render(<><EnvelopeReveal title="Source consumer validation" /><WeddingJourney names="Copied source validation" locale="en" /></>);
 `);
   await writeFile(join(isolatedApplication, "src/consumer.css"), `@import "tailwindcss";
 

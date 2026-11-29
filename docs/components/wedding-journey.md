@@ -42,12 +42,11 @@ export default defineConfig({ plugins: [tailwindcss()] });
 @source "./components/wedding-journey";
 ```
 
-Import the stylesheet once and use the component with the generated artwork module:
+Import the stylesheet once and use the component; the copied-source entry includes its artwork:
 
 ```tsx
 import "./components/wedding-journey/wedding-journey.css";
 import { WeddingJourney } from "./components/wedding-journey";
-import { weddingJourneyArtwork } from "./components/wedding-journey/WeddingJourneyArtwork";
 
 export function Invitation() {
   return (
@@ -62,7 +61,6 @@ export function Invitation() {
       mapHref="#event-venues"
       rsvpHref="#event-rsvp"
       galleryHref="#event-gallery"
-      artwork={weddingJourneyArtwork}
     />
   );
 }
@@ -93,4 +91,4 @@ import { WeddingJourney } from "@frillab/interactive/wedding-journey";
 
 ## Source and verification
 
-The component and CSS are read from their canonical package paths. Artwork is embedded into `WeddingJourneyArtwork.ts` only in the lazily loaded source panel; the Playground preview loads its static images from `apps/playground/public/wedding-journey/`. The Registry Manifest v1 lists the component, stylesheet, artwork module, and license for FrilAdd. The isolated source consumer typechecks and builds copied files without importing `@frillab/interactive`.
+The component and CSS are read from their canonical package paths. The built workspace package includes the five WebP artwork files and uses those bundled assets as its defaults. The copied-source entry uses the embedded `WeddingJourneyArtwork.ts` module; the Playground preview loads static images from `apps/playground/public/wedding-journey/`. The Registry Manifest v1 lists the component, stylesheet, artwork module, and license for FrilAdd. The isolated source consumer typechecks and builds copied files without importing `@frillab/interactive`.

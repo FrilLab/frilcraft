@@ -12,14 +12,6 @@ export type WeddingJourneyArtwork = {
   foreground: string;
 };
 
-export const DEFAULT_WEDDING_JOURNEY_ARTWORK: WeddingJourneyArtwork = {
-  landscape: "/wedding-journey/garden-landscape.webp",
-  portrait: "/wedding-journey/garden-portrait.webp",
-  guestWalkCycle: "/wedding-journey/guest-walk-cycle.webp",
-  couple: "/wedding-journey/couple.webp",
-  foreground: "/wedding-journey/foreground-blooms.webp",
-};
-
 export interface WeddingJourneyProps {
   /** Display names already approved for the public invitation. */
   names?: string;
@@ -246,7 +238,7 @@ export function WeddingJourney({
   preview = false,
   id = "wedding-journey",
 }: WeddingJourneyProps) {
-  const assets = { ...DEFAULT_WEDDING_JOURNEY_ARTWORK, ...artwork };
+  const assets = artwork ?? {};
   const stageRef = useRef<HTMLElement>(null);
   const invitationRef = useRef<HTMLElement>(null);
   const reopenRef = useRef<HTMLButtonElement>(null);

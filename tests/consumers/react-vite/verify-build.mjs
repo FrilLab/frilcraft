@@ -33,6 +33,10 @@ assert.match(libraryJavaScript, /from\s+["']cn["']/, "Library output should use 
 assert.doesNotMatch(libraryJavaScript, /(?:from\s*|import\s*\()\s*["'](?:three(?:\.js)?|@react-three\/(?:fiber|drei))["']/i, "DOM library output must not import a 3D runtime.");
 assert.match(weddingJourneyJavaScript, /from\s+["']react["']/, "Wedding Journey library output should use the React peer dependency.");
 assert.doesNotMatch(weddingJourneyJavaScript, /(?:from\s*|import\s*\()\s*["'](?:three(?:\.js)?|@react-three\/(?:fiber|drei))["']/i, "Wedding Journey output must not import a 3D runtime.");
+const packageArtworkFiles = (await readdir(fileURLToPath(packageOutput))).filter((file) => file.endsWith(".webp"));
+assert.equal(packageArtworkFiles.length, 5, "The package should emit all bundled Wedding Journey artwork assets.");
+assert.match(weddingJourneyJavaScript, /garden-landscape\.webp/, "Workspace package defaults should reference their bundled landscape asset.");
+assert.equal(files.filter((file) => file.endsWith(".webp")).length, 5, "The independent package consumer should receive all bundled Wedding Journey artwork assets.");
 assert.ok(await readdir(fileURLToPath(packageOutput)).then((names) => names.includes("wedding-journey.js")), "Package build should emit Wedding Journey's entry.");
 const declarations = await readFile(fileURLToPath(declarationFile), "utf8");
 const declarationBarrel = await readFile(new URL("types/components/envelope-reveal/index.d.ts", packageOutput), "utf8");

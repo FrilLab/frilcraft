@@ -11,7 +11,8 @@
     "src/components/envelope-reveal/index.ts",
     "src/components/envelope-reveal/EnvelopeReveal.tsx",
     "src/components/wedding-journey/index.ts",
-    "src/components/wedding-journey/WeddingJourney.tsx"
+    "src/components/wedding-journey/WeddingJourney.tsx",
+    "src/components/wedding-journey/package-entry.tsx"
   ],
   "exclude": [
     "**/*.test.ts",

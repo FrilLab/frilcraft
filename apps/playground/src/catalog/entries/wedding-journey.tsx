@@ -50,10 +50,8 @@ export const componentDetail = registerComponent<WeddingJourneyPlaygroundProps>(
   componentName: "WeddingJourney",
   workspaceImportPath: "@frillab/interactive/wedding-journey",
   workspaceCssImportPath: "@frillab/interactive/wedding-journey.css",
-  sourceImportPath: "./WeddingJourney",
+  sourceImportPath: "./index",
   sourceCssImportPath: "./wedding-journey.css",
-  sourceUsageImports: ['import { weddingJourneyArtwork } from "./WeddingJourneyArtwork";'],
-  sourceUsageProps: [{ name: "artwork", value: "weddingJourneyArtwork" }],
   Preview: WeddingJourneyPreview,
   defaultProps,
   controls: [
@@ -68,7 +66,7 @@ export const componentDetail = registerComponent<WeddingJourneyPlaygroundProps>(
   sourceFiles: [],
   sourceFileCount: 5,
   loadSourceFiles: () => import("./wedding-journey-source.js").then((module) => module.weddingJourneySourceFiles),
-  sourceInstructions: "Copy all five files into src/components/wedding-journey/. Import wedding-journey.css from your application once, and add @source \"./components/wedding-journey\"; to the application CSS entry so Tailwind can scan the component. The generated local usage imports the bundled WeddingJourneyArtwork.ts asset module. Requires React 19 and Tailwind CSS v4 with @tailwindcss/vite; FrilAdd copies source files but does not install dependencies or configure Tailwind.",
+  sourceInstructions: "Copy all five files into src/components/wedding-journey/. Import wedding-journey.css from your application once, and add @source \"./components/wedding-journey\"; to the application CSS entry so Tailwind can scan the component. The local index bundles the artwork as data URLs for copied-source use. Requires React 19 and Tailwind CSS v4 with @tailwindcss/vite; FrilAdd copies source files but does not install dependencies or configure Tailwind.",
   previewHint: "Follow the garden path with the arrow keys or tap a point; use Skip to see the invitation now.",
   previewFeatures: ["Touch and keyboard controls", "Reduced motion", "Invitation fallback"],
 });

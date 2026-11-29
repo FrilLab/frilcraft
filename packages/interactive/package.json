@@ -17,8 +17,8 @@
       "default": "./dist/envelope-reveal.js"
     },
     "./wedding-journey": {
-      "development": "./src/components/wedding-journey/index.ts",
-      "types": "./dist/types/components/wedding-journey/index.d.ts",
+      "development": "./src/components/wedding-journey/package-entry.tsx",
+      "types": "./dist/types/components/wedding-journey/package-entry.d.ts",
       "import": "./dist/wedding-journey.js",
       "default": "./dist/wedding-journey.js"
     },
