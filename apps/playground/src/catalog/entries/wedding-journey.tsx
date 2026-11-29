@@ -38,12 +38,12 @@ function WeddingJourneyPreview(props: WeddingJourneyPlaygroundProps) {
 
 const defaultProps: WeddingJourneyPlaygroundProps = {
   names: "Jisoo & Minseo",
-  invitationTitle: "A garden wedding",
+  invitationTitle: "Wedding Invitation",
   startsAt: "2027-05-16T05:00:00.000Z",
   timezone: "Asia/Seoul",
   venueName: "The Garden Hall",
   venueAddress: "Seoul, Korea",
-  locale: "ko",
+  locale: "en",
 };
 
 export const componentDetail = registerComponent<WeddingJourneyPlaygroundProps>({

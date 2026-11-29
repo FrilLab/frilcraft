@@ -195,11 +195,20 @@ function formatEventDate(value: string | null | undefined, locale: WeddingJourne
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
   try {
-    return new Intl.DateTimeFormat(locale === "ko" ? "ko-KR" : "en-US", {
+    const formatter = new Intl.DateTimeFormat(locale === "ko" ? "ko-KR" : "en-US", {
       timeZone: timezone,
       dateStyle: "long",
       timeStyle: "short",
-    }).format(date);
+    });
+    if (locale === "ko") {
+      return formatter.formatToParts(date).map(({ type, value }) => {
+        if (type !== "dayPeriod") return value;
+        if (value === "AM") return "오전";
+        if (value === "PM") return "오후";
+        return value;
+      }).join("");
+    }
+    return formatter.format(date);
   } catch {
     return null;
   }

@@ -30,7 +30,7 @@
         {
           "source": "packages/interactive/src/components/wedding-journey/WeddingJourney.tsx",
           "target": "src/components/wedding-journey/WeddingJourney.tsx",
-          "sha256": "defc648e86be7186fd5b5d92e8911d6ca4a6611f48aad10f7b515d4781ac17a8"
+          "sha256": "5ae69973cb4cab92fc04d99c8e7f85002f9efb6859649faae9e477b98dc62245"
         },
         {
           "source": "packages/interactive/src/components/wedding-journey/index.ts",
@@ -40,7 +40,7 @@
         {
           "source": "packages/interactive/src/components/wedding-journey/wedding-journey.css",
           "target": "src/components/wedding-journey/wedding-journey.css",
-          "sha256": "1ccdaa0e663644ee9c18a0933695672bf7af9e71c73f07a8466992070f6a3b79"
+          "sha256": "dae9b8242d2b0730aac9c86247ddabc33e135a30f70bd6ba63f39e1fc72a2948"
         },
         {
           "source": "packages/interactive/src/components/wedding-journey/WeddingJourneyArtwork.ts",
