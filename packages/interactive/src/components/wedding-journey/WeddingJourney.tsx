@@ -437,6 +437,7 @@ export function WeddingJourney({
   };
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
+    if (!canExplore) return;
     const element = event.target;
     if (element instanceof Element && element.closest("a, button")) return;
     if (event.pointerType !== "mouse") event.preventDefault();

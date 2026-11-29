@@ -16,6 +16,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.fc-wedding-journey[data-phase="arrived"] {
+  touch-action: pan-y;
+}
+
 .fc-wedding-journey:focus-visible {
   outline: 2px solid #fffaf1;
   outline-offset: -5px;

@@ -49,6 +49,7 @@ describe("WeddingJourney", () => {
     expect(screen.getByRole("link", { name: /참석 여부/ })).toHaveAttribute("href", "#event-rsvp");
     expect(screen.getByRole("link", { name: /장소 안내/ })).toHaveAttribute("href", "#event-venues");
     expect(screen.getByRole("link", { name: /사진 보기/ })).toHaveAttribute("href", "#event-gallery");
+    expect(fireEvent.pointerDown(container.querySelector("section")!, { pointerType: "touch", pointerId: 9 })).toBe(true);
 
     await user.click(screen.getByRole("button", { name: "초대장을 접고 정원으로 돌아가기" }));
     expect(screen.getByRole("button", { name: "초대장 펼쳐 보기" })).toHaveFocus();
