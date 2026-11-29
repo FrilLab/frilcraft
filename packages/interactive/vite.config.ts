@@ -1,11 +1,15 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  base: "./",
   build: {
     lib: {
-      entry: "src/components/envelope-reveal/index.ts",
+      entry: {
+        "envelope-reveal": "src/components/envelope-reveal/index.ts",
+        "wedding-journey": "src/components/wedding-journey/package-entry.tsx",
+      },
       formats: ["es"],
-      fileName: "envelope-reveal",
+      fileName: (_format, entryName) => `${entryName}.js`,
     },
     rollupOptions: {
       external: ["react", "react/jsx-runtime", "cn"],
