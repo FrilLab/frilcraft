@@ -9,7 +9,7 @@
         {
           "source": "packages/frilcraft/src/motion/Animate.tsx",
           "target": "src/components/animate/Animate.tsx",
-          "sha256": "fa87fd7fdde1bae382c17578661d767a0b1ce2590daedd2714476decb3952122"
+          "sha256": "857af58847c7ee9bd4540e216cc4ed5002669d6b64c61b3e8fdcbe4bd92c27ab"
         },
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
@@ -45,7 +45,7 @@
         {
           "source": "packages/frilcraft/src/motion/Animate.tsx",
           "target": "src/components/stagger/Animate.tsx",
-          "sha256": "fa87fd7fdde1bae382c17578661d767a0b1ce2590daedd2714476decb3952122"
+          "sha256": "857af58847c7ee9bd4540e216cc4ed5002669d6b64c61b3e8fdcbe4bd92c27ab"
         },
         {
           "source": "packages/frilcraft/src/motion/timing.ts",

@@ -63,8 +63,9 @@ export function Animate({
 
   return (
     <Element
-      // Content that has faded out must not stay clickable or focusable.
-      inert={position === undefined && !show && (type === "fade" || fade)}
+      // Faded content must not stay clickable or focusable. By state it leaves reach as
+      // soon as it starts to hide; on a timeline, whenever it is fully transparent.
+      inert={position === undefined ? !show && motion.opacity !== undefined : motion.opacity === 0}
       {...props}
       ref={ref}
       data-component="animate"

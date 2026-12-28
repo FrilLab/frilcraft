@@ -69,7 +69,7 @@ See the [Motion guide](../motion.md) for timelines, video frames, and easing.
 
 ## Accessibility and lifecycle
 
-- Content that has faded out is `inert`, so it cannot receive focus or clicks. It keeps its space in the layout. Move focus yourself if the hidden content had it.
+- Content that has faded out is `inert`, so it cannot receive focus or clicks. With `show`, this starts as soon as it begins to hide. With `time` or `progress`, it applies while the content is fully transparent, including during `delay`. It keeps its space in the layout. Move focus yourself if the hidden content had it.
 - With reduced motion, state changes have no transition.
 - State changes use CSS transitions and create no timers. A change during a transition continues from the current position.
 - With `appear`, server HTML holds the hidden starting state until React loads. Set `appear={false}` for content that must be visible without JavaScript.

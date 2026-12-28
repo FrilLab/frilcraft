@@ -65,6 +65,21 @@ describe("Animate", () => {
     expect(item("A")).not.toHaveAttribute("inert");
   });
 
+  it("takes fully transparent timeline content out of reach", () => {
+    const button = <button type="button">Save</button>;
+    const inert = () => screen.getByText("Save").closest("[inert]") !== null;
+    const { rerender } = render(<Animate progress={0}>{button}</Animate>);
+    expect(inert()).toBe(true);
+    rerender(<Animate progress={0.1}>{button}</Animate>);
+    expect(inert()).toBe(false);
+    rerender(<Animate delay={200} time={100}>{button}</Animate>);
+    expect(inert()).toBe(true);
+    rerender(<Animate delay={200} time={300}>{button}</Animate>);
+    expect(inert()).toBe(false);
+    rerender(<Animate type="slide" fade={false} progress={0}>{button}</Animate>);
+    expect(inert()).toBe(false);
+  });
+
   it("renders a video frame the same way in any order", () => {
     const frame = (index: number) => renderToStaticMarkup(
       <Stagger as="ul" itemAs="li" type="slide" time={frameToTime(index, 30)}>{["A", "B", "C"].map((name) => <b key={name}>{name}</b>)}</Stagger>,
@@ -104,6 +119,7 @@ describe("Stagger", () => {
     expect(opacities()).toEqual([0, 0, 0]);
     rerender(at(0.5));
     expect(opacities()).toEqual([1, 0.5, 0]);
+    expect(screen.getAllByText(/^[ABC]$/).map((element) => element.hasAttribute("inert"))).toEqual([false, false, true]);
     rerender(at(1));
     expect(opacities()).toEqual([1, 1, 1]);
   });
