@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import { BalanceScale } from "frilcraft/interactive/balance-scale";
 import { EnvelopeReveal } from "frilcraft/interactive/envelope-reveal";
 import { FlipCard } from "frilcraft/interactive/flip-card";
 import { ImageCompare } from "frilcraft/interactive/image-compare";
@@ -24,5 +25,6 @@ createRoot(root).render(
       afterAlt="After sample"
     />
     <FlipCard front="Front side" back="Back side" />
+    <BalanceScale left="Left side" right="Right side" leftWeight={2} />
   </main>,
 );

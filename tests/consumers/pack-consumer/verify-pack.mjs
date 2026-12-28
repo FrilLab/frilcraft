@@ -71,10 +71,12 @@ try {
     "package/dist/interactive/wedding-journey.js",
     "package/dist/interactive/image-compare.js",
     "package/dist/interactive/flip-card.js",
+    "package/dist/interactive/balance-scale.js",
     "package/dist/interactive/envelope-reveal.css",
     "package/dist/interactive/wedding-journey.css",
     "package/dist/interactive/image-compare.css",
     "package/dist/interactive/flip-card.css",
+    "package/dist/interactive/balance-scale.css",
     "package/dist/types/index.d.ts",
     "package/dist/types/interactive/index.d.ts",
   ]) {
@@ -148,7 +150,7 @@ try {
 <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>`);
   await mkdir(join(consumerRoot, "src"), { recursive: true });
   await writeFile(join(consumerRoot, "src/main.tsx"), `import { createRoot } from "react-dom/client";
-import { EnvelopeReveal, FlipCard, ImageCompare, WeddingJourney } from "frilcraft/interactive";
+import { BalanceScale, EnvelopeReveal, FlipCard, ImageCompare, WeddingJourney } from "frilcraft/interactive";
 import "frilcraft/interactive.css";
 
 const root = document.getElementById("root");
@@ -159,6 +161,7 @@ createRoot(root).render(
     <WeddingJourney names="Pack Couple" locale="en" preview />
     <ImageCompare before="/before.png" after="/after.png" beforeAlt="Before" afterAlt="After" />
     <FlipCard front="Pack Front" back="Pack Back" />
+    <BalanceScale left="Pack Left" right="Pack Right" rightWeight={2} />
   </main>,
 );
 `);
@@ -184,6 +187,7 @@ createRoot(root).render(
   assert.match(noTailwindCss, /:where\(\[data-component=envelope-reveal\]/, "Distributed CSS must style Envelope Reveal without Tailwind.");
   assert.match(noTailwindCss, /:where\(\[data-component=image-compare\]/, "Distributed CSS must style Image Compare without Tailwind.");
   assert.match(noTailwindCss, /:where\(\[data-component=flip-card\]/, "Distributed CSS must style Flip Card without Tailwind.");
+  assert.match(noTailwindCss, /:where\(\[data-component=balance-scale\]/, "Distributed CSS must style Balance Scale without Tailwind.");
   assert.match(noTailwindCss, /\.fc-wedding-journey/, "Distributed CSS must style Wedding Journey without Tailwind.");
   assert.doesNotMatch(noTailwindCss, /html,:host\{line-height/, "Distributed CSS must not leak Tailwind preflight onto the host page.");
   assert.equal(noTailwindAssets.filter((name) => name.endsWith(".webp")).length, 5, "No-Tailwind consumer should emit all 5 Wedding Journey WebP assets.");
@@ -254,6 +258,7 @@ createRoot(document.getElementById("root")!).render(<EnvelopeReveal title="Subpa
   await writeFile(join(nextjsRoot, "app/page.tsx"), `// Server Component page (no "use client") importing client-boundary components.
 import { EnvelopeReveal } from "frilcraft";
 import { FlipCard } from "frilcraft/interactive";
+import { BalanceScale } from "frilcraft/interactive/balance-scale";
 import { ImageCompare } from "frilcraft/interactive/image-compare";
 import { WeddingJourney } from "frilcraft/interactive/wedding-journey";
 import "frilcraft/interactive.css";
@@ -263,6 +268,7 @@ export default async function Page() {
     <main>
       <EnvelopeReveal title="Next.js Server Component" />
       <FlipCard front="Server rendered front" back="Server rendered back" />
+      <BalanceScale left="Server left" right="Server right" />
       <ImageCompare before="/a.webp" after="/b.webp" />
       <WeddingJourney names="Next Couple" locale="en" />
     </main>

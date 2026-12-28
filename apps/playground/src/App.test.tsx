@@ -44,8 +44,8 @@ describe("gallery", () => {
     const loads = componentCatalog.map((entry) => vi.spyOn(entry, "load"));
     openRoute("/");
 
-    expect(cardNames()).toEqual(["Envelope Reveal", "Wedding Journey", "Image Compare", "Flip Card"]);
-    expect(screen.getByRole("status")).toHaveTextContent("4 components");
+    expect(cardNames()).toEqual(["Envelope Reveal", "Wedding Journey", "Image Compare", "Flip Card", "Balance Scale"]);
+    expect(screen.getByRole("status")).toHaveTextContent("5 components");
     await userEvent.setup().type(screen.getByRole("searchbox", { name: "Find a component" }), "DRAG");
     expect(cardNames()).toEqual(["Image Compare"]);
     expect(window.location.search).toBe("?q=DRAG");
@@ -67,7 +67,7 @@ describe("gallery", () => {
     await user.type(screen.getByRole("searchbox"), "no such component");
     expect(screen.getByRole("heading", { name: "No components found" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Clear filters" }));
-    expect(cardNames()).toHaveLength(4);
+    expect(cardNames()).toHaveLength(5);
     expect(window.location.search).toBe("");
     expect(screen.queryByRole("button", { name: "Clear filters" })).not.toBeInTheDocument();
   });

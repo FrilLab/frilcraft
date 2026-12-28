@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration of a scale tipping to one side">
+  <rect width="640" height="400" fill="#ededed"/>
+  <path d="M320 104V324M262 326H378" stroke="#171717" stroke-width="10" stroke-linecap="round"/>
+  <path d="M180 132 460 76" stroke="#171717" stroke-width="8" stroke-linecap="round"/>
+  <path d="M180 132 112 246M180 132 248 246M460 76 392 190M460 76 528 190" stroke="#a3a3a3" stroke-width="3"/>
+  <path d="M100 246H260C250 276 110 276 100 246ZM380 190H540C530 220 390 220 380 190Z" fill="#171717"/>
+  <circle cx="156" cy="222" r="24" fill="#fff" stroke="#d4d4d4" stroke-width="2"/><circle cx="206" cy="222" r="24" fill="#a3a3a3"/>
+  <circle cx="460" cy="166" r="24" fill="#fff" stroke="#d4d4d4" stroke-width="2"/>
+  <circle cx="320" cy="104" r="11" fill="#fff" stroke="#171717" stroke-width="6"/>
+</svg>

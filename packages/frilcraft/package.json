@@ -80,6 +80,15 @@
       "types": "./dist/css.d.ts",
       "default": "./dist/interactive/flip-card.css"
     },
+    "./interactive/balance-scale": {
+      "@frilcraft/source": "./src/interactive/balance-scale/index.ts",
+      "types": "./dist/types/interactive/balance-scale/index.d.ts",
+      "default": "./dist/interactive/balance-scale.js"
+    },
+    "./interactive/balance-scale.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/balance-scale.css"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

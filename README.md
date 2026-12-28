@@ -25,6 +25,7 @@ FrilCraft is an interactive React 19 component library (`frilcraft`) authored in
 | **Wedding Journey** | `frilcraft/interactive/wedding-journey` | Interaction | Namespaced CSS + bundled artwork | [Wedding Journey](docs/components/wedding-journey.md) |
 | **Image Compare** | `frilcraft/interactive/image-compare` | Gallery | Tailwind CSS v4 (or scoped CSS) | [Image Compare](docs/components/image-compare.md) |
 | **Flip Card** | `frilcraft/interactive/flip-card` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Flip Card](docs/components/flip-card.md) |
+| **Balance Scale** | `frilcraft/interactive/balance-scale` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Balance Scale](docs/components/balance-scale.md) |
 
 ## Installation
 
@@ -45,6 +46,7 @@ npx --yes friladd@latest add envelope-reveal
 npx --yes friladd@latest add wedding-journey
 npx --yes friladd@latest add image-compare
 npx --yes friladd@latest add flip-card
+npx --yes friladd@latest add balance-scale
 ```
 
 If you registered the alias without `--default`, use the qualified name (for example `npx --yes friladd@latest add frilcraft/envelope-reveal`). See [FrilAdd installation options](docs/friladd-integration.md) for project-local registration and pinned commit URLs.
@@ -81,7 +83,7 @@ export function Invitation() {
 Module-level (`frilcraft/interactive`) and root (`frilcraft`) imports are also exported for multi-component convenience:
 
 ```tsx
-import { EnvelopeReveal, FlipCard, ImageCompare, WeddingJourney } from "frilcraft/interactive";
+import { BalanceScale, EnvelopeReveal, FlipCard, ImageCompare, WeddingJourney } from "frilcraft/interactive";
 import "frilcraft/interactive.css";
 ```
 
@@ -89,7 +91,7 @@ import "frilcraft/interactive.css";
 
 ### Copied source or FrilAdd (Tailwind CSS v4)
 
-`EnvelopeReveal`, `ImageCompare`, and `FlipCard` use static Tailwind CSS v4 utilities and `cn`:
+`EnvelopeReveal`, `ImageCompare`, `FlipCard`, and `BalanceScale` use static Tailwind CSS v4 utilities and `cn`:
 
 ```bash
 npm install cn
@@ -103,13 +105,14 @@ Configure `@tailwindcss/vite` in `vite.config.ts` and include each copied compon
 @source "./components/envelope-reveal";
 @source "./components/image-compare";
 @source "./components/flip-card";
+@source "./components/balance-scale";
 ```
 
 `WeddingJourney` is authored in namespaced CSS (`wedding-journey.css`) and embeds its illustration data in `WeddingJourneyArtwork.ts`. It requires React 19 and importing `./components/wedding-journey/wedding-journey.css`, and does not require Tailwind CSS or `cn`.
 
 ### Built `frilcraft` package (with or without Tailwind)
 
-- **Projects without Tailwind CSS:** Import the component's scoped stylesheet (`frilcraft/interactive/envelope-reveal.css`, `frilcraft/interactive/image-compare.css`, `frilcraft/interactive/flip-card.css`, `frilcraft/interactive/wedding-journey.css`), the interactive module stylesheet (`frilcraft/interactive.css`), or the root stylesheet (`frilcraft/styles.css`). Every Tailwind-compiled stylesheet is scoped to its `[data-component="<id>"]` root without preflight resets, so it will not alter host page styles.
+- **Projects without Tailwind CSS:** Import the component's scoped stylesheet (`frilcraft/interactive/envelope-reveal.css`, `frilcraft/interactive/image-compare.css`, `frilcraft/interactive/flip-card.css`, `frilcraft/interactive/balance-scale.css`, `frilcraft/interactive/wedding-journey.css`), the interactive module stylesheet (`frilcraft/interactive.css`), or the root stylesheet (`frilcraft/styles.css`). Every Tailwind-compiled stylesheet is scoped to its `[data-component="<id>"]` root without preflight resets, so it will not alter host page styles.
 - **Projects with Tailwind CSS v4:** Either import the component stylesheet above or scan `frilcraft/dist` with `@source` in your application CSS (Wedding Journey still requires `frilcraft/interactive/wedding-journey.css`).
 
 ## Repository structure

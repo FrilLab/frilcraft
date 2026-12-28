@@ -100,6 +100,27 @@
           "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
         }
       ]
+    },
+    {
+      "name": "balance-scale",
+      "description": "A React scale that tips toward the heavier of two sides, styled with Tailwind CSS v4.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/balance-scale/BalanceScale.tsx",
+          "target": "src/components/balance-scale/BalanceScale.tsx",
+          "sha256": "90d0f902806f0f88cd29da1602f300248133112bdf37e9c11f4a3aae249e07b5"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/balance-scale/index.ts",
+          "target": "src/components/balance-scale/index.ts",
+          "sha256": "27821ef691ea771e9079348294450e72776372a15d01eab979a95fe8a50977a4"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/balance-scale/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
     }
   ]
 }

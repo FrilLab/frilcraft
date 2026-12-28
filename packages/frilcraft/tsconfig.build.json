@@ -13,7 +13,8 @@
     "src/interactive/envelope-reveal/index.ts",
     "src/interactive/wedding-journey/package-entry.tsx",
     "src/interactive/image-compare/index.ts",
-    "src/interactive/flip-card/index.ts"
+    "src/interactive/flip-card/index.ts",
+    "src/interactive/balance-scale/index.ts"
   ],
   "exclude": [
     "**/*.test.ts",

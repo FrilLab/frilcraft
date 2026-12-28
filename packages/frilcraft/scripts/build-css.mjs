@@ -18,6 +18,7 @@ const tailwindComponents = {
   "envelope-reveal": "EnvelopeReveal.tsx",
   "image-compare": "ImageCompare.tsx",
   "flip-card": "FlipCard.tsx",
+  "balance-scale": "BalanceScale.tsx",
 };
 const pseudoElement = /::?(?:before|after)$/;
 

@@ -16,6 +16,7 @@ const implementationMarkers = {
   "wedding-journey": "fc-wedding-journey__world",
   "image-compare": "--fc-image-compare-position",
   "flip-card": "data-face",
+  "balance-scale": "--fc-balance-scale-tilt",
 };
 const maxInitialGzip = 130_000;
 
