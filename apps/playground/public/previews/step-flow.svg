@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration of a connected three-step flow">
+  <rect width="640" height="400" fill="#ededed"/>
+  <rect x="170" y="54" width="300" height="72" rx="14" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>
+  <circle cx="206" cy="90" r="14" fill="#0284c7"/>
+  <path d="M200 90l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M236 82h148M236 100h108" stroke="#171717" stroke-width="8" stroke-linecap="round"/>
+  <path d="M320 126v38" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M313 156l7 8 7-8" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="170" y="166" width="300" height="72" rx="14" fill="#171717" stroke="#0284c7" stroke-width="2.5"/>
+  <circle cx="206" cy="202" r="14" fill="#0284c7"/>
+  <path d="M236 194h156M236 212h116" stroke="#e5e5e5" stroke-width="8" stroke-linecap="round"/>
+  <path d="M320 238v38" stroke="#a3a3a3" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <path d="M313 268l7 8 7-8" fill="none" stroke="#a3a3a3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="170" y="278" width="300" height="72" rx="14" fill="#f7f7f7" stroke="#d4d4d4" stroke-width="2"/>
+  <circle cx="206" cy="314" r="14" fill="#e5e5e5"/>
+  <path d="M236 306h136M236 324h92" stroke="#a3a3a3" stroke-width="8" stroke-linecap="round"/>
+</svg>

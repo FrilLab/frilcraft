@@ -100,6 +100,27 @@
           "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
         }
       ]
+    },
+    {
+      "name": "step-flow",
+      "description": "An accessible interactive multi-step React flow with animated SVG connectors, styled with Tailwind CSS v4.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/step-flow/StepFlow.tsx",
+          "target": "src/components/step-flow/StepFlow.tsx",
+          "sha256": "104660a71d43e416c9ee5f613545597429297f63eda09c9a6ada328fe570ec44"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/step-flow/index.ts",
+          "target": "src/components/step-flow/index.ts",
+          "sha256": "a95fd4174ce27b69cbfb6324eac4eea9ed986ebae225aaba183cc0816b1eb934"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/step-flow/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
     }
   ]
 }

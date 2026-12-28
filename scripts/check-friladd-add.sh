@@ -27,8 +27,8 @@ echo "Validate dry-run through the configured default Registry without project w
 friladd add envelope-reveal --project "$CONSUMER" --dry-run
 test "$(find "$CONSUMER" -type f | wc -l | tr -d ' ')" = "0"
 
-echo "Install all four Registry components from the default Registry without --registry"
-for item in envelope-reveal wedding-journey image-compare flip-card; do
+echo "Install all five Registry components from the default Registry without --registry"
+for item in envelope-reveal wedding-journey image-compare flip-card step-flow; do
   friladd add "$item" --project "$CONSUMER"
 done
 
@@ -136,6 +136,7 @@ import { createRoot } from "react-dom/client";
 import { EnvelopeReveal } from "./components/envelope-reveal";
 import { FlipCard } from "./components/flip-card";
 import { ImageCompare } from "./components/image-compare";
+import { StepFlow } from "./components/step-flow";
 import "./components/wedding-journey/wedding-journey.css";
 import { WeddingJourney } from "./components/wedding-journey";
 import "./consumer.css";
@@ -148,6 +149,7 @@ createRoot(element).render(
     <WeddingJourney names="FrilAdd Couple" locale="en" preview />
     <ImageCompare before="/before.png" after="/after.png" beforeAlt="Before" afterAlt="After" />
     <FlipCard front="Front" back="Back" />
+    <StepFlow steps={[{ id: "s1", title: "Step 1" }, { id: "s2", title: "Step 2" }]} />
   </>,
 );
 TSX
@@ -157,6 +159,7 @@ cat > "$CONSUMER/src/consumer.css" <<'CSS'
 @source "./components/envelope-reveal";
 @source "./components/image-compare";
 @source "./components/flip-card";
+@source "./components/step-flow";
 CSS
 cat > "$CONSUMER/vite.config.ts" <<'TS'
 import { defineConfig } from "vite";
@@ -184,11 +187,11 @@ if grep -RE 'from ["'\'']frilcraft|@radix-ui/|from .three|@react-three/(fiber|dr
   echo "ERROR: installed component requires FrilCraft workspace, Radix, or Three.js" >&2
   exit 1
 fi
-for pattern in 'perspective:850px' '--fc-image-compare-position' 'perspective:1100px' '\.fc-wedding-journey'; do
+for pattern in 'perspective:850px' '--fc-image-compare-position' 'perspective:1100px' '--fc-step-flow-accent' '\.fc-wedding-journey'; do
   if ! grep -R -E -q -- "$pattern" "$CONSUMER/dist/assets"/*.css; then
     echo "ERROR: built CSS is missing expected component pattern: $pattern" >&2
     exit 1
   fi
 done
 
-echo "FrilAdd 0.2.3 installation and independent React consumer build passed for all 4 components."
+echo "FrilAdd 0.2.3 installation and independent React consumer build passed for all 5 components."
