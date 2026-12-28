@@ -24,7 +24,7 @@ Playground App (Vite static build, /frilcraft/ base on GitHub Pages)
         +-- Lazy-loaded raw source chunk (catalog/entries/<id>-source.ts, loaded only on Source tab)
 ```
 
-`apps/playground/src/catalog/index.ts` lists metadata and dynamic detail loaders for all eight components (`animate`, `stagger`, `envelope-reveal`, `wedding-journey`, `image-compare`, `flip-card`, `step-flow`, `balance-scale`). `catalog/metadata.ts` centralizes category labels and curated semantic tags; `catalog/filter.ts` drives in-memory search, category/tag AND filtering, and URL query state without loading component code.
+`apps/playground/src/catalog/index.ts` lists metadata and dynamic detail loaders for all registered components. `catalog/metadata.ts` centralizes category labels and curated semantic tags; `catalog/filter.ts` drives in-memory search, category/tag AND filtering, and URL query state without loading component code.
 
 Categories separate Motion, Interaction, and Experience. A detail entry can also hold a playback bar (`components/PlaybackControls.tsx`), which uses the public `usePlayback` hook.
 
@@ -77,3 +77,7 @@ packages/frilcraft (canonical source under src/motion/ and src/interactive/)
 ## Rendering contracts
 
 DOM components do not need a Stage or Canvas. Future-facing GPU contracts remain type-only in `packages/frilcraft/src/core/` and [Rendering Foundations](rendering-foundations.md); no Three.js, R3F, or Drei runtime is installed.
+
+## Motion source layout
+
+The components in `src/interactive/motion/` use a sibling `playback.ts` re-export of `src/motion/timeline.ts`, which coordinates visibility with the shared Motion clock. Registry v1 requires distinct target paths. Each motion item therefore maps its component to `src/components/<id>/index.tsx` and copies the timeline as `playback.ts` alongside `timing.ts` and `usePlayback.ts`. This preserves relative imports, avoids overwrite conflicts and lets each copy evolve independently. The Playground source panel uses these same destination names. The timeline controls live in the lazy detail entries. Controlled children do not start additional animation clocks.

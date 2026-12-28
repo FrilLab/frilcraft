@@ -5,6 +5,10 @@ export {
   FlipCard,
   ImageCompare,
   StepFlow,
+  WordReveal,
+  MetricCounter,
+  TrendLine,
+  ComparisonBars,
   WeddingJourney,
 } from "./interactive/index.js";
 export type {
@@ -17,6 +21,10 @@ export type {
   StepFlowOrientation,
   StepFlowProps,
   StepFlowTone,
+  WordRevealProps,
+  MetricCounterProps,
+  TrendLineProps,
+  ComparisonBarsProps,
   WeddingJourneyArtwork,
   WeddingJourneyLocale,
   WeddingJourneyProps,

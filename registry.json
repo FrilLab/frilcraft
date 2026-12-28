@@ -14,12 +14,12 @@
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
           "target": "src/components/animate/timing.ts",
-          "sha256": "e0863a58fad2905cec9881d226663ada15dc22cfe8ffc8bfdc2f0ad21fd751a5"
+          "sha256": "17192537f2cf9cf77bf0199db5db43f5eca3b90093894e5628937e7d460f642f"
         },
         {
           "source": "packages/frilcraft/src/motion/usePlayback.ts",
           "target": "src/components/animate/usePlayback.ts",
-          "sha256": "7f0b8cdbb4a151c3c972792b2dde212c97a962bae5f488016a3a9d6c696d7b0a"
+          "sha256": "4a5255f19add92c5eb49144d06807329f2d155076e723a3bfa492678bc85c93b"
         },
         {
           "source": "packages/frilcraft/src/motion/animate-entry.ts",
@@ -50,12 +50,12 @@
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
           "target": "src/components/stagger/timing.ts",
-          "sha256": "e0863a58fad2905cec9881d226663ada15dc22cfe8ffc8bfdc2f0ad21fd751a5"
+          "sha256": "17192537f2cf9cf77bf0199db5db43f5eca3b90093894e5628937e7d460f642f"
         },
         {
           "source": "packages/frilcraft/src/motion/usePlayback.ts",
           "target": "src/components/stagger/usePlayback.ts",
-          "sha256": "7f0b8cdbb4a151c3c972792b2dde212c97a962bae5f488016a3a9d6c696d7b0a"
+          "sha256": "4a5255f19add92c5eb49144d06807329f2d155076e723a3bfa492678bc85c93b"
         },
         {
           "source": "packages/frilcraft/src/motion/stagger-entry.ts",
@@ -206,6 +206,130 @@
         {
           "source": "LICENSE",
           "target": "src/components/balance-scale/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
+    },
+    {
+      "name": "word-reveal",
+      "description": "Lift a headline into view by word or grapheme while keeping line breaks intact.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/motion/WordReveal.tsx",
+          "target": "src/components/word-reveal/index.tsx",
+          "sha256": "6102c3805dd63dc8eb328c2bdece01c9d0ac5bf6408ea29c94669c7dc3a04bcd"
+        },
+        {
+          "source": "packages/frilcraft/src/motion/timeline.ts",
+          "target": "src/components/word-reveal/playback.ts",
+          "sha256": "0b4122ba387b294f664ce1293260019cb734aaff313a03841464c31f67394cd0"
+        },
+        {
+          "source": "packages/frilcraft/src/motion/timing.ts",
+          "target": "src/components/word-reveal/timing.ts",
+          "sha256": "17192537f2cf9cf77bf0199db5db43f5eca3b90093894e5628937e7d460f642f"
+        },
+        {
+          "source": "packages/frilcraft/src/motion/usePlayback.ts",
+          "target": "src/components/word-reveal/usePlayback.ts",
+          "sha256": "4a5255f19add92c5eb49144d06807329f2d155076e723a3bfa492678bc85c93b"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/word-reveal/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
+    },
+    {
+      "name": "metric-counter",
+      "description": "Count between formatted values without shifting the surrounding text.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/motion/MetricCounter.tsx",
+          "target": "src/components/metric-counter/index.tsx",
+          "sha256": "df6013d930081514dc37beb3c44e9df0544ecabbf735b19c36eafd9436fad755"
+        },
+        {
+          "source": "packages/frilcraft/src/motion/timeline.ts",
+          "target": "src/components/metric-counter/playback.ts",
+          "sha256": "0b4122ba387b294f664ce1293260019cb734aaff313a03841464c31f67394cd0"
+        },
+        {
+          "source": "packages/frilcraft/src/motion/timing.ts",
+          "target": "src/components/metric-counter/timing.ts",
+          "sha256": "17192537f2cf9cf77bf0199db5db43f5eca3b90093894e5628937e7d460f642f"
+        },
+        {
+          "source": "packages/frilcraft/src/motion/usePlayback.ts",
+          "target": "src/components/metric-counter/usePlayback.ts",
+          "sha256": "4a5255f19add92c5eb49144d06807329f2d155076e723a3bfa492678bc85c93b"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/metric-counter/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
+    },
+    {
+      "name": "trend-line",
+      "description": "Trace a time series and inspect individual points with touch, pointer or arrow keys.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/motion/TrendLine.tsx",
+          "target": "src/components/trend-line/index.tsx",
+          "sha256": "8a39dba95ecd4c89fbfddbafbc841ca8188a4e5acfecf5b8b25babc145d39c00"
+        },
+        {
+          "source": "packages/frilcraft/src/motion/timeline.ts",
+          "target": "src/components/trend-line/playback.ts",
+          "sha256": "0b4122ba387b294f664ce1293260019cb734aaff313a03841464c31f67394cd0"
+        },
+        {
+          "source": "packages/frilcraft/src/motion/timing.ts",
+          "target": "src/components/trend-line/timing.ts",
+          "sha256": "17192537f2cf9cf77bf0199db5db43f5eca3b90093894e5628937e7d460f642f"
+        },
+        {
+          "source": "packages/frilcraft/src/motion/usePlayback.ts",
+          "target": "src/components/trend-line/usePlayback.ts",
+          "sha256": "4a5255f19add92c5eb49144d06807329f2d155076e723a3bfa492678bc85c93b"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/trend-line/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
+    },
+    {
+      "name": "comparison-bars",
+      "description": "Compare gains and losses as bars grow from a shared zero line.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/motion/ComparisonBars.tsx",
+          "target": "src/components/comparison-bars/index.tsx",
+          "sha256": "d7ead117b93fc3953b8af0524c2758a2fb5959820135ec2976153209212b9c0e"
+        },
+        {
+          "source": "packages/frilcraft/src/motion/timeline.ts",
+          "target": "src/components/comparison-bars/playback.ts",
+          "sha256": "0b4122ba387b294f664ce1293260019cb734aaff313a03841464c31f67394cd0"
+        },
+        {
+          "source": "packages/frilcraft/src/motion/timing.ts",
+          "target": "src/components/comparison-bars/timing.ts",
+          "sha256": "17192537f2cf9cf77bf0199db5db43f5eca3b90093894e5628937e7d460f642f"
+        },
+        {
+          "source": "packages/frilcraft/src/motion/usePlayback.ts",
+          "target": "src/components/comparison-bars/usePlayback.ts",
+          "sha256": "4a5255f19add92c5eb49144d06807329f2d155076e723a3bfa492678bc85c93b"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/comparison-bars/LICENSE",
           "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
         }
       ]

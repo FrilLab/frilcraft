@@ -11,7 +11,7 @@ const dist = resolve(dirname(fileURLToPath(import.meta.url)), "../dist");
 const base = "/frilcraft/";
 const contentTypes = {
   ".css": "text/css", ".html": "text/html", ".js": "text/javascript", ".json": "application/json",
-  ".svg": "image/svg+xml", ".webp": "image/webp",
+  ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp",
 };
 
 export function createPagesServer() {

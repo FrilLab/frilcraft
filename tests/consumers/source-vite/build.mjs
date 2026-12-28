@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { verifyMotionSources } from "../motion.mjs";
 import { copyFile, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +14,7 @@ const isolatedApplication = await mkdtemp(join(repositoryRoot, "tests/consumers/
 
 try {
   // Copy the exact canonical files listed in registry.json for every component.
-  const expectedItems = ["animate", "stagger", "envelope-reveal", "wedding-journey", "image-compare", "flip-card", "step-flow", "balance-scale"];
+  const expectedItems = ["animate", "stagger", "envelope-reveal", "wedding-journey", "image-compare", "flip-card", "step-flow", "balance-scale", "word-reveal", "metric-counter", "trend-line", "comparison-bars"];
   for (const name of expectedItems) {
     const item = registry.items.find((entry) => entry.name === name);
     assert.ok(item, `Registry must include ${name}.`);
@@ -50,6 +51,10 @@ try {
 <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>`);
   await mkdir(join(isolatedApplication, "src"), { recursive: true });
   await writeFile(join(isolatedApplication, "src/main.tsx"), `import { createRoot } from "react-dom/client";
+import { WordReveal } from "./components/word-reveal";
+import { MetricCounter } from "./components/metric-counter";
+import { TrendLine } from "./components/trend-line";
+import { ComparisonBars } from "./components/comparison-bars";
 import { BalanceScale } from "./components/balance-scale/index";
 import { Animate } from "./components/animate/index";
 import { EnvelopeReveal } from "./components/envelope-reveal/index";
@@ -70,6 +75,10 @@ createRoot(root).render(
     <ImageCompare before="/before.png" after="/after.png" beforeAlt="Before" afterAlt="After" />
     <FlipCard front="Front" back="Back" />
     <StepFlow steps={[{ id: "s1", title: "Step 1" }, { id: "s2", title: "Step 2" }]} />
+    <WordReveal text="Ready for launch" />
+    <MetricCounter to={147} />
+    <TrendLine label="Total" points={[{label:"June",value:5},{label:"July",value:8}]} />
+    <ComparisonBars items={[{label:"Change",value:-3}]} />
     <BalanceScale left="Left" right="Right" />
     <Animate type="slide"><p>Animated content</p></Animate>
     <Stagger as="ul" itemAs="li" time={120}><p>First</p><p>Second</p></Stagger>
@@ -83,8 +92,13 @@ createRoot(root).render(
 @source "./components/flip-card";
 @source "./components/step-flow";
 @source "./components/balance-scale";
+@source "./components/word-reveal";
+@source "./components/metric-counter";
+@source "./components/trend-line";
+@source "./components/comparison-bars";
 `);
 
+  await verifyMotionSources(isolatedApplication);
   const tsconfigPath = join(isolatedApplication, "tsconfig.json");
   const tsconfig = ts.readConfigFile(tsconfigPath, ts.sys.readFile);
   if (tsconfig.error) throw new Error(ts.flattenDiagnosticMessageText(tsconfig.error.messageText, "\n"));
@@ -141,7 +155,6 @@ createRoot(root).render(
     const dir = join(isolatedApplication, "src/components", name);
     assert.ok((await readdir(dir)).includes("LICENSE"), `${name} copy must retain the MIT LICENSE file.`);
   }
-  console.log("Source consumer passed: all 8 copied Registry components typecheck and build without the workspace package.");
   console.log(`Source consumer passed: all ${expectedItems.length} copied Registry components typecheck and build without the workspace package.`);
 } finally {
   await rm(isolatedApplication, { recursive: true, force: true });

@@ -16,6 +16,11 @@
     "src/interactive/flip-card/index.ts",
     "src/interactive/step-flow/index.ts",
     "src/interactive/balance-scale/index.ts",
+    "src/interactive/motion/WordReveal.tsx",
+    "src/interactive/motion/MetricCounter.tsx",
+    "src/interactive/motion/TrendLine.tsx",
+    "src/interactive/motion/ComparisonBars.tsx",
+    "src/interactive/motion/playback.ts",
     "src/motion/index.ts",
     "src/motion/animate-entry.ts",
     "src/motion/stagger-entry.ts"

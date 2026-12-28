@@ -108,3 +108,19 @@ describe("usePlayback", () => {
     expect(frames.size).toBe(0);
   });
 });
+
+it("replays in reverse and handles multiple alternate traversals in a single tick", () => {
+  const { state, rerender } = start({ duration: 100, reverse: true, autoPlay: true });
+  expect(state().time).toBe(100);
+  advance(0);
+  advance(120);
+  expect(state()).toMatchObject({ time: 0, playing: false });
+  act(() => state().play());
+  expect(state().time).toBe(100);
+  rerender({ duration: 100, reverse: true, loop: true, alternate: true });
+  advance(0);
+  advance(350);
+  expect(state().time).toBe(50);
+  advance(20);
+  expect(state().time).toBe(70);
+});

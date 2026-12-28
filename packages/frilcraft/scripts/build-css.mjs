@@ -15,11 +15,15 @@ const interactiveDistDir = resolve(packageRoot, "dist/interactive");
 await mkdir(interactiveDistDir, { recursive: true });
 
 const tailwindComponents = {
-  "envelope-reveal": "EnvelopeReveal.tsx",
-  "image-compare": "ImageCompare.tsx",
-  "flip-card": "FlipCard.tsx",
-  "step-flow": "StepFlow.tsx",
-  "balance-scale": "BalanceScale.tsx",
+  "envelope-reveal": "envelope-reveal/EnvelopeReveal.tsx",
+  "image-compare": "image-compare/ImageCompare.tsx",
+  "flip-card": "flip-card/FlipCard.tsx",
+  "step-flow": "step-flow/StepFlow.tsx",
+  "balance-scale": "balance-scale/BalanceScale.tsx",
+  "word-reveal": "motion/WordReveal.tsx",
+  "metric-counter": "motion/MetricCounter.tsx",
+  "trend-line": "motion/TrendLine.tsx",
+  "comparison-bars": "motion/ComparisonBars.tsx",
 };
 const pseudoElement = /::?(?:before|after)$/;
 
@@ -61,7 +65,7 @@ for (const [id, source] of Object.entries(tailwindComponents)) {
       load: (request) => (request === resolve(packageRoot, "src/frilcraft.css")
         ? `@import "tailwindcss/theme.css" theme(reference inline);
 @import "tailwindcss/utilities.css" source(none);
-@source "./interactive/${id}/${source}";`
+@source "./interactive/${source}";`
         : null),
     }, tailwindcss()],
     css: { postcss: { plugins: [scopeToComponent(id)] } },

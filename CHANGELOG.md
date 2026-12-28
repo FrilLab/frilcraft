@@ -6,6 +6,7 @@
 - **Motion** (`frilcraft/motion`) with `Animate` and `Stagger`, the `usePlayback` clock, and pure timing functions. It fades, slides, scales, or rotates any content by state, time, or progress, and needs only React.
 - Flip Card `progress` property for timelines and video frames.
 - Playground playback bar, timeline and video-frame code examples, properties that appear only when they apply, animated gallery artwork on hover or focus, and an Examples page with a product menu, a news card, and a video scene.
+- Word Reveal, Metric Counter, Trend Line and Comparison Bars with a shared timeline, independent source installs and [frame-driven examples](docs/components/motion.md).
 - **Image Compare** (`image-compare`) component with mouse/touch drag (preserving page scroll), keyboard slider controls, horizontal/vertical orientations, and image error fallback/recovery.
 - **Flip Card** (`flip-card`) component with X/Y axis rotation, controlled and uncontrolled state, `inert` accessibility management on hidden faces, interactive-control click guards, and reduced-motion support.
 - **Step Flow** (`step-flow`) component with animated SVG connectors, summary pills, vertical and horizontal layouts, and keyboard navigation.

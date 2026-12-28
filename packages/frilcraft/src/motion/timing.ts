@@ -61,7 +61,9 @@ export function ease(progress: number, easing: Easing = "smooth"): number {
   let high = 1;
   for (let step = 0; step < 40; step += 1) {
     const middle = (low + high) / 2;
-    if (bezier(middle, x1, x2) < x) low = middle;
+    const sample = bezier(middle, x1, x2);
+    if (sample === x) return bezier(middle, y1, y2);
+    if (sample < x) low = middle;
     else high = middle;
   }
   return bezier((low + high) / 2, y1, y2);

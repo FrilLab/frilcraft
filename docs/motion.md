@@ -93,3 +93,7 @@ With `prefers-reduced-motion`, `show` changes state at once and `usePlayback` go
 ## Not included yet
 
 Expand and collapse, layout transitions, and shared element transitions need measurement of the page and are not implemented.
+
+### Direction and looping
+
+Pass `reverse: true` to `usePlayback` to count down from the duration. Changing direction preserves the current time. With `loop: true`, use `alternate: true` to bounce at each end. The default loop wraps. The [interactive timeline components](components/motion.md) use this same clock and accept both `time` and `progress`.
