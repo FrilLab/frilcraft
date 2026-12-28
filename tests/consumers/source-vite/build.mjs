@@ -14,7 +14,7 @@ const isolatedApplication = await mkdtemp(join(repositoryRoot, "tests/consumers/
 
 try {
   // Copy the exact canonical files listed in registry.json for every component.
-  const expectedItems = ["envelope-reveal", "wedding-journey", "image-compare", "flip-card", "step-flow", "balance-scale", "word-reveal", "metric-counter", "trend-line", "comparison-bars"];
+  const expectedItems = ["envelope-reveal", "wedding-journey", "image-compare", "flip-card", "step-flow", "balance-scale", "word-reveal", "metric-counter", "trend-line", "comparison-bars", "scene-transition", "stagger-group", "focus-zoom", "cue-track"];
   for (const name of expectedItems) {
     const item = registry.items.find((entry) => entry.name === name);
     assert.ok(item, `Registry must include ${name}.`);
@@ -55,6 +55,10 @@ import { WordReveal } from "./components/word-reveal";
 import { MetricCounter } from "./components/metric-counter";
 import { TrendLine } from "./components/trend-line";
 import { ComparisonBars } from "./components/comparison-bars";
+import { SceneTransition } from "./components/scene-transition";
+import { StaggerGroup } from "./components/stagger-group";
+import { FocusZoom } from "./components/focus-zoom";
+import { CueTrack } from "./components/cue-track";
 import { BalanceScale } from "./components/balance-scale/index";
 import { EnvelopeReveal } from "./components/envelope-reveal/index";
 import { FlipCard } from "./components/flip-card/index";
@@ -77,6 +81,10 @@ createRoot(root).render(
     <MetricCounter to={147} />
     <TrendLine label="Total" points={[{label:"June",value:5},{label:"July",value:8}]} />
     <ComparisonBars items={[{label:"Change",value:-3}]} />
+    <SceneTransition from="Draft" to="Published" />
+    <StaggerGroup children={["First", "Second"]} />
+    <FocusZoom zoom={2} children="Detail" />
+    <CueTrack cues={[{text:"Start",startMs:0,endMs:500}]} />
     <BalanceScale left="Left" right="Right" />
   </>,
 );
@@ -88,6 +96,10 @@ createRoot(root).render(
 @source "./components/flip-card";
 @source "./components/step-flow";
 @source "./components/balance-scale";
+@source "./components/scene-transition";
+@source "./components/stagger-group";
+@source "./components/focus-zoom";
+@source "./components/cue-track";
 @source "./components/word-reveal";
 @source "./components/metric-counter";
 @source "./components/trend-line";

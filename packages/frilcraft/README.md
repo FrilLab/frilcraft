@@ -16,6 +16,10 @@ Interactive React 19 components from [FrilCraft](https://github.com/FrilLab/fril
 - `MetricCounter` — Count between formatted values without shifting the surrounding text.
 - `TrendLine` — Trace a time series and inspect individual points with touch, pointer or arrow keys.
 - `ComparisonBars` — Compare gains and losses as bars grow from a shared zero line.
+- `SceneTransition` — Switch between two views with a push, wipe or fade while keeping one view interactive.
+- `StaggerGroup` — Bring notifications or cards into view in sequence without reordering the content.
+- `FocusZoom` — Zoom into a detail and pan with a pointer, touch or the arrow keys.
+- `CueTrack` — Follow a timed transcript and jump to a phrase by selecting it.
 
 ## Package imports (once published or packed locally)
 

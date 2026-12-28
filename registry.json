@@ -226,6 +226,90 @@
           "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
         }
       ]
+    },
+    {
+      "name": "scene-transition",
+      "description": "Switch between two views with a push, wipe or fade while keeping one view interactive.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/motion/SceneTransition.tsx",
+          "target": "src/components/scene-transition/index.tsx",
+          "sha256": "f99bb5fb6eccfc450f4c3ffbe9ceef5ddc9830050525c27ecc9a5ea520425d49"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/motion/playback.ts",
+          "target": "src/components/scene-transition/playback.ts",
+          "sha256": "9460a6ae406c9086cde9acd8bebc7f354d52893a394f588f865611b852445ccc"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/scene-transition/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
+    },
+    {
+      "name": "stagger-group",
+      "description": "Bring notifications or cards into view in sequence without reordering the content.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/motion/StaggerGroup.tsx",
+          "target": "src/components/stagger-group/index.tsx",
+          "sha256": "c86698dcfeda99c85c2b4336c446dff3b50982b64835bd19396172e45ecad817"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/motion/playback.ts",
+          "target": "src/components/stagger-group/playback.ts",
+          "sha256": "9460a6ae406c9086cde9acd8bebc7f354d52893a394f588f865611b852445ccc"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/stagger-group/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
+    },
+    {
+      "name": "focus-zoom",
+      "description": "Zoom into a detail and pan with a pointer, touch or the arrow keys.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/motion/FocusZoom.tsx",
+          "target": "src/components/focus-zoom/index.tsx",
+          "sha256": "414a8d9befd21d31868bef296f745cffaf2f82a9f7fd22f4d9694d5d7b0c83ba"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/motion/playback.ts",
+          "target": "src/components/focus-zoom/playback.ts",
+          "sha256": "9460a6ae406c9086cde9acd8bebc7f354d52893a394f588f865611b852445ccc"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/focus-zoom/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
+    },
+    {
+      "name": "cue-track",
+      "description": "Follow a timed transcript and jump to a phrase by selecting it.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/motion/CueTrack.tsx",
+          "target": "src/components/cue-track/index.tsx",
+          "sha256": "7d05286a68bbb2493cb4310052ddb3feca9955774baa91d3720fb9cd3712386d"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/motion/playback.ts",
+          "target": "src/components/cue-track/playback.ts",
+          "sha256": "9460a6ae406c9086cde9acd8bebc7f354d52893a394f588f865611b852445ccc"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/cue-track/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
     }
   ]
 }

@@ -80,3 +80,74 @@ export function Channels() {
   return <ComparisonBars unit="%" items={[{ label: "Direct", value: 19 }, { label: "Social", value: -7 }]} />;
 }
 ```
+
+## Scene Transition
+
+`scene-transition` takes arbitrary `from` and `to` React content. It stacks both panels in one grid cell so the taller one sets the height and local state survives reversals. The inactive panel is inert. Interactivity changes at the midpoint of the eased motion. If the outgoing panel has focus, manage the next focus target in your navigation code. `effect` accepts push (default), wipe or fade. `axis` is horizontal by default and can be vertical for push and wipe. The default duration is 650 ms.
+
+```tsx
+import { SceneTransition } from "./components/scene-transition";
+
+export function Deployment({ progress }: { progress: number }) {
+  return <SceneTransition progress={progress} from={<p>Staging</p>} to={<p>Live</p>} />;
+}
+```
+
+For a resting state, start with progress 0 or 1. Use opaque panel backgrounds for a full-screen wipe.
+
+## Stagger Group
+
+`stagger-group` wraps each direct child in a grid item. Give sibling elements stable keys and avoid elements that require a specific parent, such as bare table rows. The `order` of entry can be first, last or center. Center starts the middle pair together for even counts. DOM order stays fixed. Unrevealed children are inert. Default `stagger` is 0.58 (range 0–0.95), vertical `distance` is 22 px and the outer easing is linear.
+
+```tsx
+import { StaggerGroup } from "./components/stagger-group";
+
+export function Activity() {
+  return <StaggerGroup order="center">
+    <article>Brief shared</article>
+    <article>Cover approved</article>
+    <article>Publication scheduled</article>
+  </StaggerGroup>;
+}
+```
+
+## Focus Zoom
+
+`focus-zoom` magnifies an illustration or other non-interactive `children` with a logarithmic scale. Set `zoom` to a factor of at least 1 (default 2). `defaultFocus` is the initial transform origin in normalized coordinates from the top left, defaulting to the center. Supply `focus` to control it. Use `onFocusChange` to receive pan requests. A controlled focus without a callback is fixed.
+
+The local clock enables panning by default. With explicit `progress`, opt into panning with `interactive`. Give the region a descriptive `label`. Drag the enlarged content or use arrow keys, Shift for larger steps and Home to restore the default origin. Normal page scrolling remains available outside the enlarged surface. Keep a meaningful description of information that can be cropped.
+
+```tsx
+import { FocusZoom } from "./components/focus-zoom";
+
+export function MapDetail({ frame }: { frame: number }) {
+  return <FocusZoom progress={frame / 59} zoom={2.5} focus={{ x: 0.7, y: 0.4 }}>
+    <svg viewBox="0 0 200 80" role="img" aria-label="Eastbound route to the pier">
+      <path d="M0 60 H80 L108 32 H200" stroke="currentColor" fill="none" />
+      <circle cx="140" cy="32" r="4" fill="currentColor" />
+      <text x="120" y="22" fill="currentColor">Pier</text>
+    </svg>
+  </FocusZoom>;
+}
+```
+
+## Cue Track
+
+`cue-track` highlights timed phrases in a short transcript and underlines each in the supplied `color`. Each cue has `text`, inclusive `startMs` and exclusive `endMs`. Supply non-overlapping cues in reading order. Gaps leave no current phrase. Nonfinite, negative and empty time intervals are skipped. The timeline runs linearly to the last end time. A longer `duration` adds trailing silence. Shorter durations are extended to cover the last cue.
+
+With local playback, buttons jump to each cue. With external progress, pass `onSeek` to request a player seek in milliseconds or omit it for a non-interactive transcript. Use the media clock for synchronization. For accessible video, also provide a caption track in the player.
+
+```tsx
+import { CueTrack } from "./components/cue-track";
+
+export function Transcript({ seconds, seek }: { seconds: number; seek: (seconds: number) => void }) {
+  return <CueTrack
+    cues={[
+      { text: "First draft", startMs: 0, endMs: 800 },
+      { text: "ready for review", startMs: 900, endMs: 2000 },
+    ]}
+    progress={seconds / 2}
+    onSeek={ms => seek(ms / 1000)}
+  />;
+}
+```

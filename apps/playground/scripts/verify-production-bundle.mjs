@@ -22,6 +22,10 @@ const implementationMarkers = {
   "metric-counter": "fc-metric-counter",
   "trend-line": "fc-trend-line",
   "comparison-bars": "fc-comparison-bars",
+  "scene-transition": "fc-scene-transition",
+  "stagger-group": "fc-stagger-group",
+  "focus-zoom": "fc-focus-zoom",
+  "cue-track": "fc-cue-track",
 };
 const maxInitialGzip = 130_000;
 

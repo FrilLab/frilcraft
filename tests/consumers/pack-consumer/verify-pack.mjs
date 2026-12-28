@@ -266,6 +266,10 @@ import { WordReveal } from "frilcraft/interactive/word-reveal";
 import { MetricCounter } from "frilcraft/interactive/metric-counter";
 import { TrendLine } from "frilcraft/interactive/trend-line";
 import { ComparisonBars } from "frilcraft/interactive/comparison-bars";
+import { SceneTransition } from "frilcraft/interactive/scene-transition";
+import { StaggerGroup } from "frilcraft/interactive/stagger-group";
+import { FocusZoom } from "frilcraft/interactive/focus-zoom";
+import { CueTrack } from "frilcraft/interactive/cue-track";
 import { EnvelopeReveal } from "frilcraft";
 import { FlipCard } from "frilcraft/interactive";
 import { BalanceScale } from "frilcraft/interactive/balance-scale";
@@ -281,6 +285,10 @@ export default async function Page() {
       <MetricCounter to={147} />
       <TrendLine label="Total" points={[{label:"June",value:5},{label:"July",value:8}]} />
       <ComparisonBars items={[{label:"Change",value:-3}]} />
+      <SceneTransition from="Draft" to="Published" />
+      <StaggerGroup children={["First", "Second"]} />
+      <FocusZoom zoom={2} children="Detail" />
+      <CueTrack cues={[{text:"Start",startMs:0,endMs:500}]} />
       <EnvelopeReveal title="Next.js Server Component" />
       <FlipCard front="Server rendered front" back="Server rendered back" />
       <BalanceScale left="Server left" right="Server right" />

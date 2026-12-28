@@ -9,6 +9,10 @@ export {
   MetricCounter,
   TrendLine,
   ComparisonBars,
+  SceneTransition,
+  StaggerGroup,
+  FocusZoom,
+  CueTrack,
   WeddingJourney,
 } from "./interactive/index.js";
 export type {
@@ -25,6 +29,10 @@ export type {
   MetricCounterProps,
   TrendLineProps,
   ComparisonBarsProps,
+  SceneTransitionProps,
+  StaggerGroupProps,
+  FocusZoomProps,
+  CueTrackProps,
   WeddingJourneyArtwork,
   WeddingJourneyLocale,
   WeddingJourneyProps,

@@ -16,6 +16,10 @@ The `frilcraft` npm package is currently private and unpublished. Installed comp
 - `metric-counter` — Copies into `src/components/metric-counter/` (needs React 19, `cn`, Tailwind CSS v4)
 - `trend-line` — Copies into `src/components/trend-line/` (needs React 19, `cn`, Tailwind CSS v4)
 - `comparison-bars` — Copies into `src/components/comparison-bars/` (needs React 19, `cn`, Tailwind CSS v4)
+- `scene-transition` — Copies into `src/components/scene-transition/` (needs React 19, `cn`, Tailwind CSS v4)
+- `stagger-group` — Copies into `src/components/stagger-group/` (needs React 19, `cn`, Tailwind CSS v4)
+- `focus-zoom` — Copies into `src/components/focus-zoom/` (needs React 19, `cn`, Tailwind CSS v4)
+- `cue-track` — Copies into `src/components/cue-track/` (needs React 19, `cn`, Tailwind CSS v4)
 
 ## Register FrilCraft once for your global setup
 
@@ -40,6 +44,10 @@ npx --yes friladd@latest add image-compare
 npx --yes friladd@latest add flip-card
 npx --yes friladd@latest add step-flow
 npx --yes friladd@latest add balance-scale
+npx --yes friladd@latest add scene-transition
+npx --yes friladd@latest add stagger-group
+npx --yes friladd@latest add focus-zoom
+npx --yes friladd@latest add cue-track
 npx --yes friladd@latest add word-reveal
 npx --yes friladd@latest add metric-counter
 npx --yes friladd@latest add trend-line
@@ -101,6 +109,10 @@ Add `@source` directives in your CSS entry (for example `src/app.css`) for the c
 @source "./components/flip-card";
 @source "./components/step-flow";
 @source "./components/balance-scale";
+@source "./components/scene-transition";
+@source "./components/stagger-group";
+@source "./components/focus-zoom";
+@source "./components/cue-track";
 @source "./components/word-reveal";
 @source "./components/metric-counter";
 @source "./components/trend-line";

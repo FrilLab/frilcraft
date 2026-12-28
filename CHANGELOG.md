@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Scene Transition, Stagger Group, Focus Zoom and Cue Track with keyboard and pointer examples in the Playground.
 - Word Reveal, Metric Counter, Trend Line and Comparison Bars with a shared timeline, independent source installs and [frame-driven examples](docs/components/motion.md).
 - **Image Compare** (`image-compare`) component with mouse/touch drag (preserving page scroll), keyboard slider controls, horizontal/vertical orientations, and image error fallback/recovery.
 - **Flip Card** (`flip-card`) component with X/Y axis rotation, controlled and uncontrolled state, `inert` accessibility management on hidden faces, interactive-control click guards, and reduced-motion support.

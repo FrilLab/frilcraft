@@ -139,6 +139,42 @@
       "types": "./dist/types/interactive/motion/playback.d.ts",
       "default": "./dist/interactive/playback.js"
     },
+    "./interactive/scene-transition": {
+      "@frilcraft/source": "./src/interactive/motion/SceneTransition.tsx",
+      "types": "./dist/types/interactive/motion/SceneTransition.d.ts",
+      "default": "./dist/interactive/scene-transition.js"
+    },
+    "./interactive/scene-transition.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/scene-transition.css"
+    },
+    "./interactive/stagger-group": {
+      "@frilcraft/source": "./src/interactive/motion/StaggerGroup.tsx",
+      "types": "./dist/types/interactive/motion/StaggerGroup.d.ts",
+      "default": "./dist/interactive/stagger-group.js"
+    },
+    "./interactive/stagger-group.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/stagger-group.css"
+    },
+    "./interactive/focus-zoom": {
+      "@frilcraft/source": "./src/interactive/motion/FocusZoom.tsx",
+      "types": "./dist/types/interactive/motion/FocusZoom.d.ts",
+      "default": "./dist/interactive/focus-zoom.js"
+    },
+    "./interactive/focus-zoom.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/focus-zoom.css"
+    },
+    "./interactive/cue-track": {
+      "@frilcraft/source": "./src/interactive/motion/CueTrack.tsx",
+      "types": "./dist/types/interactive/motion/CueTrack.d.ts",
+      "default": "./dist/interactive/cue-track.js"
+    },
+    "./interactive/cue-track.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/cue-track.css"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

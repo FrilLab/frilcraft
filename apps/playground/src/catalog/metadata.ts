@@ -3,6 +3,7 @@ export const componentCategories = {
   interaction: "Interaction",
   gallery: "Gallery",
   data: "Data",
+  scene: "Scene",
   typography: "Typography",
   "3d": "3D",
 } as const;

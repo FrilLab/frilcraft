@@ -26,10 +26,10 @@ P0 covers frequent multi-surface tasks that work without media or runtime depend
 | P0 built | Metric Counter | Keep revenue aligned while counting | from, to, locale | 33322 | 333 | 111 | Exact text alongside charts |
 | P0 built | Trend Line | Trace adoption and inspect a month | points, inspectable | 33333 | 333 | 221 | Continuous series |
 | P0 built | Comparison Bars | Compare signed channel changes | items, unit | 33332 | 333 | 211 | Extends beyond Balance Scale pairs |
-| P0 planned | Scene Transition | Maintain context between product views | from, to, effect | 33332 | 333 | 211 | General scene switch beyond Flip Card |
-| P0 planned | Stagger Group | Coordinate arbitrary inbox rows | children, stagger | 33332 | 333 | 212 | Layout counterpart of Word Reveal |
-| P0 planned | Focus Zoom | Bring a dashboard detail closer | children, x, y, zoom | 23333 | 333 | 211 | Single surface, unlike Image Compare |
-| P0 planned | Cue Track | Synchronize phrases with narration | cues, duration | 23333 | 333 | 211 | Time spans beyond entrance order |
+| P0 built | Scene Transition | Maintain context between product views | from, to, effect | 33332 | 333 | 211 | General scene switch beyond Flip Card |
+| P0 built | Stagger Group | Coordinate arbitrary inbox rows | children, stagger | 33332 | 333 | 212 | Layout counterpart of Word Reveal |
+| P0 built | Focus Zoom | Bring a dashboard detail closer | children, x, y, zoom | 23333 | 333 | 211 | Single surface, unlike Image Compare |
+| P0 built | Cue Track | Synchronize phrases with narration | cues, duration | 23333 | 333 | 211 | Time spans beyond entrance order |
 | P1 open | Status switch | Keep progress, success and error feedback aligned | state, children | 33322 | 323 | 212 | Specialize scene changes for announcements |
 | P1 open | Reorder list | Preserve row identity while sorting tasks | items, getKey | 33332 | 313 | 331 | Stagger handles entrance only |
 | P1 open | Scroll chapter | Connect reading position to pinned diagrams | chapters, onProgress | 23333 | 323 | 321 | Feeds the shared timeline |
