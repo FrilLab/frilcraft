@@ -1,3 +1,5 @@
+export { BalanceScale } from "./balance-scale/index.js";
+export type { BalanceScaleProps } from "./balance-scale/index.js";
 export { EnvelopeReveal } from "./envelope-reveal/index.js";
 export type { EnvelopeRevealProps } from "./envelope-reveal/index.js";
 export { FlipCard } from "./flip-card/index.js";

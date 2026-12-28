@@ -13,7 +13,7 @@ const isolatedApplication = await mkdtemp(join(repositoryRoot, "tests/consumers/
 
 try {
   // Copy the exact canonical files listed in registry.json for every component.
-  const expectedItems = ["envelope-reveal", "wedding-journey", "image-compare", "flip-card", "step-flow"];
+  const expectedItems = ["envelope-reveal", "wedding-journey", "image-compare", "flip-card", "step-flow", "balance-scale"];
   for (const name of expectedItems) {
     const item = registry.items.find((entry) => entry.name === name);
     assert.ok(item, `Registry must include ${name}.`);
@@ -50,6 +50,7 @@ try {
 <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>`);
   await mkdir(join(isolatedApplication, "src"), { recursive: true });
   await writeFile(join(isolatedApplication, "src/main.tsx"), `import { createRoot } from "react-dom/client";
+import { BalanceScale } from "./components/balance-scale/index";
 import { EnvelopeReveal } from "./components/envelope-reveal/index";
 import { FlipCard } from "./components/flip-card/index";
 import { ImageCompare } from "./components/image-compare/index";
@@ -67,6 +68,7 @@ createRoot(root).render(
     <ImageCompare before="/before.png" after="/after.png" beforeAlt="Before" afterAlt="After" />
     <FlipCard front="Front" back="Back" />
     <StepFlow steps={[{ id: "s1", title: "Step 1" }, { id: "s2", title: "Step 2" }]} />
+    <BalanceScale left="Left" right="Right" />
   </>,
 );
 `);
@@ -76,6 +78,7 @@ createRoot(root).render(
 @source "./components/image-compare";
 @source "./components/flip-card";
 @source "./components/step-flow";
+@source "./components/balance-scale";
 `);
 
   const tsconfigPath = join(isolatedApplication, "tsconfig.json");
@@ -133,7 +136,8 @@ createRoot(root).render(
     const dir = join(isolatedApplication, "src/components", name);
     assert.ok((await readdir(dir)).includes("LICENSE"), `${name} copy must retain the MIT LICENSE file.`);
   }
-  console.log("Source consumer passed: all 5 copied Registry components typecheck and build without the workspace package.");
+  console.log("Source consumer passed: all 6 copied Registry components typecheck and build without the workspace package.");
+  console.log(`Source consumer passed: all ${expectedItems.length} copied Registry components typecheck and build without the workspace package.`);
 } finally {
   await rm(isolatedApplication, { recursive: true, force: true });
 }

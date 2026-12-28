@@ -1,5 +1,6 @@
 export {
   DEFAULT_WEDDING_JOURNEY_ARTWORK,
+  BalanceScale,
   EnvelopeReveal,
   FlipCard,
   ImageCompare,
@@ -7,6 +8,7 @@ export {
   WeddingJourney,
 } from "./interactive/index.js";
 export type {
+  BalanceScaleProps,
   EnvelopeRevealProps,
   FlipCardProps,
   ImageCompareDirection,

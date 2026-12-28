@@ -44,8 +44,8 @@ describe("gallery", () => {
     const loads = componentCatalog.map((entry) => vi.spyOn(entry, "load"));
     openRoute("/");
 
-    expect(cardNames()).toEqual(["Envelope Reveal", "Wedding Journey", "Image Compare", "Flip Card", "Step Flow"]);
-    expect(screen.getByRole("status")).toHaveTextContent("5 components");
+    expect(cardNames()).toEqual(["Envelope Reveal", "Wedding Journey", "Image Compare", "Flip Card", "Step Flow", "Balance Scale"]);
+    expect(screen.getByRole("status")).toHaveTextContent("6 components");
     await userEvent.setup().type(screen.getByRole("searchbox", { name: "Find a component" }), "DRAG");
     expect(cardNames()).toEqual(["Image Compare"]);
     expect(window.location.search).toBe("?q=DRAG");
@@ -67,7 +67,7 @@ describe("gallery", () => {
     await user.type(screen.getByRole("searchbox"), "no such component");
     expect(screen.getByRole("heading", { name: "No components found" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Clear filters" }));
-    expect(cardNames()).toHaveLength(5);
+    expect(cardNames()).toHaveLength(6);
     expect(window.location.search).toBe("");
     expect(screen.queryByRole("button", { name: "Clear filters" })).not.toBeInTheDocument();
   });
@@ -181,6 +181,12 @@ describe("component detail", () => {
     await user.selectOptions(screen.getByLabelText("Orientation"), "horizontal");
     expect(document.querySelector('[data-component="step-flow"]')).toHaveAttribute("data-orientation", "horizontal");
     expect(usageCode()).toContain('orientation={"horizontal"}');
+  });
+
+  it("shows the Balance Scale weights and labels in its usage code", async () => {
+    openRoute("/components/balance-scale");
+    await screen.findByText("Learn a new skill");
+    for (const line of ['leftLabel={"Value ahead"}', "leftWeight={3}", "rightWeight={2}"]) expect(usageCode()).toContain(line);
   });
 
   it("connects every Image Compare property to the preview", async () => {

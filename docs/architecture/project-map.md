@@ -24,7 +24,7 @@ Playground App (Vite static build, /frilcraft/ base on GitHub Pages)
         +-- Lazy-loaded raw source chunk (catalog/entries/<id>-source.ts, loaded only on Source tab)
 ```
 
-`apps/playground/src/catalog/index.ts` lists metadata and dynamic detail loaders for all four components (`envelope-reveal`, `wedding-journey`, `image-compare`, `flip-card`). `catalog/metadata.ts` centralizes category labels and curated semantic tags; `catalog/filter.ts` drives in-memory search, category/tag AND filtering, and URL query state without loading component code.
+`apps/playground/src/catalog/index.ts` lists metadata and dynamic detail loaders for all six components (`envelope-reveal`, `wedding-journey`, `image-compare`, `flip-card`, `step-flow`, `balance-scale`). `catalog/metadata.ts` centralizes category labels and curated semantic tags; `catalog/filter.ts` drives in-memory search, category/tag AND filtering, and URL query state without loading component code.
 
 `pages/ComponentGallery.tsx` renders static preview artwork under `apps/playground/public/previews/`. On production builds (`npm run build:playground`):
 

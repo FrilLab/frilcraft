@@ -17,6 +17,7 @@ const implementationMarkers = {
   "image-compare": "--fc-image-compare-position",
   "flip-card": "data-face",
   "step-flow": "--fc-step-flow-accent",
+  "balance-scale": "--fc-balance-scale-tilt",
 };
 const maxInitialGzip = 130_000;
 

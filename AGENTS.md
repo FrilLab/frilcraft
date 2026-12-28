@@ -1,6 +1,6 @@
 # FrilCraft contributor rules
 
-FrilCraft is an early prototype with four React components (Envelope Reveal, Wedding Journey, Image Compare, and Flip Card). The `frilcraft` package is private and has not been published.
+FrilCraft is an early prototype with six React components (Envelope Reveal, Wedding Journey, Image Compare, Flip Card, Step Flow, and Balance Scale). The `frilcraft` package is private and has not been published.
 
 ## Documentation and communication
 
