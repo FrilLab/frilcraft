@@ -25,6 +25,7 @@ FrilCraft is an interactive React 19 component library (`frilcraft`) authored in
 | **Wedding Journey** | `frilcraft/interactive/wedding-journey` | Interaction | Namespaced CSS + bundled artwork | [Wedding Journey](docs/components/wedding-journey.md) |
 | **Image Compare** | `frilcraft/interactive/image-compare` | Gallery | Tailwind CSS v4 (or scoped CSS) | [Image Compare](docs/components/image-compare.md) |
 | **Flip Card** | `frilcraft/interactive/flip-card` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Flip Card](docs/components/flip-card.md) |
+| **Step Flow** | `frilcraft/interactive/step-flow` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Step Flow](docs/components/step-flow.md) |
 | **Balance Scale** | `frilcraft/interactive/balance-scale` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Balance Scale](docs/components/balance-scale.md) |
 
 ## Installation
@@ -46,6 +47,7 @@ npx --yes friladd@latest add envelope-reveal
 npx --yes friladd@latest add wedding-journey
 npx --yes friladd@latest add image-compare
 npx --yes friladd@latest add flip-card
+npx --yes friladd@latest add step-flow
 npx --yes friladd@latest add balance-scale
 ```
 
@@ -83,7 +85,7 @@ export function Invitation() {
 Module-level (`frilcraft/interactive`) and root (`frilcraft`) imports are also exported for multi-component convenience:
 
 ```tsx
-import { BalanceScale, EnvelopeReveal, FlipCard, ImageCompare, WeddingJourney } from "frilcraft/interactive";
+import { BalanceScale, EnvelopeReveal, FlipCard, ImageCompare, StepFlow, WeddingJourney } from "frilcraft/interactive";
 import "frilcraft/interactive.css";
 ```
 
@@ -91,7 +93,7 @@ import "frilcraft/interactive.css";
 
 ### Copied source or FrilAdd (Tailwind CSS v4)
 
-`EnvelopeReveal`, `ImageCompare`, `FlipCard`, and `BalanceScale` use static Tailwind CSS v4 utilities and `cn`:
+`EnvelopeReveal`, `ImageCompare`, `FlipCard`, `StepFlow`, and `BalanceScale` use static Tailwind CSS v4 utilities and `cn`:
 
 ```bash
 npm install cn
@@ -105,6 +107,7 @@ Configure `@tailwindcss/vite` in `vite.config.ts` and include each copied compon
 @source "./components/envelope-reveal";
 @source "./components/image-compare";
 @source "./components/flip-card";
+@source "./components/step-flow";
 @source "./components/balance-scale";
 ```
 
@@ -112,7 +115,7 @@ Configure `@tailwindcss/vite` in `vite.config.ts` and include each copied compon
 
 ### Built `frilcraft` package (with or without Tailwind)
 
-- **Projects without Tailwind CSS:** Import the component's scoped stylesheet (`frilcraft/interactive/envelope-reveal.css`, `frilcraft/interactive/image-compare.css`, `frilcraft/interactive/flip-card.css`, `frilcraft/interactive/balance-scale.css`, `frilcraft/interactive/wedding-journey.css`), the interactive module stylesheet (`frilcraft/interactive.css`), or the root stylesheet (`frilcraft/styles.css`). Every Tailwind-compiled stylesheet is scoped to its `[data-component="<id>"]` root without preflight resets, so it will not alter host page styles.
+- **Projects without Tailwind CSS:** Import the component's scoped stylesheet (`frilcraft/interactive/envelope-reveal.css`, `frilcraft/interactive/image-compare.css`, `frilcraft/interactive/flip-card.css`, `frilcraft/interactive/step-flow.css`, `frilcraft/interactive/balance-scale.css`, `frilcraft/interactive/wedding-journey.css`), the interactive module stylesheet (`frilcraft/interactive.css`), or the root stylesheet (`frilcraft/styles.css`). Every Tailwind-compiled stylesheet is scoped to its `[data-component="<id>"]` root without preflight resets, so it will not alter host page styles.
 - **Projects with Tailwind CSS v4:** Either import the component stylesheet above or scan `frilcraft/dist` with `@source` in your application CSS (Wedding Journey still requires `frilcraft/interactive/wedding-journey.css`).
 
 ## Repository structure
@@ -135,11 +138,11 @@ frilcraft/
 ├── tests/
 │   └── consumers/
 │       ├── react-vite/           built-package consumer validation (Tailwind CSS v4)
-│       ├── source-vite/          isolated copied-source consumer validation (all 4 items)
+│       ├── source-vite/          isolated copied-source consumer validation (all 6 items)
 │       └── pack-consumer/        npm pack tarball validation (no-Tailwind, tree-shaking, Next.js)
 ├── scripts/                      FrilAdd Registry sync, verification, and CLI integration test
 ├── docs/                         component API docs, integration guides, and architecture docs
-├── registry.json                 FrilAdd Registry Manifest v1 (4 items, 15 files)
+├── registry.json                 FrilAdd Registry Manifest v1 (6 items, 21 files)
 └── .github/workflows/            CI, GitHub Pages deployment, FrilAdd integration, npm release
 ```
 

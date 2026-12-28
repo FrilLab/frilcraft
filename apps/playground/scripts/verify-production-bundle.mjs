@@ -16,6 +16,7 @@ const implementationMarkers = {
   "wedding-journey": "fc-wedding-journey__world",
   "image-compare": "--fc-image-compare-position",
   "flip-card": "data-face",
+  "step-flow": "--fc-step-flow-accent",
   "balance-scale": "--fc-balance-scale-tilt",
 };
 const maxInitialGzip = 130_000;
@@ -69,6 +70,7 @@ for (const [pattern, reason] of [
   [/perspective:\s*850px/, "Envelope Reveal utilities"],
   [/perspective:\s*1100px/, "Flip Card utilities"],
   [/--fc-image-compare-position/, "Image Compare utilities"],
+  [/--fc-step-flow-accent/, "Step Flow utilities"],
   [/prefers-reduced-motion/, "reduced-motion utilities"],
 ]) assert.match(initialCss, pattern, `Tailwind must emit ${reason}.`);
 

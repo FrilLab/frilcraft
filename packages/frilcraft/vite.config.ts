@@ -11,6 +11,7 @@ export default defineConfig({
         "interactive/wedding-journey": "src/interactive/wedding-journey/package-entry.tsx",
         "interactive/image-compare": "src/interactive/image-compare/index.ts",
         "interactive/flip-card": "src/interactive/flip-card/index.ts",
+        "interactive/step-flow": "src/interactive/step-flow/index.ts",
         "interactive/balance-scale": "src/interactive/balance-scale/index.ts",
       },
       formats: ["es"],

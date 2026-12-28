@@ -5,6 +5,7 @@
 ### Added
 - **Image Compare** (`image-compare`) component with mouse/touch drag (preserving page scroll), keyboard slider controls, horizontal/vertical orientations, and image error fallback/recovery.
 - **Flip Card** (`flip-card`) component with X/Y axis rotation, controlled and uncontrolled state, `inert` accessibility management on hidden faces, interactive-control click guards, and reduced-motion support.
+- **Step Flow** (`step-flow`) component with animated SVG connectors, summary pills, vertical and horizontal layouts, and keyboard navigation.
 - **Balance Scale** (`balance-scale`) component that weighs two pieces of content and tips toward the heavier side, with level pans, a limited tilt, and reduced-motion support.
 - Unified `frilcraft` package exports (`frilcraft`, `frilcraft/interactive`, `frilcraft/interactive/<id>`), scoped CSS exports (`frilcraft/styles.css`, `frilcraft/interactive.css`, `frilcraft/interactive/<id>.css`), CSS side-effect declarations (`css.d.ts`), and `"use client"` directives for Next.js App Router compatibility.
 - FrilLab light/dark neutral theme, theme toggle with pre-paint persistence, Lucide icons, interactive property controls with numeric validation, and copyable usage/setup tabs in the Playground.

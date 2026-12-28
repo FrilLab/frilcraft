@@ -80,6 +80,15 @@
       "types": "./dist/css.d.ts",
       "default": "./dist/interactive/flip-card.css"
     },
+    "./interactive/step-flow": {
+      "@frilcraft/source": "./src/interactive/step-flow/index.ts",
+      "types": "./dist/types/interactive/step-flow/index.d.ts",
+      "default": "./dist/interactive/step-flow.js"
+    },
+    "./interactive/step-flow.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/step-flow.css"
+    },
     "./interactive/balance-scale": {
       "@frilcraft/source": "./src/interactive/balance-scale/index.ts",
       "types": "./dist/types/interactive/balance-scale/index.d.ts",

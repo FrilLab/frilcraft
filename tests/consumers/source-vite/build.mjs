@@ -13,7 +13,7 @@ const isolatedApplication = await mkdtemp(join(repositoryRoot, "tests/consumers/
 
 try {
   // Copy the exact canonical files listed in registry.json for every component.
-  const expectedItems = ["envelope-reveal", "wedding-journey", "image-compare", "flip-card", "balance-scale"];
+  const expectedItems = ["envelope-reveal", "wedding-journey", "image-compare", "flip-card", "step-flow", "balance-scale"];
   for (const name of expectedItems) {
     const item = registry.items.find((entry) => entry.name === name);
     assert.ok(item, `Registry must include ${name}.`);
@@ -54,6 +54,7 @@ import { BalanceScale } from "./components/balance-scale/index";
 import { EnvelopeReveal } from "./components/envelope-reveal/index";
 import { FlipCard } from "./components/flip-card/index";
 import { ImageCompare } from "./components/image-compare/index";
+import { StepFlow } from "./components/step-flow/index";
 import "./components/wedding-journey/wedding-journey.css";
 import { WeddingJourney } from "./components/wedding-journey/index";
 import "./consumer.css";
@@ -66,6 +67,7 @@ createRoot(root).render(
     <WeddingJourney names="Copied source validation" locale="en" preview />
     <ImageCompare before="/before.png" after="/after.png" beforeAlt="Before" afterAlt="After" />
     <FlipCard front="Front" back="Back" />
+    <StepFlow steps={[{ id: "s1", title: "Step 1" }, { id: "s2", title: "Step 2" }]} />
     <BalanceScale left="Left" right="Right" />
   </>,
 );
@@ -75,6 +77,7 @@ createRoot(root).render(
 @source "./components/envelope-reveal";
 @source "./components/image-compare";
 @source "./components/flip-card";
+@source "./components/step-flow";
 @source "./components/balance-scale";
 `);
 
@@ -115,6 +118,7 @@ createRoot(root).render(
   assert.match(javascript, /fc-wedding-journey/, "Copied Wedding Journey implementation should be included in the app bundle.");
   assert.match(javascript, /--fc-image-compare-position/, "Copied Image Compare implementation should be included in the app bundle.");
   assert.match(javascript, /data-face/, "Copied Flip Card implementation should be included in the app bundle.");
+  assert.match(javascript, /--fc-step-flow-accent/, "Copied Step Flow implementation should be included in the app bundle.");
   assert.match(javascript, /data:image\/webp;base64/, "Copied Wedding Journey artwork should be embedded in the local artwork module.");
   assert.doesNotMatch(javascript, /(?:from\s*|import\s*\()\s*["']frilcraft(?:\/|["'])/, "Source consumer must not import the workspace package.");
   assert.doesNotMatch(javascript, /@radix-ui\//, "Source consumer must not require Playground Radix primitives.");
@@ -124,6 +128,7 @@ createRoot(root).render(
   assert.match(css, /clip-path:\s*polygon/, "Copied-source Tailwind CSS should contain Envelope Reveal geometry utilities.");
   assert.match(css, /--fc-image-compare-position/, "Copied-source Tailwind CSS should contain Image Compare divider utilities.");
   assert.match(css, /perspective:\s*1100px/, "Copied-source Tailwind CSS should contain Flip Card's perspective utility.");
+  assert.match(css, /--fc-step-flow-accent/, "Copied-source Tailwind CSS should contain Step Flow utilities.");
   assert.match(css, /prefers-reduced-motion/, "Copied-source Tailwind CSS should honor reduced-motion utilities.");
   assert.match(css, /\.fc-wedding-journey/, "Copied-source build should include the Wedding Journey stylesheet.");
 
@@ -131,6 +136,7 @@ createRoot(root).render(
     const dir = join(isolatedApplication, "src/components", name);
     assert.ok((await readdir(dir)).includes("LICENSE"), `${name} copy must retain the MIT LICENSE file.`);
   }
+  console.log("Source consumer passed: all 6 copied Registry components typecheck and build without the workspace package.");
   console.log(`Source consumer passed: all ${expectedItems.length} copied Registry components typecheck and build without the workspace package.`);
 } finally {
   await rm(isolatedApplication, { recursive: true, force: true });

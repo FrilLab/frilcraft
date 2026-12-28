@@ -30,22 +30,23 @@ export interface BalanceScaleProps {
 // copied-source builds. Pans turn against the beam with the same timing, so they
 // stay level during the whole movement. The vertical padding is relative to the
 // width, like the beam ends' travel, so a full tilt stays inside the root. The pan
-// padding covers the inward travel, so pans never cross the stand.
+// padding covers the inward travel, so pans never cross the stand. Text inherits the
+// page color and the drawing uses a mid gray, so both stay visible on light and dark.
 const motion = `transition-transform duration-[700ms] ease-[cubic-bezier(.3,1.5,.5,1)]
   motion-reduce:transition-none`;
 const styles = {
-  root: `relative mx-auto box-border w-full max-w-[420px] px-0 py-[14%] text-[#171717]`,
-  stand: `absolute top-[14%] bottom-0 left-1/2 w-[6px] -translate-x-1/2 rounded-full bg-[#404040]`,
-  base: `absolute bottom-0 left-1/2 h-[6px] w-[28%] -translate-x-1/2 rounded-full bg-[#404040]`,
+  root: `relative mx-auto box-border w-full max-w-[420px] px-0 py-[14%]`,
+  stand: `absolute top-[14%] bottom-0 left-1/2 w-[6px] -translate-x-1/2 rounded-full bg-[#737373]`,
+  base: `absolute bottom-0 left-1/2 h-[6px] w-[28%] -translate-x-1/2 rounded-full bg-[#737373]`,
   beam: `relative grid grid-cols-2 items-start origin-top
     [transform:rotate(var(--fc-balance-scale-tilt))] ${motion}`,
-  bar: `absolute top-[-3px] right-1/4 left-1/4 h-[6px] rounded-full bg-[#404040]`,
+  bar: `absolute top-[-3px] right-1/4 left-1/4 h-[6px] rounded-full bg-[#737373]`,
   pan: `relative flex min-w-0 origin-top flex-col items-center px-[9%]
     [transform:rotate(calc(var(--fc-balance-scale-tilt)*-1))] ${motion}`,
   load: `relative box-border flex min-h-[112px] w-full items-end justify-center px-3 pt-9 pb-1`,
   strings: `absolute inset-0 size-full overflow-visible text-[#737373]`,
   content: `relative min-w-0 max-w-full text-center [overflow-wrap:anywhere]`,
-  tray: `h-[14px] w-full rounded-b-full bg-[#404040]`,
+  tray: `h-[14px] w-full rounded-b-full bg-[#737373]`,
   label: `mt-2 max-w-full text-center text-sm font-medium [overflow-wrap:anywhere]`,
 } as const;
 

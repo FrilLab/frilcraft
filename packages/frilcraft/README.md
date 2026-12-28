@@ -10,6 +10,7 @@ Interactive React 19 components from [FrilCraft](https://github.com/FrilLab/fril
 - `WeddingJourney` — Layered illustrated garden journey with touch, pointer, and keyboard navigation.
 - `ImageCompare` — Horizontal or vertical before/after image comparison slider.
 - `FlipCard` — Accessible two-sided card supporting X/Y axes and controlled/uncontrolled state.
+- `StepFlow` — Multi-step flow with animated connectors and keyboard navigation.
 - `BalanceScale` — Two-sided scale that tips toward the heavier content.
 
 ## Package imports (once published or packed locally)
