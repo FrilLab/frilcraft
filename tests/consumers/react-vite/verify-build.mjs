@@ -59,6 +59,9 @@ for (const entry of [
   "interactive/flip-card.js",
   "interactive/step-flow.js",
   "interactive/balance-scale.js",
+  "motion/index.js",
+  "motion/animate.js",
+  "motion/stagger.js",
 ]) {
   assert.ok(packageJsContents.has(entry), `Package build should emit ${entry}.`);
 }
@@ -77,6 +80,19 @@ assert.match(allLibraryCode, /garden-landscape\.webp/, "Package Wedding Journey 
 const packageArtworkFiles = packageFiles.filter((file) => file.endsWith(".webp"));
 assert.equal(packageArtworkFiles.length, 5, "The package should emit all bundled Wedding Journey artwork assets.");
 assert.equal(files.filter((file) => file.endsWith(".webp")).length, 5, "The independent package consumer should receive all bundled Wedding Journey artwork assets.");
+
+// Motion must stand alone: no class merging, styles, or artwork behind its entries.
+function collectImports(name, seen = new Set()) {
+  if (seen.has(name)) return seen;
+  seen.add(name);
+  for (const [, path] of packageJsContents.get(name).matchAll(/(?:from|import)\s*["'](\.[^"']+)["']/g)) {
+    collectImports(join(name, "..", path).split("\\").join("/"), seen);
+  }
+  return seen;
+}
+const motionCode = [...collectImports("motion/index.js")].map((name) => packageJsContents.get(name)).join("\n");
+assert.match(motionCode, /requestAnimationFrame/, "The Motion entry should include its playback clock.");
+assert.doesNotMatch(motionCode, /from\s*["']cn["']|\.webp|\.css|https?:\/\//, "Motion must not need cn, stylesheets, images, or remote files.");
 
 // Verify optional scoped CSS exports and CSS side-effect declarations.
 assert.ok(packageFiles.includes("css.d.ts"), "Package build should emit css.d.ts.");
@@ -111,7 +127,7 @@ for (const property of ["before", "after", "initialPosition", "direction", "show
   assert.match(imageCompareDeclarations, new RegExp(`\\b${property}\\??:`), `ImageCompare declaration must preserve ${property}.`);
 }
 const flipCardDeclarations = await readFile(join(packageOutput, "types/interactive/flip-card/FlipCard.d.ts"), "utf8");
-for (const property of ["front", "back", "axis", "flipped", "defaultFlipped", "onFlippedChange", "flipOnClick"]) {
+for (const property of ["front", "back", "axis", "flipped", "defaultFlipped", "onFlippedChange", "progress", "flipOnClick"]) {
   assert.match(flipCardDeclarations, new RegExp(`\\b${property}\\??:`), `FlipCard declaration must preserve ${property}.`);
 }
 const stepFlowDeclarations = await readFile(join(packageOutput, "types/interactive/step-flow/StepFlow.d.ts"), "utf8");
@@ -121,6 +137,15 @@ for (const property of ["steps", "activeStep", "defaultActiveStep", "onActiveSte
 const balanceScaleDeclarations = await readFile(join(packageOutput, "types/interactive/balance-scale/BalanceScale.d.ts"), "utf8");
 for (const property of ["left", "right", "leftWeight", "rightWeight", "leftLabel", "rightLabel", "maxTilt"]) {
   assert.match(balanceScaleDeclarations, new RegExp(`\\b${property}\\??:`), `BalanceScale declaration must preserve ${property}.`);
+}
+
+for (const [file, properties] of [
+  ["Animate", ["show", "appear", "duration", "delay", "time", "progress", "as"]],
+  ["Stagger", ["interval", "itemAs", "time", "progress"]],
+  ["timing", ["type", "direction", "distance", "scale", "angle", "fade", "easing"]],
+]) {
+  const declarations = await readFile(join(packageOutput, `types/motion/${file}.d.ts`), "utf8");
+  for (const property of properties) assert.match(declarations, new RegExp(`\\b${property}\\??:`), `${file} declarations must preserve ${property}.`);
 }
 
 console.log("Package consumer passed: frilcraft/interactive exports, Tailwind scanning, scoped CSS, client directives, and declarations verified.");

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration of a card sliding up into place">
+  <rect width="640" height="400" fill="#ededed"/>
+  <rect x="170" y="180" width="300" height="130" rx="12" fill="none" stroke="#a3a3a3" stroke-width="2" stroke-dasharray="7 9"/>
+  <path d="M320 356V332M310 342 320 332 330 342" fill="none" stroke="#a3a3a3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="m"><rect x="170" y="90" width="300" height="130" rx="12" fill="#fff" stroke="#d4d4d4" stroke-width="2"/>
+  <path d="M206 136H364" stroke="#171717" stroke-width="14" stroke-linecap="round"/>
+  <path d="M206 174H420" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/></g>
+</svg>

@@ -26,7 +26,10 @@ for (const { id, name, description } of componentCatalog) {
   await writeFile(join(directory, "index.html"), page(`${name} · FrilCraft`, description));
 }
 
+await mkdir(join(dist, "examples"), { recursive: true });
+await writeFile(join(dist, "examples/index.html"), page("Examples · FrilCraft", "A product menu, a news card, and a video scene built with FrilCraft."));
+
 const notFound = page("Not found · FrilCraft", "There is no component at this address.")
   .replace("</title>", '</title>\n    <meta name="robots" content="noindex" />');
 await writeFile(join(dist, "404.html"), notFound);
-console.log(`Prerendered ${componentCatalog.length} component page(s) and 404.html.`);
+console.log(`Prerendered ${componentCatalog.length} component page(s), the examples page, and 404.html.`);

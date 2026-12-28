@@ -5,6 +5,8 @@ import { FlipCard } from "frilcraft/interactive/flip-card";
 import { ImageCompare } from "frilcraft/interactive/image-compare";
 import { StepFlow } from "frilcraft/interactive/step-flow";
 import { WeddingJourney } from "frilcraft/interactive/wedding-journey";
+import { Animate } from "frilcraft/motion/animate";
+import { Stagger } from "frilcraft/motion/stagger";
 import "frilcraft/interactive/wedding-journey.css";
 import "./consumer.css";
 
@@ -28,5 +30,7 @@ createRoot(root).render(
     <FlipCard front="Front side" back="Back side" />
     <StepFlow steps={[{ id: "s1", title: "Step 1" }, { id: "s2", title: "Step 2" }]} />
     <BalanceScale left="Left side" right="Right side" leftWeight={2} />
+    <Animate type="slide"><p>Animated content</p></Animate>
+    <Stagger as="ul" itemAs="li" time={120}><p>First</p><p>Second</p></Stagger>
   </main>,
 );

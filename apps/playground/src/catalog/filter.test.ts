@@ -21,7 +21,7 @@ function entry(overrides: Partial<ComponentCatalogEntry> & Pick<ComponentCatalog
 const sampleCatalog = [
   entry({ id: "envelope-reveal", name: "Envelope Reveal", category: "interaction", tags: ["reveal", "invitation", "animation"] }),
   entry({ id: "type-specimen", name: "Type Specimen", description: "A typographic display for editorial text.", category: "typography", tags: ["animation"] }),
-  entry({ id: "image-wall", name: "Image Wall", description: "A still image collection.", category: "gallery", tags: ["click"] }),
+  entry({ id: "image-wall", name: "Image Wall", description: "A still image collection.", category: "experience", tags: ["click"] }),
 ];
 
 describe("catalog metadata and filtering", () => {
@@ -36,11 +36,9 @@ describe("catalog metadata and filtering", () => {
         expect(tag in componentTags).toBe(true);
       }
     }
-    expect(componentCatalog[0]).toMatchObject({
-      category: "interaction",
-      tags: ["reveal", "invitation", "animation", "click"],
-      badges: ["React", "Tailwind"],
-    });
+    const idsIn = (category: string) => componentCatalog.filter((component) => component.category === category).map(({ id }) => id);
+    expect(idsIn("motion")).toEqual(["animate", "stagger"]);
+    expect(idsIn("experience")).toEqual(["wedding-journey"]);
   });
 
   it("searches names, IDs, descriptions, category names, and tag names without loading details", () => {
@@ -67,7 +65,7 @@ describe("catalog metadata and filtering", () => {
 
     expect(filterComponents(sampleCatalog, {
       query: "invitation",
-      category: "gallery",
+      category: "experience",
       tags: ["reveal"],
     })).toEqual([]);
   });

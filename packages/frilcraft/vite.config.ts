@@ -13,13 +13,16 @@ export default defineConfig({
         "interactive/flip-card": "src/interactive/flip-card/index.ts",
         "interactive/step-flow": "src/interactive/step-flow/index.ts",
         "interactive/balance-scale": "src/interactive/balance-scale/index.ts",
+        "motion/index": "src/motion/index.ts",
+        "motion/animate": "src/motion/animate-entry.ts",
+        "motion/stagger": "src/motion/stagger-entry.ts",
       },
       formats: ["es"],
       fileName: (_format, entryName) => `${entryName}.js`,
     },
     rollupOptions: {
       external: ["react", "react/jsx-runtime", "cn"],
-      // Every entry is an interactive component, so Next.js must treat it as a client module.
+      // Every entry holds client components or hooks, so Next.js must treat it as a client module.
       output: { banner: '"use client";' },
       onwarn(warning, warn) {
         if (warning.code === "MODULE_LEVEL_DIRECTIVE" && warning.message.includes('"use client"')) return;

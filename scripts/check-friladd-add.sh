@@ -27,8 +27,8 @@ echo "Validate dry-run through the configured default Registry without project w
 friladd add envelope-reveal --project "$CONSUMER" --dry-run
 test "$(find "$CONSUMER" -type f | wc -l | tr -d ' ')" = "0"
 
-echo "Install all six Registry components from the default Registry without --registry"
-for item in envelope-reveal wedding-journey image-compare flip-card step-flow balance-scale; do
+echo "Install all eight Registry components from the default Registry without --registry"
+for item in animate stagger envelope-reveal wedding-journey image-compare flip-card step-flow balance-scale; do
   friladd add "$item" --project "$CONSUMER"
 done
 
@@ -134,12 +134,14 @@ mkdir -p "$CONSUMER/src"
 cat > "$CONSUMER/src/main.tsx" <<'TSX'
 import { createRoot } from "react-dom/client";
 import { BalanceScale } from "./components/balance-scale";
+import { Animate } from "./components/animate";
 import { EnvelopeReveal } from "./components/envelope-reveal";
 import { FlipCard } from "./components/flip-card";
 import { ImageCompare } from "./components/image-compare";
 import { StepFlow } from "./components/step-flow";
 import "./components/wedding-journey/wedding-journey.css";
 import { WeddingJourney } from "./components/wedding-journey";
+import { Stagger } from "./components/stagger";
 import "./consumer.css";
 
 const element = document.getElementById("root");
@@ -152,6 +154,8 @@ createRoot(element).render(
     <FlipCard front="Front" back="Back" />
     <StepFlow steps={[{ id: "s1", title: "Step 1" }, { id: "s2", title: "Step 2" }]} />
     <BalanceScale left="Left" right="Right" />
+    <Animate type="slide"><p>Animated content</p></Animate>
+    <Stagger as="ul" itemAs="li" time={120}><p>First</p><p>Second</p></Stagger>
   </>,
 );
 TSX
@@ -197,4 +201,4 @@ for pattern in 'perspective:850px' '--fc-image-compare-position' 'perspective:11
   fi
 done
 
-echo "FrilAdd 0.2.3 installation and independent React consumer build passed for all 6 components."
+echo "FrilAdd 0.2.3 installation and independent React consumer build passed for all 8 components."

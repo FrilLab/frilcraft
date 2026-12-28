@@ -1,6 +1,6 @@
 # FrilCraft contributor rules
 
-FrilCraft is an early prototype with six React components (Envelope Reveal, Wedding Journey, Image Compare, Flip Card, Step Flow, and Balance Scale). The `frilcraft` package is private and has not been published.
+FrilCraft is an early prototype with eight React components (Animate, Stagger, Envelope Reveal, Wedding Journey, Image Compare, Flip Card, Step Flow, and Balance Scale). The `frilcraft` package is private and has not been published.
 
 ## Documentation and communication
 
@@ -21,6 +21,8 @@ FrilCraft is an early prototype with six React components (Envelope Reveal, Wedd
 - React is a peer dependency of `frilcraft`; `cn` is a runtime dependency when component source imports it. Tailwind CSS and `@tailwindcss/vite` are consumer build dependencies, not component runtime dependencies.
 - External Tailwind consumers must import `@import "tailwindcss";` from their application CSS and make copied component files discoverable with Tailwind's automatic scanning or an explicit `@source` directive. FrilAdd does not configure Tailwind or install npm dependencies.
 - Shadcn/Radix Playground dependencies are not consumer dependencies. Distributed components must remain independent from Playground UI modules and theme files.
+- Motion (`packages/frilcraft/src/motion`) moves any content and depends only on React. It must not import `cn`, stylesheets, artwork, or interactive components, and must not use scene coordinates. Experiences such as Wedding Journey keep their own artwork and paths.
+- Keep timing math in pure functions. The same settings and time must render the same result; only `usePlayback` may read a clock.
 - Three.js is reserved for components that need 3D. DOM components must not import Three.js, create a Canvas, or require a Stage.
 - Keep the Registry optional. Components must not depend on the Playground, FrilStudio, analytics, or remote services.
 - Keep the component catalog explicit and small. Do not add discovery systems, general schema frameworks, or runtime code execution.
@@ -57,7 +59,7 @@ For a future 3D component, Three.js remains the rendering engine, React Three Fi
 - Gallery categories, semantic tags, and technology badges are distinct metadata. Category is a single machine-readable primary classification; tags are multiple curated, searchable semantic identifiers with AND filtering; badges are display-only technologies. Generate options from registered catalog entries, keep search and filtering within metadata, and never call a detail loader from the Gallery.
 - Use `import()` for component detail entries. Do not import component implementations, CSS, or raw component source from the lightweight catalog or the Playground app shell.
 - The gallery must list every catalog registration and each card must link to `/components/<id>`. Keep all component-specific page data in the catalog; do not hardcode component names in shared page components.
-- Use static gallery artwork where available, not a live mount of every component; GPU components must not initialize merely because the gallery is open.
+- Use static gallery artwork, not a live mount of every component. Optional animated artwork (`motionImage`) may show only for the card in use and never with reduced motion; GPU components must not initialize merely because the gallery is open.
 - Keep source files sourced from the component directory with Vite raw-file imports; do not duplicate implementation text in the Playground.
 - Label workspace package usage as private and unpublished. External usage examples must import copied local source files and any required stylesheet. Components using Tailwind must document its v4 Vite setup and source scanning requirements.
 - Preserve the root MIT license in source copies. Validate both the built package consumer and the isolated source consumer with Tailwind CSS emitted from the appropriate component source.

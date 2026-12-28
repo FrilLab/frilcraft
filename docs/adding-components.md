@@ -1,6 +1,6 @@
 # Adding a component
 
-This guide describes FrilCraft's React-first component workflow. Component implementations live in `packages/frilcraft/src/<module>/<id>/` (currently `interactive`); the Playground previews those files and exposes their real source for copying. Gallery metadata stays lightweight and detail modules and raw source chunks load only on demand.
+This guide describes FrilCraft's React-first component workflow. Component implementations live in `packages/frilcraft/src/<module>/<id>/` (`interactive`, or `motion` for components that move any content); the Playground previews those files and exposes their real source for copying. Gallery metadata stays lightweight and detail modules and raw source chunks load only on demand.
 
 ## 1. Implement the React component
 
@@ -25,6 +25,8 @@ The Playground's locally owned shadcn/ui controls live under `apps/playground/sr
 4. Add the component to `packages/frilcraft/scripts/build-css.mjs` (in `tailwindComponents` for Tailwind-authored components, or copy its dedicated CSS file). Keep `packages/frilcraft/LICENSE` identical to the root `LICENSE`.
 5. Keep React external as a `peerDependency` and declare runtime imports (`cn`) in `dependencies`. Tailwind CSS and `@tailwindcss/vite` belong to consumer build tooling, not component runtime dependencies.
 
+For a Motion component, keep the files flat in `packages/frilcraft/src/motion/`, add an `<id>-entry.ts` that lists its public exports, and skip the CSS steps. Its Registry item must list every file it imports and map the entry to `index.ts`. Motion must not import `cn`, a stylesheet, artwork, or an interactive component. Anything that changes over time must also accept a `time` or `progress`, and must render the same result for the same value.
+
 ## 3. Add the lazy Playground entry, source chunk, and metadata
 
 Create two files under `apps/playground/src/catalog/entries/`:
@@ -47,6 +49,10 @@ Register one metadata object in `apps/playground/src/catalog/index.ts` with a st
   load: async () => (await import("./entries/sample-card.js")).componentDetail,
 }
 ```
+
+`motionImage` is an optional animated SVG for the gallery card. Put its animation inside `@media (prefers-reduced-motion: no-preference)`.
+
+In the detail entry, set `when` on a control that matters only for some values. For a component with a `time` property, set `timeline` and wrap the preview in `PlaybackStage`; the page then adds timeline and video-frame examples. Do not add playback controls to components without a timeline.
 
 `category` is one primary classification from `catalog/metadata.ts`; `tags` are curated semantic filters using AND matching; `badges` are noninteractive technology labels. Add an implementation marker for the new component to `apps/playground/scripts/verify-production-bundle.mjs`.
 

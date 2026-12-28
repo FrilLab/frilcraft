@@ -79,6 +79,10 @@ try {
     "package/dist/interactive/flip-card.css",
     "package/dist/interactive/step-flow.css",
     "package/dist/interactive/balance-scale.css",
+    "package/dist/motion/index.js",
+    "package/dist/motion/animate.js",
+    "package/dist/motion/stagger.js",
+    "package/dist/types/motion/index.d.ts",
     "package/dist/types/index.d.ts",
     "package/dist/types/interactive/index.d.ts",
   ]) {
@@ -153,6 +157,7 @@ try {
   await mkdir(join(consumerRoot, "src"), { recursive: true });
   await writeFile(join(consumerRoot, "src/main.tsx"), `import { createRoot } from "react-dom/client";
 import { BalanceScale, EnvelopeReveal, FlipCard, ImageCompare, StepFlow, WeddingJourney } from "frilcraft/interactive";
+import { Animate, Stagger } from "frilcraft/motion";
 import "frilcraft/interactive.css";
 
 const root = document.getElementById("root");
@@ -165,6 +170,8 @@ createRoot(root).render(
     <FlipCard front="Pack Front" back="Pack Back" />
     <StepFlow steps={[{ id: "s1", title: "Step 1" }, { id: "s2", title: "Step 2" }]} />
     <BalanceScale left="Pack Left" right="Pack Right" rightWeight={2} />
+    <Animate type="slide"><p>Animated content</p></Animate>
+    <Stagger as="ul" itemAs="li" time={120}><p>First</p><p>Second</p></Stagger>
   </main>,
 );
 `);
@@ -242,6 +249,24 @@ createRoot(document.getElementById("root")!).render(<EnvelopeReveal title="Subpa
   assert.doesNotMatch(subpathJs, /fc-wedding-journey/, "Subpath import must not bundle Wedding Journey code.");
   assert.match(subpathJs, /--fc-envelope-color/, "Subpath import must include EnvelopeReveal.");
 
+  // Motion alone must not pull in class merging, styles, or artwork.
+  await writeFile(join(treeshakeRoot, "src/main.tsx"), `import { createRoot } from "react-dom/client";
+import { Stagger } from "frilcraft/motion";
+createRoot(document.getElementById("root")!).render(<Stagger><p>Motion only</p></Stagger>);
+`);
+  await build({
+    configFile: false,
+    root: treeshakeRoot,
+    plugins: [react()],
+    build: { outDir: "dist-motion", emptyOutDir: true },
+    logLevel: "warn",
+  });
+  const motionAssets = await readdir(join(treeshakeRoot, "dist-motion/assets"));
+  assert.ok(motionAssets.every((name) => name.endsWith(".js")), "Importing frilcraft/motion must emit no CSS or images.");
+  const motionJs = (await Promise.all(motionAssets.map((name) => readFile(join(treeshakeRoot, "dist-motion/assets", name), "utf8")))).join("\n");
+  assert.match(motionJs, /Motion only/, "The Motion consumer must render.");
+  assert.doesNotMatch(motionJs, /data-component":"(?!animate|stagger)|fc-wedding-journey|--fc-/, "Importing frilcraft/motion must not bundle other components.");
+
   // 5. Test C: Next.js App Router Server Component consumer typecheck (no "use client" in page.tsx).
   const nextjsRoot = join(workDir, "nextjs-check");
   await mkdir(join(nextjsRoot, "app"), { recursive: true });
@@ -266,6 +291,7 @@ import { BalanceScale } from "frilcraft/interactive/balance-scale";
 import { ImageCompare } from "frilcraft/interactive/image-compare";
 import { StepFlow } from "frilcraft/interactive/step-flow";
 import { WeddingJourney } from "frilcraft/interactive/wedding-journey";
+import { Animate } from "frilcraft/motion/animate";
 import "frilcraft/interactive.css";
 
 export default async function Page() {
@@ -277,6 +303,7 @@ export default async function Page() {
       <ImageCompare before="/a.webp" after="/b.webp" />
       <StepFlow steps={[{ id: "s1", title: "First" }, { id: "s2", title: "Second" }]} />
       <WeddingJourney names="Next Couple" locale="en" />
+      <Animate type="scale">Server rendered content</Animate>
     </main>
   );
 }
