@@ -27,8 +27,8 @@ echo "Validate dry-run through the configured default Registry without project w
 friladd add envelope-reveal --project "$CONSUMER" --dry-run
 test "$(find "$CONSUMER" -type f | wc -l | tr -d ' ')" = "0"
 
-echo "Install all five Registry components from the default Registry without --registry"
-for item in envelope-reveal wedding-journey image-compare flip-card step-flow; do
+echo "Install all six Registry components from the default Registry without --registry"
+for item in envelope-reveal wedding-journey image-compare flip-card step-flow balance-scale; do
   friladd add "$item" --project "$CONSUMER"
 done
 
@@ -133,6 +133,7 @@ HTML
 mkdir -p "$CONSUMER/src"
 cat > "$CONSUMER/src/main.tsx" <<'TSX'
 import { createRoot } from "react-dom/client";
+import { BalanceScale } from "./components/balance-scale";
 import { EnvelopeReveal } from "./components/envelope-reveal";
 import { FlipCard } from "./components/flip-card";
 import { ImageCompare } from "./components/image-compare";
@@ -150,6 +151,7 @@ createRoot(element).render(
     <ImageCompare before="/before.png" after="/after.png" beforeAlt="Before" afterAlt="After" />
     <FlipCard front="Front" back="Back" />
     <StepFlow steps={[{ id: "s1", title: "Step 1" }, { id: "s2", title: "Step 2" }]} />
+    <BalanceScale left="Left" right="Right" />
   </>,
 );
 TSX
@@ -160,6 +162,7 @@ cat > "$CONSUMER/src/consumer.css" <<'CSS'
 @source "./components/image-compare";
 @source "./components/flip-card";
 @source "./components/step-flow";
+@source "./components/balance-scale";
 CSS
 cat > "$CONSUMER/vite.config.ts" <<'TS'
 import { defineConfig } from "vite";
@@ -194,4 +197,4 @@ for pattern in 'perspective:850px' '--fc-image-compare-position' 'perspective:11
   fi
 done
 
-echo "FrilAdd 0.2.3 installation and independent React consumer build passed for all 5 components."
+echo "FrilAdd 0.2.3 installation and independent React consumer build passed for all 6 components."

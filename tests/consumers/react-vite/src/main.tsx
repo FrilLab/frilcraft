@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import { BalanceScale } from "frilcraft/interactive/balance-scale";
 import { EnvelopeReveal } from "frilcraft/interactive/envelope-reveal";
 import { FlipCard } from "frilcraft/interactive/flip-card";
 import { ImageCompare } from "frilcraft/interactive/image-compare";
@@ -26,5 +27,6 @@ createRoot(root).render(
     />
     <FlipCard front="Front side" back="Back side" />
     <StepFlow steps={[{ id: "s1", title: "Step 1" }, { id: "s2", title: "Step 2" }]} />
+    <BalanceScale left="Left side" right="Right side" leftWeight={2} />
   </main>,
 );

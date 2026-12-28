@@ -10,6 +10,8 @@ The `frilcraft` npm package is currently private and unpublished. Installed comp
 - `wedding-journey` — Copies into `src/components/wedding-journey/` (needs React 19 and importing `wedding-journey.css`; no Tailwind or `cn` required)
 - `image-compare` — Copies into `src/components/image-compare/` (needs React 19, `cn`, Tailwind CSS v4)
 - `flip-card` — Copies into `src/components/flip-card/` (needs React 19, `cn`, Tailwind CSS v4)
+- `step-flow` — Copies into `src/components/step-flow/` (needs React 19, `cn`, Tailwind CSS v4)
+- `balance-scale` — Copies into `src/components/balance-scale/` (needs React 19, `cn`, Tailwind CSS v4)
 
 ## Register FrilCraft once for your global setup
 
@@ -32,6 +34,8 @@ npx --yes friladd@latest add envelope-reveal
 npx --yes friladd@latest add wedding-journey
 npx --yes friladd@latest add image-compare
 npx --yes friladd@latest add flip-card
+npx --yes friladd@latest add step-flow
+npx --yes friladd@latest add balance-scale
 ```
 
 ## Use the explicit Registry alias
@@ -62,7 +66,7 @@ Use `--project <directory>` if you run FrilAdd outside the target project direct
 
 The Playground's shadcn/ui and Radix dependencies are never copied and are not required by component consumers.
 
-### Tailwind components (`envelope-reveal`, `image-compare`, `flip-card`)
+### Tailwind components (`envelope-reveal`, `image-compare`, `flip-card`, `step-flow`, `balance-scale`)
 
 Install `cn` and Tailwind CSS v4 with Vite:
 
@@ -87,6 +91,8 @@ Add `@source` directives in your CSS entry (for example `src/app.css`) for the c
 @source "./components/envelope-reveal";
 @source "./components/image-compare";
 @source "./components/flip-card";
+@source "./components/step-flow";
+@source "./components/balance-scale";
 ```
 
 ### CSS-only component (`wedding-journey`)
@@ -110,7 +116,7 @@ https://raw.githubusercontent.com/FrilLab/frilcraft/<commit-sha>/registry.json
 
 ## FrilAdd version selection and verification
 
-User-facing commands use `friladd@latest`. The repository's automated CLI integration test (`scripts/check-friladd-add.sh`, run by `.github/workflows/friladd-integration.yml`) pins the verified `friladd@0.2.3` release and installs and builds all four components in an isolated React project.
+User-facing commands use `friladd@latest`. The repository's automated CLI integration test (`scripts/check-friladd-add.sh`, run by `.github/workflows/friladd-integration.yml`) pins the verified `friladd@0.2.3` release and installs and builds all six components in an isolated React project.
 
 After modifying any file referenced in `registry.json`, run:
 

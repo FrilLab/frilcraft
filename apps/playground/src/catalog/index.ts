@@ -57,6 +57,17 @@ export const componentCatalog: readonly ComponentCatalogEntry[] = [
     previewImage: "previews/step-flow.svg",
     load: async () => (await import("./entries/step-flow.js")).componentDetail,
   },
+  {
+    id: "balance-scale",
+    name: "Balance Scale",
+    description: "Weigh two options on a scale that tips toward the heavier side.",
+    category: "interaction",
+    tags: ["comparison", "animation"],
+    badges: ["React", "Tailwind"],
+    installable: true,
+    previewImage: "previews/balance-scale.svg",
+    load: async () => (await import("./entries/balance-scale.js")).componentDetail,
+  },
 ];
 
 export type { ComponentCategory, ComponentTag } from "./metadata.js";
