@@ -11,7 +11,7 @@
     "paths": {
       "@/*": ["./apps/playground/src/*"]
     },
-    "customConditions": ["development"],
+    "customConditions": ["@frilcraft/source"],
     "jsx": "react-jsx",
     "strict": true,
     "verbatimModuleSyntax": true,

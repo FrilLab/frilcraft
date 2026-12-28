@@ -7,7 +7,7 @@ on:
     paths:
       - "registry.json"
       - "apps/playground/src/catalog/**"
-      - "packages/interactive/src/components/envelope-reveal/**"
+      - "packages/frilcraft/src/interactive/**"
       - "scripts/check-friladd-add.sh"
       - ".github/workflows/friladd-integration.yml"
   push:
@@ -15,7 +15,7 @@ on:
     paths:
       - "registry.json"
       - "apps/playground/src/catalog/**"
-      - "packages/interactive/src/components/envelope-reveal/**"
+      - "packages/frilcraft/src/interactive/**"
       - "scripts/check-friladd-add.sh"
       - ".github/workflows/friladd-integration.yml"
   workflow_dispatch:

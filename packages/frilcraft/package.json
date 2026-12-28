@@ -1,0 +1,102 @@
+{
+  "name": "frilcraft",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive React components for the web",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FrilLab/frilcraft.git",
+    "directory": "packages/frilcraft"
+  },
+  "homepage": "https://github.com/FrilLab/frilcraft#readme",
+  "bugs": "https://github.com/FrilLab/frilcraft/issues",
+  "keywords": [
+    "frilcraft",
+    "react",
+    "components",
+    "interactive",
+    "animation"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "@frilcraft/source": "./src/index.ts",
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./interactive": {
+      "@frilcraft/source": "./src/interactive/index.ts",
+      "types": "./dist/types/interactive/index.d.ts",
+      "default": "./dist/interactive/index.js"
+    },
+    "./interactive.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/styles.css"
+    },
+    "./interactive/envelope-reveal": {
+      "@frilcraft/source": "./src/interactive/envelope-reveal/index.ts",
+      "types": "./dist/types/interactive/envelope-reveal/index.d.ts",
+      "default": "./dist/interactive/envelope-reveal.js"
+    },
+    "./interactive/envelope-reveal.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/envelope-reveal.css"
+    },
+    "./interactive/wedding-journey": {
+      "@frilcraft/source": "./src/interactive/wedding-journey/package-entry.tsx",
+      "types": "./dist/types/interactive/wedding-journey/package-entry.d.ts",
+      "default": "./dist/interactive/wedding-journey.js"
+    },
+    "./interactive/wedding-journey.css": {
+      "@frilcraft/source": "./src/interactive/wedding-journey/wedding-journey.css",
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/wedding-journey.css"
+    },
+    "./interactive/image-compare": {
+      "@frilcraft/source": "./src/interactive/image-compare/index.ts",
+      "types": "./dist/types/interactive/image-compare/index.d.ts",
+      "default": "./dist/interactive/image-compare.js"
+    },
+    "./interactive/image-compare.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/image-compare.css"
+    },
+    "./interactive/flip-card": {
+      "@frilcraft/source": "./src/interactive/flip-card/index.ts",
+      "types": "./dist/types/interactive/flip-card/index.d.ts",
+      "default": "./dist/interactive/flip-card.js"
+    },
+    "./interactive/flip-card.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/flip-card.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build && node scripts/build-css.mjs && tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "cn": "^0.5.2"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT"
+}

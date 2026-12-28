@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile, copyFile } from "node:fs/promises";
-import { join } from "node:path";
+import { copyFile, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -8,27 +8,22 @@ import ts from "typescript-api";
 import { build } from "vite";
 
 const repositoryRoot = fileURLToPath(new URL("../../../", import.meta.url));
-const componentSourceDirectory = join(repositoryRoot, "packages/interactive/src/components/envelope-reveal");
-const weddingJourneySourceDirectory = join(repositoryRoot, "packages/interactive/src/components/wedding-journey");
+const registry = JSON.parse(await readFile(join(repositoryRoot, "registry.json"), "utf8"));
 const isolatedApplication = await mkdtemp(join(repositoryRoot, "tests/consumers/source-vite/.consumer-"));
-const copiedFiles = ["EnvelopeReveal.tsx", "index.ts"];
-const weddingJourneyFiles = ["WeddingJourney.tsx", "index.ts", "wedding-journey.css", "WeddingJourneyArtwork.ts"];
 
 try {
-  const componentDirectory = join(isolatedApplication, "src/components/envelope-reveal");
-  await mkdir(componentDirectory, { recursive: true });
-  await Promise.all(copiedFiles.map((name) => copyFile(
-    join(componentSourceDirectory, name),
-    join(componentDirectory, name),
-  )));
-  const weddingJourneyDirectory = join(isolatedApplication, "src/components/wedding-journey");
-  await mkdir(weddingJourneyDirectory, { recursive: true });
-  await Promise.all(weddingJourneyFiles.map((name) => copyFile(
-    join(weddingJourneySourceDirectory, name),
-    join(weddingJourneyDirectory, name),
-  )));
-  await copyFile(join(repositoryRoot, "LICENSE"), join(isolatedApplication, "LICENSE"));
-  await copyFile(join(repositoryRoot, "LICENSE"), join(weddingJourneyDirectory, "LICENSE"));
+  // Copy the exact canonical files listed in registry.json for every component.
+  const expectedItems = ["envelope-reveal", "wedding-journey", "image-compare", "flip-card"];
+  for (const name of expectedItems) {
+    const item = registry.items.find((entry) => entry.name === name);
+    assert.ok(item, `Registry must include ${name}.`);
+    for (const file of item.files) {
+      const destination = join(isolatedApplication, file.target);
+      await mkdir(dirname(destination), { recursive: true });
+      await copyFile(join(repositoryRoot, file.source), destination);
+    }
+  }
+
   await writeFile(join(isolatedApplication, "package.json"), JSON.stringify({
     name: "frilcraft-source-consumer-validation",
     private: true,
@@ -56,18 +51,28 @@ try {
   await mkdir(join(isolatedApplication, "src"), { recursive: true });
   await writeFile(join(isolatedApplication, "src/main.tsx"), `import { createRoot } from "react-dom/client";
 import { EnvelopeReveal } from "./components/envelope-reveal/index";
+import { FlipCard } from "./components/flip-card/index";
+import { ImageCompare } from "./components/image-compare/index";
 import "./components/wedding-journey/wedding-journey.css";
 import { WeddingJourney } from "./components/wedding-journey/index";
 import "./consumer.css";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Consumer root was not found.");
-createRoot(root).render(<><EnvelopeReveal title="Source consumer validation" /><WeddingJourney names="Copied source validation" locale="en" /></>);
+createRoot(root).render(
+  <>
+    <EnvelopeReveal title="Source consumer validation" />
+    <WeddingJourney names="Copied source validation" locale="en" preview />
+    <ImageCompare before="/before.png" after="/after.png" beforeAlt="Before" afterAlt="After" />
+    <FlipCard front="Front" back="Back" />
+  </>,
+);
 `);
   await writeFile(join(isolatedApplication, "src/consumer.css"), `@import "tailwindcss";
 
 @source "./components/envelope-reveal";
-@source "./components/wedding-journey";
+@source "./components/image-compare";
+@source "./components/flip-card";
 `);
 
   const tsconfigPath = join(isolatedApplication, "tsconfig.json");
@@ -102,19 +107,28 @@ createRoot(root).render(<><EnvelopeReveal title="Source consumer validation" /><
 
   const javascript = (await Promise.all(javascriptFiles.map((name) => readFile(join(assetsDirectory, name), "utf8")))).join("\n");
   const css = (await Promise.all(cssFiles.map((name) => readFile(join(assetsDirectory, name), "utf8")))).join("\n");
-  assert.match(javascript, /Source consumer validation/, "Copied component should be included in the app bundle.");
-  assert.match(javascript, /fc-envelope|envelopeColor/, "Copied component implementation should be included in the app bundle.");
-  assert.match(javascript, /fc-wedding-journey|WeddingJourney/, "Copied Wedding Journey implementation should be included in the app bundle.");
+  assert.match(javascript, /Source consumer validation/, "Copied Envelope Reveal should be included in the app bundle.");
+  assert.match(javascript, /--fc-envelope-color/, "Copied Envelope Reveal implementation should be included in the app bundle.");
+  assert.match(javascript, /fc-wedding-journey/, "Copied Wedding Journey implementation should be included in the app bundle.");
+  assert.match(javascript, /--fc-image-compare-position/, "Copied Image Compare implementation should be included in the app bundle.");
+  assert.match(javascript, /data-face/, "Copied Flip Card implementation should be included in the app bundle.");
   assert.match(javascript, /data:image\/webp;base64/, "Copied Wedding Journey artwork should be embedded in the local artwork module.");
-  assert.doesNotMatch(javascript, /@frillab\/interactive/, "Source consumer must not import the workspace package.");
+  assert.doesNotMatch(javascript, /(?:from\s*|import\s*\()\s*["']frilcraft(?:\/|["'])/, "Source consumer must not import the workspace package.");
+  assert.doesNotMatch(javascript, /@radix-ui\//, "Source consumer must not require Playground Radix primitives.");
   assert.doesNotMatch(javascript, /(?:from\s*|import\s*\()\s*["'](?:three(?:\.js)?|@react-three\/(?:fiber|drei))["']/i, "DOM component bundle must not import a 3D runtime.");
-  assert.match(css, /perspective:\s*850px/, "Copied-source Tailwind CSS should contain the component perspective utility.");
-  assert.match(css, /clip-path:\s*polygon/, "Copied-source Tailwind CSS should contain envelope geometry utilities.");
+
+  assert.match(css, /perspective:\s*850px/, "Copied-source Tailwind CSS should contain Envelope Reveal's perspective utility.");
+  assert.match(css, /clip-path:\s*polygon/, "Copied-source Tailwind CSS should contain Envelope Reveal geometry utilities.");
+  assert.match(css, /--fc-image-compare-position/, "Copied-source Tailwind CSS should contain Image Compare divider utilities.");
+  assert.match(css, /perspective:\s*1100px/, "Copied-source Tailwind CSS should contain Flip Card's perspective utility.");
   assert.match(css, /prefers-reduced-motion/, "Copied-source Tailwind CSS should honor reduced-motion utilities.");
   assert.match(css, /\.fc-wedding-journey/, "Copied-source build should include the Wedding Journey stylesheet.");
-  assert.deepEqual(await readdir(componentDirectory), [...copiedFiles].sort(), "The consumer should not require a component stylesheet.");
-  assert.deepEqual(await readdir(weddingJourneyDirectory), [...weddingJourneyFiles, "LICENSE"].sort(), "The Wedding Journey consumer should receive its source, artwork, stylesheet, and license files.");
-  console.log("Source consumer passed: copied Envelope Reveal and Wedding Journey files typecheck and build without the workspace package.");
+
+  for (const name of expectedItems) {
+    const dir = join(isolatedApplication, "src/components", name);
+    assert.ok((await readdir(dir)).includes("LICENSE"), `${name} copy must retain the MIT LICENSE file.`);
+  }
+  console.log("Source consumer passed: all 4 copied Registry components typecheck and build without the workspace package.");
 } finally {
   await rm(isolatedApplication, { recursive: true, force: true });
 }

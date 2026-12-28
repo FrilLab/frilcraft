@@ -2,14 +2,24 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
+import { componentCatalog } from "../src/catalog/index.ts";
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(appRoot, "dist");
 const manifest = JSON.parse(await readFile(join(dist, ".vite/manifest.json"), "utf8"));
-const entries = Object.entries(manifest);
-const htmlEntry = manifest["index.html"];
-assert.ok(htmlEntry, "Vite production manifest must include the HTML entry");
+const readOutput = (file) => readFile(join(dist, file), "utf8");
+const runtime3d = /(?:from|import\()\s*["'](?:three(?:\/|["'])|@react-three\/(?:fiber|drei))/i;
+/** Uncompressed marker that only the component's implementation contains. */
+const implementationMarkers = {
+  "envelope-reveal": "--fc-envelope-color",
+  "wedding-journey": "fc-wedding-journey__world",
+  "image-compare": "--fc-image-compare-position",
+  "flip-card": "data-face",
+};
+const maxInitialGzip = 130_000;
 
+/** Collect everything a manifest entry loads without a dynamic import. */
 function collectStaticFiles(entry, seen = new Set()) {
   if (!entry || seen.has(entry.file)) return seen;
   seen.add(entry.file);
@@ -18,54 +28,47 @@ function collectStaticFiles(entry, seen = new Set()) {
   return seen;
 }
 
-const initialFiles = collectStaticFiles(htmlEntry);
-const html = await readFile(join(dist, "index.html"), "utf8");
-const initialScripts = [...html.matchAll(/<script[^>]+src="([^"]+\.js)"/g)].map((match) => match[1].replace(/^\//, ""));
-assert.ok(initialScripts.length > 0, "Production HTML must reference the initial JavaScript entry");
-for (const script of initialScripts) initialFiles.add(script);
+async function readStatic(entry, extension) {
+  const files = [...collectStaticFiles(entry)].filter((file) => file.endsWith(extension));
+  return (await Promise.all(files.map(readOutput))).join("\n");
+}
 
-const initialJavaScript = await Promise.all(
-  [...initialFiles].filter((file) => file.endsWith(".js")).map((file) => readFile(join(dist, file), "utf8")),
-);
-const initialCode = initialJavaScript.join("\n");
-assert.ok(!initialCode.includes("export interface EnvelopeRevealProps"), "Raw component source text leaked into the initial Gallery bundle");
-assert.ok(!initialCode.includes("--fc-envelope-color"), "Envelope Reveal implementation leaked into the initial Gallery bundle");
-assert.ok(!/(?:from|import\()\s*["'](?:three(?:\/|["'])|@react-three\/(?:fiber|drei))/i.test(initialCode), "3D runtime dependencies leaked into the initial Gallery bundle");
+const initialEntry = manifest["index.html"];
+assert.ok(initialEntry, "The manifest must include the HTML entry.");
+const initialCode = await readStatic(initialEntry, ".js");
+const initialCss = await readStatic(initialEntry, ".css");
+const initialGzip = gzipSync(initialCode).length;
+assert.ok(initialGzip <= maxInitialGzip, `Initial JavaScript is ${initialGzip} bytes gzipped; the limit is ${maxInitialGzip}.`);
+assert.doesNotMatch(initialCode, runtime3d, "The Gallery must not load a 3D runtime.");
+assert.ok(!initialCode.includes("data:image/webp;base64"), "Embedded artwork must stay out of the Gallery.");
 
-const reusableBundle = await readFile(join(appRoot, "../../packages/interactive/dist/envelope-reveal.js"), "utf8");
-assert.ok(!/(?:from|import\()\s*["'](?:radix-ui|@radix-ui\/)/i.test(reusableBundle), "Playground Radix dependencies leaked into the reusable component bundle");
-assert.ok(!reusableBundle.includes("components/ui/"), "Playground shadcn/ui source leaked into the reusable component bundle");
+const detailFiles = new Set();
+for (const { id } of componentCatalog) {
+  const marker = implementationMarkers[id];
+  assert.ok(marker, `Add an implementation marker for ${id}.`);
+  const detail = manifest[`src/catalog/entries/${id}.tsx`];
+  const source = manifest[`src/catalog/entries/${id}-source.ts`];
+  assert.ok(detail?.isDynamicEntry, `${id} must load its detail entry on demand.`);
+  assert.ok(source?.isDynamicEntry, `${id} must load its source text on demand.`);
+  detailFiles.add(detail.file);
 
-const initialStylesheets = await Promise.all(
-  [...initialFiles].filter((file) => file.endsWith(".css")).map((file) => readFile(join(dist, file), "utf8")),
-);
-const initialCss = initialStylesheets.join("\n");
-assert.match(initialCss, /perspective:\s*850px/, "Tailwind must scan the reusable component source and emit its perspective utility.");
-assert.match(initialCss, /clip-path:\s*polygon/, "Tailwind must emit the envelope geometry utilities.");
-assert.match(initialCss, /prefers-reduced-motion/, "Tailwind must emit reduced-motion utilities.");
-assert.match(initialCss, /\[data-state=open\]/, "Tailwind must emit the open-state envelope transforms.");
-assert.match(initialCss, /rotateX\(180deg\).*translateY\(-40%\)/, "Tailwind must preserve flap and letter movement transitions.");
+  const detailCode = await readStatic(detail, ".js");
+  const sourceCode = await readStatic(source, ".js");
+  assert.ok(!initialCode.includes(marker), `The ${id} implementation leaked into the Gallery.`);
+  assert.ok(detailCode.includes(marker), `The ${id} detail chunk must contain its implementation.`);
+  assert.doesNotMatch(detailCode, runtime3d, `${id} must not load a 3D runtime.`);
+  const sourceText = /export interface \w+Props/;
+  assert.ok(!sourceText.test(initialCode) && !sourceText.test(detailCode), `${id} source text must stay in its own chunk.`);
+  assert.match(sourceCode, sourceText, `The ${id} source chunk must contain the component source.`);
+  assert.match(sourceCode, /Permission is hereby granted/, `The ${id} source must include the license.`);
+}
+assert.equal(detailFiles.size, componentCatalog.length, "Each detail entry needs its own chunk.");
 
-const dynamicDetails = entries.filter(([key, value]) => key.includes("/catalog/entries/") && value.isDynamicEntry);
-assert.ok(dynamicDetails.length > 0, "Component detail entries must be emitted dynamically");
-assert.equal(new Set(dynamicDetails.map(([, value]) => value.file)).size, dynamicDetails.length, "Each component detail entry must have its own JavaScript chunk");
-const detailEntry = dynamicDetails.find(([key]) => key.endsWith("/catalog/entries/envelope-reveal.tsx"));
-assert.ok(detailEntry, "Envelope Reveal must be emitted as a dynamic detail entry");
-const detailCode = await readFile(join(dist, detailEntry[1].file), "utf8");
-assert.ok(detailCode.includes("--fc-envelope-color"), "The lazy detail chunk must include the actual component implementation");
-assert.ok(detailCode.includes("export interface EnvelopeRevealProps"), "The lazy detail chunk must include source text for the source-files panel");
-assert.ok(!html.includes("envelope-reveal"), "Component-specific assets must not be linked by the initial HTML");
+for (const [pattern, reason] of [
+  [/perspective:\s*850px/, "Envelope Reveal utilities"],
+  [/perspective:\s*1100px/, "Flip Card utilities"],
+  [/--fc-image-compare-position/, "Image Compare utilities"],
+  [/prefers-reduced-motion/, "reduced-motion utilities"],
+]) assert.match(initialCss, pattern, `Tailwind must emit ${reason}.`);
 
-const weddingDetailEntry = dynamicDetails.find(([key]) => key.endsWith("/catalog/entries/wedding-journey.tsx"));
-assert.ok(weddingDetailEntry, "Wedding Journey must be emitted as a dynamic detail entry");
-const weddingDetailCode = await readFile(join(dist, weddingDetailEntry[1].file), "utf8");
-assert.ok(weddingDetailCode.includes("fc-wedding-journey"), "The lazy Wedding Journey detail chunk must include the component implementation");
-assert.ok(!weddingDetailCode.includes("data:image/webp;base64"), "Large embedded artwork must stay out of the preview detail chunk");
-const weddingSourceEntry = manifest["src/catalog/entries/wedding-journey-source.ts"];
-assert.ok(weddingSourceEntry?.isDynamicEntry, "Wedding Journey source copy must be loaded by a separate dynamic import");
-const weddingSourceCode = await readFile(join(dist, weddingSourceEntry.file), "utf8");
-assert.ok(weddingSourceCode.includes("data:image/webp;base64"), "The deferred source chunk must contain the embedded local artwork");
-assert.ok(weddingSourceCode.length > 2_000_000, "The full artwork source should remain isolated from the preview bundle");
-assert.ok(!initialCode.includes("data:image/webp;base64"), "Embedded artwork must not ship with the initial Gallery bundle");
-
-console.log(`Playground bundle boundaries verified: ${initialScripts.length} initial script(s), Wedding Journey preview in ${weddingDetailEntry[1].file}, and embedded artwork deferred to ${weddingSourceEntry.file}.`);
+console.log(`Playground bundle verified: ${(initialGzip / 1000).toFixed(1)} kB gzipped initial JavaScript, ${componentCatalog.length} lazy components.`);

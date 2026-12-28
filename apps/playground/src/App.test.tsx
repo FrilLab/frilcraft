@@ -5,9 +5,23 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App.js";
 import { componentCatalog } from "./catalog/index.js";
 
-async function renderDetail() {
-  render(<App />);
+function openRoute(path: string) {
+  window.history.replaceState(null, "", path);
+  return render(<App />);
+}
+
+async function openEnvelope() {
+  const view = openRoute("/components/envelope-reveal");
   await screen.findByRole("button", { name: "Open the letter" });
+  return view;
+}
+
+const usageCode = () => screen.getByRole("region", { name: "Usage" }).querySelector("code")!.textContent ?? "";
+const cardNames = () => screen.queryAllByRole("article").map((card) => within(card).getByRole("link").textContent);
+
+function mockClipboard(writeText = vi.fn().mockResolvedValue(undefined)) {
+  Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+  return writeText;
 }
 
 async function historyMove(direction: "back" | "forward") {
@@ -19,35 +33,88 @@ async function historyMove(direction: "back" | "forward") {
   });
 }
 
-describe("Playground", () => {
-  beforeEach(() => {
-    vi.restoreAllMocks();
-    window.history.replaceState(null, "", "/components/envelope-reveal");
+beforeEach(() => {
+  vi.restoreAllMocks();
+  localStorage.clear();
+  document.documentElement.classList.remove("dark");
+});
+
+describe("gallery", () => {
+  it("lists every registered component without loading its implementation", async () => {
+    const loads = componentCatalog.map((entry) => vi.spyOn(entry, "load"));
+    openRoute("/");
+
+    expect(cardNames()).toEqual(["Envelope Reveal", "Wedding Journey", "Image Compare", "Flip Card"]);
+    expect(screen.getByRole("status")).toHaveTextContent("4 components");
+    await userEvent.setup().type(screen.getByRole("searchbox", { name: "Find a component" }), "DRAG");
+    expect(cardNames()).toEqual(["Image Compare"]);
+    expect(window.location.search).toBe("?q=DRAG");
+    for (const load of loads) expect(load).not.toHaveBeenCalled();
   });
 
-  it("opens the editorial gallery and navigates to details and back", async () => {
+  it("combines category and tag filters and clears them after an empty result", async () => {
     const user = userEvent.setup();
-    window.history.replaceState(null, "", "/");
-    render(<App />);
-    expect(screen.getByRole("heading", { name: "Small details. Made to move." })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "Explore Envelope Reveal" })).toHaveLength(1);
-    expect(screen.queryByRole("button", { name: "Open the letter" })).not.toBeInTheDocument();
-    expect(screen.queryByText("WORKSPACE")).not.toBeInTheDocument();
-    expect(screen.getByRole("navigation", { name: "Main navigation" })).toHaveTextContent("Components");
+    openRoute("/");
 
-    await user.click(screen.getByRole("link", { name: "Explore Envelope Reveal" }));
+    await user.click(screen.getByRole("button", { name: "Gallery" }));
+    expect(cardNames()).toEqual(["Image Compare"]);
+    await user.click(screen.getByRole("button", { name: "Interaction" }));
+    await user.click(screen.getByRole("button", { name: "Reveal" }));
+    await user.click(screen.getByRole("button", { name: "Card" }));
+    expect(cardNames()).toEqual(["Flip Card"]);
+    expect(window.location.search).toBe("?category=interaction&tag=reveal&tag=card");
+
+    await user.type(screen.getByRole("searchbox"), "no such component");
+    expect(screen.getByRole("heading", { name: "No components found" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(cardNames()).toHaveLength(4);
+    expect(window.location.search).toBe("");
+    expect(screen.queryByRole("button", { name: "Clear filters" })).not.toBeInTheDocument();
+  });
+
+  it("restores filters from a shared URL and through browser history", async () => {
+    const user = userEvent.setup();
+    openRoute("/?category=interaction&tag=invitation&q=garden");
+    expect(cardNames()).toEqual(["Wedding Journey"]);
+    expect(screen.getByRole("searchbox")).toHaveValue("garden");
+    expect(screen.getByRole("button", { name: "Invitation" })).toHaveAttribute("aria-pressed", "true");
+
+    await user.click(screen.getByRole("button", { name: "Clear filters" }));
+    await user.click(screen.getByRole("button", { name: "Drag" }));
+    await historyMove("back");
+    expect(screen.getByRole("button", { name: "Drag" })).toHaveAttribute("aria-pressed", "false");
+    await historyMove("forward");
+    expect(screen.getByRole("button", { name: "Drag" })).toHaveAttribute("aria-pressed", "true");
+    expect(cardNames()).toEqual(["Image Compare"]);
+  });
+
+  it("opens a component and returns", async () => {
+    const user = userEvent.setup();
+    openRoute("/");
+    await user.click(screen.getByRole("link", { name: "Envelope Reveal" }));
     expect(window.location.pathname).toBe("/components/envelope-reveal");
     expect(await screen.findByRole("button", { name: "Open the letter" })).toBeInTheDocument();
+    expect(document.title).toBe("Envelope Reveal · FrilCraft");
 
-    await historyMove("back");
-    expect(window.location.pathname).toBe("/");
-    expect(screen.getByRole("heading", { name: "Small details. Made to move." })).toBeInTheDocument();
-    await historyMove("forward");
-    expect(await screen.findByRole("button", { name: "Open the letter" })).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "All components" }));
+    expect(screen.getByRole("heading", { level: 1, name: "Interactive React components" })).toBeInTheDocument();
+    expect(document.title).toBe("FrilCraft Playground");
   });
 
-  it("loads direct component paths and shows a useful not-found state for unknown URLs", async () => {
-    const view = render(<App />);
+  it("switches and remembers the theme", async () => {
+    const user = userEvent.setup();
+    openRoute("/");
+    await user.click(screen.getByRole("button", { name: "Use dark theme" }));
+    expect(document.documentElement).toHaveClass("dark");
+    expect(localStorage.getItem("frilcraft-theme")).toBe("dark");
+    await user.click(screen.getByRole("button", { name: "Use light theme" }));
+    expect(document.documentElement).not.toHaveClass("dark");
+  });
+});
+
+describe("component detail", () => {
+  it("opens direct links with a trailing slash and explains unknown ones", async () => {
+    openRoute("/components/envelope-reveal/");
     expect(await screen.findByRole("button", { name: "Open the letter" })).toBeInTheDocument();
 
     act(() => {
@@ -56,243 +123,140 @@ describe("Playground", () => {
     });
     expect(screen.getByRole("heading", { name: "Component not found." })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Back to all components" })).toHaveAttribute("href", "/");
-
-    view.unmount();
   });
 
-  it("registers both components and renders the Envelope Reveal package component in its preview", async () => {
-    await renderDetail();
-
-    expect(componentCatalog.map(({ id }) => id)).toEqual(["envelope-reveal", "wedding-journey"]);
-    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveTextContent("All components");
-    expect(screen.getByRole("heading", { name: "Try the preview" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Interaction" })).toHaveAttribute("href", "/?category=interaction");
-    expect(screen.getByRole("button", { name: "Open the letter" })).toBeInTheDocument();
-    expect(document.querySelector('[data-component="envelope-reveal"]')).toHaveTextContent("A little something, just for you.");
-    expect(screen.getByText("Click the envelope to open it")).toBeInTheDocument();
-  });
-
-  it("filters the gallery from lightweight metadata and keeps detail loading lazy", async () => {
-    const load = vi.spyOn(componentCatalog[0]!, "load");
-    window.history.replaceState(null, "", "/");
+  it("updates the preview and usage code together, and Reset restores both", async () => {
     const user = userEvent.setup();
-    render(<App />);
+    await openEnvelope();
+    expect(usageCode()).toContain("<EnvelopeReveal />");
 
-    expect(screen.getByRole("status")).toHaveTextContent("2 components");
-    expect(screen.getByRole("button", { name: "Interaction" })).toHaveAttribute("aria-pressed", "false");
-    expect(load).not.toHaveBeenCalled();
-
-    const search = screen.getByRole("searchbox", { name: "Find a component" });
-    await user.type(search, "INVITATION");
-    expect(screen.getAllByRole("link", { name: "Explore Envelope Reveal" })).toHaveLength(1);
-    expect(window.location.search).toContain("q=INVITATION");
-    expect(load).not.toHaveBeenCalled();
-
-    await user.clear(search);
-    await user.type(search, "Envelope Reveal");
-    expect(search).toHaveValue("Envelope Reveal");
-    expect(window.location.search).toContain("q=Envelope+Reveal");
-    expect(screen.getAllByRole("link", { name: "Explore Envelope Reveal" })).toHaveLength(1);
-    expect(load).not.toHaveBeenCalled();
-
-    await user.clear(search);
-    const card = screen.getAllByRole("article").find((article) => within(article).queryByRole("link", { name: "Explore Envelope Reveal" }))!;
-    await user.click(within(card).getByRole("button", { name: "Reveal" }));
-    expect(window.location.search).toBe("?tag=reveal");
-    expect(within(card).getByRole("button", { name: "Reveal" })).toHaveAttribute("aria-pressed", "true");
-    expect(load).not.toHaveBeenCalled();
-  });
-
-  it("combines accessible filters, reports empty results, and clears them", async () => {
-    window.history.replaceState(null, "", "/");
-    const user = userEvent.setup();
-    render(<App />);
-
-    const interaction = screen.getByRole("button", { name: "Interaction" });
-    interaction.focus();
-    await user.keyboard("{Enter}");
-    expect(interaction).toHaveAttribute("aria-pressed", "true");
-    expect(window.location.search).toBe("?category=interaction");
-
-    await user.type(screen.getByRole("searchbox", { name: "Find a component" }), "no such component");
-    expect(screen.getByRole("heading", { name: "No components found" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Clear all filters" })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Clear all filters" }));
-    expect(screen.getByRole("status")).toHaveTextContent("2 components");
-    expect(window.location.search).toBe("");
-  });
-
-  it("restores category and tag state through browser back and forward", async () => {
-    window.history.replaceState(null, "", "/");
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(screen.getByRole("button", { name: "Interaction" }));
-    await user.click(screen.getAllByRole("button", { name: "Reveal" })[0]!);
-    expect(window.location.search).toBe("?category=interaction&tag=reveal");
-    expect(screen.getAllByRole("button", { name: "Reveal" })[0]).toHaveAttribute("aria-pressed", "true");
-
-    await historyMove("back");
-    expect(window.location.search).toBe("?category=interaction");
-    expect(screen.getAllByRole("button", { name: "Reveal" })[0]).toHaveAttribute("aria-pressed", "false");
-
-    await historyMove("forward");
-    expect(window.location.search).toBe("?category=interaction&tag=reveal");
-    expect(screen.getAllByRole("button", { name: "Reveal" })[0]).toHaveAttribute("aria-pressed", "true");
-  });
-
-  it("shows component-aware FrilAdd install instructions and the alias alternative", async () => {
-    const user = userEvent.setup();
-    await renderDetail();
-
-    expect(screen.getByRole("heading", { name: "Install with FrilAdd" })).toBeInTheDocument();
-    expect(screen.getByText("npx --yes friladd@latest registry add frilcraft https://raw.githubusercontent.com/FrilLab/frilcraft/main/registry.json --global --default")).toBeInTheDocument();
-    expect(screen.getByText("npx --yes friladd@latest add envelope-reveal")).toBeInTheDocument();
-    expect(screen.getByText(/Run once for a global setup/)).toBeInTheDocument();
-    expect(screen.getByText(/can replace your current default/)).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Source Files" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Workspace Usage" })).toBeInTheDocument();
-
-    await user.click(screen.getByText("Alternative: use the explicit Registry alias"));
-    expect(screen.getByText("npx --yes friladd@latest add frilcraft/envelope-reveal")).toBeInTheDocument();
-  });
-
-  it("copies registration and install commands with independent status feedback", async () => {
-    const user = userEvent.setup();
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: { writeText },
-    });
-    await renderDetail();
-
-    await user.click(screen.getByRole("button", { name: "Copy FrilAdd registration command" }));
-    await waitFor(() => expect(screen.getByText("Registration command copied.")).toBeInTheDocument());
-    await user.click(screen.getByRole("button", { name: "Copy Envelope Reveal install command" }));
-    await waitFor(() => expect(screen.getByText("Install command copied.")).toBeInTheDocument());
-
-    expect(writeText).toHaveBeenNthCalledWith(1, "npx --yes friladd@latest registry add frilcraft https://raw.githubusercontent.com/FrilLab/frilcraft/main/registry.json --global --default");
-    expect(writeText).toHaveBeenNthCalledWith(2, "npx --yes friladd@latest add envelope-reveal");
-    expect(screen.getByText("Registration command copied.")).toBeInTheDocument();
-  });
-
-  it("updates the preview immediately and reset restores component defaults", async () => {
-    const user = userEvent.setup();
-    await renderDetail();
-
-    const title = screen.getByLabelText("Title");
-    await user.clear(title);
-    await user.type(title, "Save the date");
-    expect(screen.getByText("Save the date")).toBeInTheDocument();
-
+    const title = 'Sam said "hello" \\ again — こんにちは';
+    const message = "First line\nSecond line with 'quotes' and \\\nThird line 😀";
+    fireEvent.change(screen.getByLabelText("Title"), { target: { value: title } });
+    fireEvent.change(screen.getByLabelText("Message"), { target: { value: message } });
     fireEvent.change(screen.getByLabelText("Envelope color"), { target: { value: "#123456" } });
-    expect(document.querySelector('[data-component="envelope-reveal"]')).toHaveStyle({ "--fc-envelope-color": "#123456" });
-    expect(screen.getByRole("tabpanel")).toHaveTextContent('envelopeColor={"#123456"}');
 
-    await user.click(screen.getByRole("button", { name: /Reset/ }));
-    expect(screen.getByText("You're invited")).toBeInTheDocument();
-    expect(document.querySelector('[data-component="envelope-reveal"]')).toHaveStyle({ "--fc-envelope-color": "#d9bda7" });
-  });
-
-  it("uses keyboard-accessible Radix tabs and focused property tooltips", async () => {
-    const user = userEvent.setup();
-    await renderDetail();
-
-    const titleHint = screen.getByRole("button", { name: "About Title" });
-    titleHint.focus();
-    expect(await screen.findByRole("tooltip")).toHaveTextContent("The main line printed on the revealed letter.");
-
-    const copiedSourceTab = screen.getByRole("tab", { name: "Copied Source Usage" });
-    await user.click(copiedSourceTab);
-    await user.keyboard("{ArrowRight}");
-    expect(screen.getByRole("tab", { name: "Workspace Usage" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("@frillab/interactive is private and unpublished");
-  });
-
-  it("generates valid copied-source TSX for current text and workspace TSX for the private package", async () => {
-    const user = userEvent.setup();
-    await renderDetail();
-
-    const initialCode = screen.getByRole("tabpanel").textContent ?? "";
-    expect(initialCode).toContain('import { EnvelopeReveal } from "./components/envelope-reveal";');
-    expect(initialCode).not.toContain(".css");
-    expect(initialCode).toContain("<EnvelopeReveal />");
-
-    const titleValue = 'Sam said "hello" \\ again — こんにちは';
-    const messageValue = "First line\nSecond line with 'quotes' and \\\nThird line 😀";
-    fireEvent.change(screen.getByLabelText("Title"), { target: { value: titleValue } });
-    fireEvent.change(screen.getByLabelText("Message"), { target: { value: messageValue } });
-
-    const code = screen.getByRole("tabpanel").textContent ?? "";
-    expect(code).toContain(`title={${JSON.stringify(titleValue)}}`);
-    expect(code).toContain(`message={${JSON.stringify(messageValue)}}`);
-    expect(code).not.toContain('title={"You\'re invited"}');
-    expect(ts.transpileModule(code, {
+    const component = () => document.querySelector('[data-component="envelope-reveal"]');
+    expect(screen.getByText(title)).toBeInTheDocument();
+    expect(component()).toHaveStyle({ "--fc-envelope-color": "#123456" });
+    expect(usageCode()).toContain(`title={${JSON.stringify(title)}}`);
+    expect(usageCode()).toContain(`message={${JSON.stringify(message)}}`);
+    expect(usageCode()).toContain('envelopeColor={"#123456"}');
+    expect(ts.transpileModule(usageCode(), {
       compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
       reportDiagnostics: true,
-    }).diagnostics?.filter(({ category }) => category === ts.DiagnosticCategory.Error)).toHaveLength(0);
+    }).diagnostics).toEqual([]);
 
-    await user.click(screen.getByRole("tab", { name: "Workspace Usage" }));
-    const workspaceCode = screen.getByRole("tabpanel").textContent ?? "";
-    expect(workspaceCode).toContain('from "@frillab/interactive/envelope-reveal"');
-    expect(workspaceCode).not.toContain(".css");
-    expect(workspaceCode).toContain(`title={${JSON.stringify(titleValue)}}`);
-    expect(workspaceCode).toContain("private and unpublished");
+    await user.click(screen.getByRole("button", { name: "Open the letter" }));
+    await user.click(screen.getByRole("button", { name: "Reset" }));
+    expect(component()).toHaveStyle({ "--fc-envelope-color": "#d9bda7" });
+    expect(screen.getByRole("button", { name: "Open the letter" })).toBeInTheDocument();
+    expect(usageCode()).toContain("<EnvelopeReveal />");
   });
 
-  it("shows and copies each actual source file separately, including the MIT license", async () => {
+  it("keeps the Flip Card, its property, and its code in step", async () => {
     const user = userEvent.setup();
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: { writeText },
-    });
-    await renderDetail();
+    openRoute("/components/flip-card");
+    await user.click(await screen.findByRole("button", { name: "Show back" }));
 
-    await user.click(screen.getByRole("tab", { name: "Source Files" }));
-    expect(screen.getByText(/Copy all files into src\/components\/envelope-reveal/)).toBeInTheDocument();
-    expect(screen.getByText(/Install React 19, cn, and Tailwind CSS v4/)).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Source file EnvelopeReveal.tsx" })).toHaveTextContent("export function EnvelopeReveal");
-    expect(screen.getByRole("region", { name: "Source file index.ts" })).toHaveTextContent("./EnvelopeReveal.js");
-    expect(screen.getByRole("region", { name: "Source file LICENSE" })).toHaveTextContent("Copyright (c) 2026 FrilLab");
-    expect(screen.queryByText(/@frillab\/interactive/)).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Show the back")).toBeChecked();
+    expect(usageCode()).toContain("defaultFlipped={true}");
+    await user.click(screen.getByLabelText("Show the back"));
+    expect(screen.getByRole("button", { name: "Show back" })).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText("Turn axis"), "x");
+    expect(document.querySelector('[data-component="flip-card"]')).toHaveAttribute("data-axis", "x");
+    expect(usageCode()).toContain('axis={"x"}');
+  });
 
-    const files = [
+  it("connects every Image Compare property to the preview", async () => {
+    const user = userEvent.setup();
+    openRoute("/components/image-compare");
+    const slider = await screen.findByRole("slider");
+    expect(slider).toHaveAttribute("aria-valuenow", "50");
+    expect(usageCode()).toContain('before={"/images/garden-before.webp"}');
+
+    const position = screen.getByLabelText("Initial position");
+    await user.clear(position);
+    await user.type(position, "20");
+    expect(screen.getByRole("slider")).toHaveAttribute("aria-valuenow", "20");
+    await user.selectOptions(screen.getByLabelText("Direction"), "vertical");
+    expect(screen.getByRole("slider")).toHaveAttribute("aria-orientation", "vertical");
+    await user.selectOptions(screen.getByLabelText("Example images"), "layout");
+    expect(screen.getByRole("img", { name: "Wireframe of a hiking website" })).toHaveAttribute("src", "/samples/image-compare/layout-before.svg");
+    await user.click(screen.getByLabelText("Show labels"));
+    expect(screen.queryByText("Before")).not.toBeInTheDocument();
+    for (const line of ["initialPosition={20}", 'direction={"vertical"}', "showLabels={false}", "layout-after.svg"]) {
+      expect(usageCode()).toContain(line);
+    }
+  });
+
+  it("gives the Wedding Journey links real sections to open", async () => {
+    const user = userEvent.setup();
+    openRoute("/components/wedding-journey");
+    await user.click(await screen.findByRole("link", { name: /Skip to the invitation/ }));
+    const actions = screen.getByRole("navigation", { name: "Invitation details" });
+    for (const link of within(actions).getAllByRole("link")) {
+      expect(document.querySelector(link.getAttribute("href")!)).toBeInTheDocument();
+    }
+    await user.selectOptions(screen.getByLabelText("Language"), "ko");
+    expect(screen.getByRole("region", { name: "신랑 신부를 만나러 가는 길" })).toBeInTheDocument();
+  });
+
+  it("explains a property when its hint has focus", async () => {
+    await openEnvelope();
+    act(() => screen.getByRole("button", { name: "About Title" }).focus());
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("The main line printed on the revealed letter.");
+  });
+});
+
+describe("installation", () => {
+  it("offers FrilAdd, source, and an honest npm status", async () => {
+    const user = userEvent.setup();
+    await openEnvelope();
+
+    expect(screen.getByText("npx --yes friladd@latest registry add frilcraft https://raw.githubusercontent.com/FrilLab/frilcraft/main/registry.json --global --default")).toBeInTheDocument();
+    expect(screen.getByText("npx --yes friladd@latest add envelope-reveal")).toBeInTheDocument();
+    expect(screen.getByText("npx --yes friladd@latest add frilcraft/envelope-reveal")).toBeInTheDocument();
+    expect(usageCode()).toContain('from "./components/envelope-reveal";');
+
+    await user.click(screen.getByRole("tab", { name: "FrilAdd" }));
+    await user.keyboard("{ArrowRight}{ArrowRight}");
+    expect(screen.getByRole("tab", { name: "npm" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Not on npm yet.")).toBeInTheDocument();
+    expect(screen.queryByText(/npm install/)).not.toBeInTheDocument();
+    expect(usageCode()).toContain('from "frilcraft/interactive/envelope-reveal";');
+    expect(usageCode()).toContain('import "frilcraft/interactive/envelope-reveal.css";');
+  });
+
+  it("copies the current usage code, commands, and complete source files", async () => {
+    const user = userEvent.setup();
+    const writeText = mockClipboard();
+    await openEnvelope();
+    fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Save the date" } });
+
+    await user.click(screen.getByRole("button", { name: "Copy usage code" }));
+    expect(writeText).toHaveBeenLastCalledWith(usageCode());
+    expect(usageCode()).toContain("Save the date");
+    expect(await screen.findByText("Copied")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Copy install command" }));
+    expect(writeText).toHaveBeenLastCalledWith("npx --yes friladd@latest add envelope-reveal");
+
+    await user.click(screen.getByRole("tab", { name: "Source" }));
+    for (const [file, content] of [
       ["EnvelopeReveal.tsx", "export function EnvelopeReveal"],
       ["index.ts", "./EnvelopeReveal.js"],
-      ["LICENSE", "Copyright (c) 2026 FrilLab"],
-    ];
-    for (const [filename, content] of files) {
-      await user.click(screen.getByRole("button", { name: `Copy ${filename}` }));
+      ["LICENSE", "Permission is hereby granted"],
+    ] as const) {
+      await user.click(await screen.findByRole("button", { name: `Copy ${file}` }));
       expect(writeText.mock.calls.at(-1)?.[0]).toContain(content);
     }
-    expect(writeText.mock.calls.at(-1)?.[0]).toContain("Permission is hereby granted");
   });
 
-  it("shows an error state when clipboard access is rejected", async () => {
+  it("reports a rejected clipboard", async () => {
     const user = userEvent.setup();
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: { writeText: vi.fn().mockRejectedValue(new Error("clipboard unavailable")) },
-    });
-    await renderDetail();
-
-    await user.click(screen.getByRole("button", { name: "Copy local source usage" }));
-
-    await waitFor(() => {
-      expect(screen.getByRole("status")).toHaveTextContent("Copy failed. Select the code in the panel and copy it manually.");
-    });
-  });
-
-  it("reports clipboard failures for the install command", async () => {
-    const user = userEvent.setup();
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: { writeText: vi.fn().mockRejectedValue(new Error("clipboard unavailable")) },
-    });
-    await renderDetail();
-
-    await user.click(screen.getByRole("button", { name: "Copy Envelope Reveal install command" }));
-    expect(await screen.findByText("Copy failed for install command. Select the command and copy it manually.")).toBeInTheDocument();
+    mockClipboard(vi.fn().mockRejectedValue(new Error("clipboard unavailable")));
+    await openEnvelope();
+    await user.click(screen.getByRole("button", { name: "Copy usage code" }));
+    await waitFor(() => expect(screen.getByText("Copy failed. Select the text and copy it manually.")).toBeInTheDocument());
   });
 });

@@ -73,4 +73,4 @@ The Playground uses local shadcn/ui source backed by Radix for its own controls.
 - GPU resource sharing, context loss, visibility, and pointer-routing policies.
 - Public npm publishing and a 3D runtime implementation.
 
-The Stage and View interfaces currently in `packages/interactive/src/core/` are type-only design contracts, not implemented APIs. Do not describe them as working runtime features.
+The Stage and View interfaces currently in `packages/frilcraft/src/core/` are type-only design contracts, not implemented APIs. Do not describe them as working runtime features.

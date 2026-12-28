@@ -1,28 +1,11 @@
 import type { ComponentProps } from "react";
 import { cn } from "cn";
 
-type BadgeVariant = "default" | "outline" | "muted";
-
-const variants: Record<BadgeVariant, string> = {
-  default: "border-ink bg-ink text-paper",
-  outline: "border-rule text-muted-foreground",
-  muted: "border-transparent bg-muted text-muted-foreground",
-};
-
-function Badge({
-  className,
-  variant = "default",
-  ...props
-}: ComponentProps<"span"> & { variant?: BadgeVariant }) {
+function Badge({ className, ...props }: ComponentProps<"span">) {
   return (
     <span
       data-slot="badge"
-      data-variant={variant}
-      className={cn(
-        "inline-flex h-6 w-fit items-center justify-center rounded-sm border px-2 text-[10px] font-medium uppercase tracking-[.1em]",
-        variants[variant],
-        className,
-      )}
+      className={cn("inline-flex w-fit items-center rounded-md border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground", className)}
       {...props}
     />
   );

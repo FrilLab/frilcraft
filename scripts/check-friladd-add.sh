@@ -27,8 +27,10 @@ echo "Validate dry-run through the configured default Registry without project w
 friladd add envelope-reveal --project "$CONSUMER" --dry-run
 test "$(find "$CONSUMER" -type f | wc -l | tr -d ' ')" = "0"
 
-echo "Install from the default Registry without --registry"
-friladd add envelope-reveal --project "$CONSUMER"
+echo "Install all four Registry components from the default Registry without --registry"
+for item in envelope-reveal wedding-journey image-compare flip-card; do
+  friladd add "$item" --project "$CONSUMER"
+done
 
 node --input-type=module - "$ROOT" "$CONSUMER" <<'NODE'
 import assert from "node:assert/strict";
@@ -36,9 +38,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 const [root, consumer] = process.argv.slice(2);
 const registry = JSON.parse(readFileSync(join(root, "registry.json"), "utf8"));
-const item = registry.items.find(entry => entry.name === "envelope-reveal");
-assert.ok(item);
-const expected = item.files.map(file => file.target).sort();
+const expected = registry.items.flatMap((item) => item.files.map((file) => file.target)).sort();
 const actual = [];
 function walk(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -50,27 +50,29 @@ function walk(directory) {
 }
 walk(consumer);
 assert.deepEqual(actual.sort(), expected);
-for (const file of item.files) {
-  assert.deepEqual(
-    readFileSync(join(consumer, file.target)),
-    readFileSync(join(root, file.source)),
-    "Installed bytes differ for " + file.target,
-  );
+for (const item of registry.items) {
+  for (const file of item.files) {
+    assert.deepEqual(
+      readFileSync(join(consumer, file.target)),
+      readFileSync(join(root, file.source)),
+      "Installed bytes differ for " + file.target,
+    );
+  }
 }
-console.log(`FrilAdd installed all ${expected.length} manifest files with exact source bytes.`);
+console.log(`FrilAdd installed all ${registry.items.length} items (${expected.length} manifest files) with exact source bytes.`);
 NODE
 
-echo "Check that the explicit Registry alias also installs the selected component"
+echo "Check that the explicit Registry alias also installs a selected component"
 ALIAS_CONSUMER="$TEMP/alias-consumer"
 mkdir -p "$ALIAS_CONSUMER"
-friladd add frilcraft/envelope-reveal --project "$ALIAS_CONSUMER"
+friladd add frilcraft/flip-card --project "$ALIAS_CONSUMER"
 node --input-type=module - "$ROOT" "$ALIAS_CONSUMER" <<'NODE'
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 const [root, consumer] = process.argv.slice(2);
 const registry = JSON.parse(readFileSync(join(root, "registry.json"), "utf8"));
-for (const file of registry.items.find(item => item.name === "envelope-reveal").files) {
+for (const file of registry.items.find((item) => item.name === "flip-card").files) {
   assert.deepEqual(readFileSync(join(consumer, file.target)), readFileSync(join(root, file.source)));
 }
 console.log("Qualified alias install matches the Registry Manifest.");
@@ -100,7 +102,7 @@ cat > "$CONSUMER/package.json" <<'JSON'
     "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "vite": "^8.3.6"
+    "vite": "^8.4.1"
   }
 }
 JSON
@@ -132,18 +134,29 @@ mkdir -p "$CONSUMER/src"
 cat > "$CONSUMER/src/main.tsx" <<'TSX'
 import { createRoot } from "react-dom/client";
 import { EnvelopeReveal } from "./components/envelope-reveal";
+import { FlipCard } from "./components/flip-card";
+import { ImageCompare } from "./components/image-compare";
+import "./components/wedding-journey/wedding-journey.css";
+import { WeddingJourney } from "./components/wedding-journey";
 import "./consumer.css";
 
 const element = document.getElementById("root");
 if (!element) throw new Error("Missing root element");
 createRoot(element).render(
-  <EnvelopeReveal title="FrilAdd independent consumer verification" />,
+  <>
+    <EnvelopeReveal title="FrilAdd independent consumer verification" />
+    <WeddingJourney names="FrilAdd Couple" locale="en" preview />
+    <ImageCompare before="/before.png" after="/after.png" beforeAlt="Before" afterAlt="After" />
+    <FlipCard front="Front" back="Back" />
+  </>,
 );
 TSX
 cat > "$CONSUMER/src/consumer.css" <<'CSS'
 @import "tailwindcss";
 
 @source "./components/envelope-reveal";
+@source "./components/image-compare";
+@source "./components/flip-card";
 CSS
 cat > "$CONSUMER/vite.config.ts" <<'TS'
 import { defineConfig } from "vite";
@@ -158,22 +171,24 @@ echo "Install pinned React consumer tooling and build the independent project"
   cd "$CONSUMER"
   npm install --no-audit --no-fund --save-exact \
     react@19.3.1 react-dom@19.3.1 cn@0.5.2 \
-    vite@8.3.6 typescript@7.0.2 \
+    vite@8.4.1 typescript@7.0.2 \
     tailwindcss@4.3.5 @tailwindcss/vite@4.3.5 \
-    @vitejs/plugin-react@6.3.0 \
+    @vitejs/plugin-react@6.3.1 \
     @types/react@19.3.0 @types/react-dom@19.3.0
   npm run build
 )
 test -f "$CONSUMER/dist/index.html"
 test -n "$(find "$CONSUMER/dist/assets" -name '*.js' -print -quit)"
 test -n "$(find "$CONSUMER/dist/assets" -name '*.css' -print -quit)"
-if grep -RE '@frillab/interactive|from .three|@react-three/(fiber|drei)' "$CONSUMER/src/components"; then
-  echo "ERROR: installed component requires FrilCraft workspace or Three.js" >&2
+if grep -RE 'from ["'\'']frilcraft|@radix-ui/|from .three|@react-three/(fiber|drei)' "$CONSUMER/src/components"; then
+  echo "ERROR: installed component requires FrilCraft workspace, Radix, or Three.js" >&2
   exit 1
 fi
-if ! grep -R -q 'perspective:850px' "$CONSUMER/dist/assets"/*.css; then
-  echo "ERROR: Tailwind did not emit the copied Envelope Reveal styling" >&2
-  exit 1
-fi
+for pattern in 'perspective:850px' '--fc-image-compare-position' 'perspective:1100px' '\.fc-wedding-journey'; do
+  if ! grep -R -E -q -- "$pattern" "$CONSUMER/dist/assets"/*.css; then
+    echo "ERROR: built CSS is missing expected component pattern: $pattern" >&2
+    exit 1
+  fi
+done
 
-echo "FrilAdd 0.2.3 installation and independent React consumer build passed."
+echo "FrilAdd 0.2.3 installation and independent React consumer build passed for all 4 components."

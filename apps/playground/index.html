@@ -3,9 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f6f2" />
-    <meta name="description" content="Explore and customize FrilCraft interactive components." />
+    <meta name="description" content="Try, customize, and copy FrilCraft's interactive React components." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>FrilCraft Playground</title>
+    <script>
+      // Apply the saved or system theme before the first paint.
+      try {
+        const saved = localStorage.getItem("frilcraft-theme");
+        const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

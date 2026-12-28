@@ -2,178 +2,212 @@
 
 **Craft interactive experiences for the web.**
 
-FrilCraft is an early prototype for reusable React 19 components authored in TypeScript and Tailwind CSS v4. Envelope Reveal and Wedding Journey each have a reusable component, Vite Playground preview, editable properties, generated usage examples, and individual source-file copying. The `@frillab/interactive` package is private and unpublished. For projects outside this workspace, use the copied-source workflow or FrilAdd Registry.
+FrilCraft is an interactive React 19 component library (`frilcraft`) authored in TypeScript and styled with Tailwind CSS v4 (with scoped CSS exports for non-Tailwind projects). It ships with a static Vite Playground for live interaction previews, property editing, generated usage examples, and copyable source files.
 
-## Repository structure
+## FrilLab ecosystem
 
-```text
-apps/playground/                  React + TypeScript Playground
-apps/playground/src/components/ui/ Playground-only shadcn/ui controls (Radix)
-packages/interactive/             Reusable React components and package build
-tests/consumers/react-vite/       Built-package React consumer validation
-tests/consumers/source-vite/      Isolated copied-source consumer validation
-scripts/                          Registry sync and verification
-docs/                             Architecture and contributor documentation
-```
+- **FrilLab** — Official homepage, project overview, and news
+- **FrilAssets** — Images, 3D models, textures, and asset platform
+- **FrilCraft** — Interactive React component library (`frilcraft`, this repository)
+- **FrilAdd** — Source-code installation and registry CLI
+- **FrilStudio** — Interactive experiences applied in real products
 
-The Playground Gallery imports only static catalog metadata. It provides name, ID, description, category, and tag search; category and multi-tag filters can be shared through URL query parameters. Detail entries, component implementation JavaScript, and copyable raw source files load only when a user opens a detail route. Tailwind utility CSS is emitted in the shared stylesheet from Playground and component source. The detail preview imports the actual reusable component from `packages/interactive`.
+## Playground
 
-## How the project connects
+- **Expected GitHub Pages URL:** <https://frillab.github.io/frilcraft/>
+- **Deployment status:** The static build, route prerendering (`/frilcraft/components/<id>/` and `404.html`), asset path verification, and GitHub Actions workflow ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) are implemented. Live hosting requires enabling GitHub Pages (**Settings -> Pages -> Source: GitHub Actions**) and merging to `main` (see [GitHub Pages deployment](#github-pages-deployment)).
 
-The package is the source of truth for components; the Playground is a separate application that imports them. The catalog is a list of registered components, not another implementation.
+## Components (`frilcraft/interactive`)
 
-```text
-Browser
-  |
-  v
-Playground App
-  |
-  +-- Gallery -------------------- Lightweight catalog metadata
-  |
-  +-- Component Detail
-        |
-        +-- Lazy-loaded component entry
-                +-- Reusable package component
-                +-- Property controls and usage-code generator
-                +-- Actual source files and FrilAdd commands
-```
+| Component | Import subpath | Category | Styling | Docs |
+| --- | --- | --- | --- | --- |
+| **Envelope Reveal** | `frilcraft/interactive/envelope-reveal` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Envelope Reveal](docs/components/envelope-reveal.md) |
+| **Wedding Journey** | `frilcraft/interactive/wedding-journey` | Interaction | Namespaced CSS + bundled artwork | [Wedding Journey](docs/components/wedding-journey.md) |
+| **Image Compare** | `frilcraft/interactive/image-compare` | Gallery | Tailwind CSS v4 (or scoped CSS) | [Image Compare](docs/components/image-compare.md) |
+| **Flip Card** | `frilcraft/interactive/flip-card` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Flip Card](docs/components/flip-card.md) |
 
-Component implementations live in `packages/interactive/src/components/`. Gallery metadata lives in `apps/playground/src/catalog/index.ts`; each component's implementation imports and detail configuration live under `apps/playground/src/catalog/entries/`. Category IDs, category labels, and the curated semantic tag vocabulary live in `apps/playground/src/catalog/metadata.ts`. Shared filtering and URL query parsing live in `apps/playground/src/catalog/filter.ts`; shared usage-code serialization lives in `apps/playground/src/catalog/codegen.ts`.
+## Installation
 
-Gallery metadata separates three concepts: a **Category** is one primary classification used for navigation, **Tags** are curated semantic filters that can be combined with AND matching, and **Badges** are noninteractive technology labels such as React and Tailwind. New metadata and lazy detail registrations appear in the Gallery and its filters automatically; shared page components do not need component-specific edits. See [Adding components](docs/adding-components.md) for how to choose an existing category and tag or extend the curated tag list.
+### 1. FrilAdd (recommended today — copies source files)
 
-The Playground has two entry points:
+[FrilAdd](https://www.npmjs.com/package/friladd) copies component source files and the MIT license directly into your project so you own and customize the code. FrilAdd does not install npm dependencies or configure Tailwind.
 
-- `/` lists **all registered components** as static preview cards and supports shareable search and filters.
-- `/components/envelope-reveal` opens Envelope Reveal's interactive detail view directly.
-- `/components/wedding-journey` opens the illustrated garden invitation with touch and keyboard movement and a skip link.
-
-Adding metadata and a lazy detail entry adds the card and URL. The gallery uses static preview artwork rather than running every component. See [Project Map](docs/architecture/project-map.md) and [Adding components](docs/adding-components.md).
-
-## Requirements and development
-
-- Node.js `^22.22.2`, `^24.15.0`, or `>=26.0.0` (required by JSDOM 31)
-- npm 10 or newer
-
-```bash
-npm ci
-npm run typecheck
-npm run test
-npm run registry:sync
-npm run test:registry
-npm run build
-npm run dev
-npm run preview
-```
-
-- `dev` starts the Playground at <http://localhost:5173> with Vite HMR.
-- `typecheck` checks package, Playground, consumer, and test TypeScript.
-- `test` runs focused component, Playground, and usage-generator tests.
-- `build` builds the library, Playground, built-package consumer, and isolated source consumer.
-- `build:playground` checks the production bundle manifest to confirm component JavaScript and raw source stay outside the initial Gallery bundle; shared Tailwind CSS includes utilities discovered from registered source files.
-- `registry:sync` updates only changed Registry SHA-256 values from canonical source bytes. Run `npm run test:registry` separately to verify; verification never writes files.
-- `preview` serves the production Playground at <http://localhost:4173>; run `npm run build` first.
-
-TypeScript 7 provides the `tsc` CLI. The `typescript-api` npm alias currently supplies the TypeScript 6 compiler API used by the Registry parser and generated-usage tests.
-
-Tailwind CSS v4 uses the official Vite plugin in the Playground. CSS imports `@import "tailwindcss";`; `@source` directives include reusable component source files. The component package declares `cn` as a runtime dependency and React 19 as a peer dependency. No Three.js, React Three Fiber, or Drei runtime is installed for DOM components.
-
-The Playground uses locally owned shadcn/ui source for its shared Button, Input, Textarea, Badge, Tabs, and Tooltip controls, with Radix primitives for tabs and tooltips. Its `components.json`, `@/*` aliases, and semantic CSS variables are scoped to `apps/playground`. These controls and dependencies are not part of `@frillab/interactive`, copied source, or FrilAdd installation; downstream component consumers need React, `cn`, and Tailwind CSS v4 only.
-
-## Install Envelope Reveal outside this workspace
-
-[FrilAdd](https://www.npmjs.com/package/friladd) is the recommended developer-side installer. Commands use npm's `latest` dist-tag. Register FrilCraft once for your global setup:
+Register the FrilCraft Registry once:
 
 ```bash
 npx --yes friladd@latest registry add frilcraft https://raw.githubusercontent.com/FrilLab/frilcraft/main/registry.json --global --default
 ```
 
-This makes the Registry available across projects and selects FrilCraft as your default; `--default` can replace an existing default Registry selection. Omit it to keep the current default. Then run this from your project directory:
+Then install any component from your React project root:
 
 ```bash
 npx --yes friladd@latest add envelope-reveal
+npx --yes friladd@latest add wedding-journey
+npx --yes friladd@latest add image-compare
+npx --yes friladd@latest add flip-card
 ```
 
-If you registered the alias without making it the default, use the explicit alias instead:
+If you registered the alias without `--default`, use the qualified name (for example `npx --yes friladd@latest add frilcraft/envelope-reveal`). See [FrilAdd installation options](docs/friladd-integration.md) for project-local registration and pinned commit URLs.
+
+### 2. Manual source copy
+
+Open any component in the Playground, select the **Source** tab, and copy its files (including `LICENSE`) into `src/components/<id>/`.
+
+### 3. npm package (`frilcraft` — pre-release / unpublished)
+
+> **Not published to npm yet.** `frilcraft` is currently marked `"private": true` at version `0.0.0` until package availability on npm and the first public release are configured. Use **FrilAdd** or **Source** for external projects today.
+
+The package build, `exports` map, TypeScript declarations, scoped CSS exports, `"use client"` directives for Next.js App Router, MIT `LICENSE`, and `npm pack` tarball consumer checks are prepared for publication. Once published, install `frilcraft` and import from `frilcraft/interactive` or per-component subpaths:
 
 ```bash
-npx --yes friladd@latest add frilcraft/envelope-reveal
+npm install frilcraft
 ```
 
-FrilAdd copies the component source and MIT license into your project. It does not install npm dependencies or configure Tailwind. Install the dependencies:
+```tsx
+// Per-component subpath (recommended — keeps unused component assets and CSS out of your bundle)
+import { EnvelopeReveal } from "frilcraft/interactive/envelope-reveal";
+import "frilcraft/interactive/envelope-reveal.css";
+
+export function Invitation() {
+  return (
+    <EnvelopeReveal
+      title="You're invited"
+      message="Join us for our special day."
+    />
+  );
+}
+```
+
+Module-level (`frilcraft/interactive`) and root (`frilcraft`) imports are also exported for multi-component convenience:
+
+```tsx
+import { EnvelopeReveal, FlipCard, ImageCompare, WeddingJourney } from "frilcraft/interactive";
+import "frilcraft/interactive.css";
+```
+
+## CSS setup
+
+### Copied source or FrilAdd (Tailwind CSS v4)
+
+`EnvelopeReveal`, `ImageCompare`, and `FlipCard` use static Tailwind CSS v4 utilities and `cn`:
 
 ```bash
 npm install cn
 npm install -D tailwindcss @tailwindcss/vite
 ```
 
-Add Tailwind's Vite plugin and import an application CSS entry. If that file is `src/app.css`, include the copied source directory explicitly:
-
-```ts
-import { defineConfig } from "vite";
-import tailwindcss from "@tailwindcss/vite";
-
-export default defineConfig({ plugins: [tailwindcss()] });
-```
+Configure `@tailwindcss/vite` in `vite.config.ts` and include each copied component directory in your CSS entry (`src/app.css`):
 
 ```css
 @import "tailwindcss";
 @source "./components/envelope-reveal";
+@source "./components/image-compare";
+@source "./components/flip-card";
 ```
 
-Import `./app.css` from your application entry. The example component import is:
+`WeddingJourney` is authored in namespaced CSS (`wedding-journey.css`) and embeds its illustration data in `WeddingJourneyArtwork.ts`. It requires React 19 and importing `./components/wedding-journey/wedding-journey.css`, and does not require Tailwind CSS or `cn`.
 
-```tsx
-import { EnvelopeReveal } from "./components/envelope-reveal";
+### Built `frilcraft` package (with or without Tailwind)
 
-export function Invitation() {
-  return (
-    <EnvelopeReveal
-      title="You're invited"
-      message="Join us for something special."
-      eyebrow="A LETTER FOR YOU"
-      envelopeColor="#d9bda7"
-      accentColor="#966d78"
-      paperColor="#fffdf8"
-    />
-  );
-}
-```
+- **Projects without Tailwind CSS:** Import the component's scoped stylesheet (`frilcraft/interactive/envelope-reveal.css`, `frilcraft/interactive/image-compare.css`, `frilcraft/interactive/flip-card.css`, `frilcraft/interactive/wedding-journey.css`), the interactive module stylesheet (`frilcraft/interactive.css`), or the root stylesheet (`frilcraft/styles.css`). Every Tailwind-compiled stylesheet is scoped to its `[data-component="<id>"]` root without preflight resets, so it will not alter host page styles.
+- **Projects with Tailwind CSS v4:** Either import the component stylesheet above or scan `frilcraft/dist` with `@source` in your application CSS (Wedding Journey still requires `frilcraft/interactive/wedding-journey.css`).
 
-The copied component requires React 19, `cn`, and Tailwind CSS v4 in the consumer's build. Keep the included MIT license notice with copies and redistributions. FrilAdd does not automatically upgrade previously installed copies; replacing an older installation may require moving or removing its existing files before adding the current source. The Playground also shows **Workspace Usage** for examples inside this repository; those imports rely on the private package and are not an external installation path. **Source Files** remain available for inspection and manual copying.
-
-See [FrilAdd installation options](docs/friladd-integration.md) for project-local registration, the one-time explicit URL command, existing-file behavior, and reproducible Registry URLs. The [Registry Manifest](registry.json) follows FrilAdd's generic v1 format; FrilAdd has no FrilCraft-specific logic. See [Envelope Reveal](docs/components/envelope-reveal.md) for the API and [Adding components](docs/adding-components.md) for the contributor workflow.
-
-## Use Wedding Journey outside this workspace
-
-The private `@frillab/interactive` package is not published to npm. In the Playground, open Wedding Journey's **Source Files** tab to inspect and copy its component, stylesheet, embedded artwork, and MIT license into `src/components/wedding-journey/`. The files include the illustration data as a TypeScript module, so the copied component does not depend on FrilCraft-hosted image URLs.
-
-Register FrilCraft once for a global setup, then install Wedding Journey from a React project directory:
-
-```bash
-npx --yes friladd@latest registry add frilcraft https://raw.githubusercontent.com/FrilLab/frilcraft/main/registry.json --global --default
-npx --yes friladd@latest add wedding-journey
-```
-
-Install React 19 and Tailwind CSS v4 with the Vite plugin. Add `@source "./components/wedding-journey";` beside `@import "tailwindcss";` in the app CSS, import `wedding-journey.css` once, and follow the source usage example shown in the Playground. The template supports Korean and English copy, touch and keyboard movement, a skip-to-invitation link, and reduced-motion settings. See [Wedding Journey](docs/components/wedding-journey.md) for its component API and setup details.
-
-The independent distribution flow is:
+## Repository structure
 
 ```text
-packages/interactive -> registry.json -> FrilAdd CLI -> Consumer React Project
+frilcraft/
+├── packages/
+│   └── frilcraft/                frilcraft package source, Vite lib build, and scoped CSS
+│       └── src/
+│           ├── index.ts          root exports ("frilcraft")
+│           ├── interactive/      "frilcraft/interactive" and per-component subpaths
+│           └── core/             type-only rendering contracts (future Stage/View)
+├── apps/
+│   └── playground/               Vite + React Playground (@frilcraft/playground)
+│       └── src/
+│           ├── pages/            ComponentGallery, ComponentDetail
+│           ├── components/       Playground controls + shadcn/ui New York (ui/)
+│           ├── catalog/          metadata, filter, codegen, and lazy entries
+│           └── lib/              base-path, navigation, FrilAdd commands, release status
+├── tests/
+│   └── consumers/
+│       ├── react-vite/           built-package consumer validation (Tailwind CSS v4)
+│       ├── source-vite/          isolated copied-source consumer validation (all 4 items)
+│       └── pack-consumer/        npm pack tarball validation (no-Tailwind, tree-shaking, Next.js)
+├── scripts/                      FrilAdd Registry sync, verification, and CLI integration test
+├── docs/                         component API docs, integration guides, and architecture docs
+├── registry.json                 FrilAdd Registry Manifest v1 (4 items, 15 files)
+└── .github/workflows/            CI, GitHub Pages deployment, FrilAdd integration, npm release
 ```
 
-After changing Registry source files, run `npm run registry:sync` and then `npm run test:registry`. CI runs the read-only verification and fails on stale hashes.
+The Playground's locally owned shadcn/ui controls (Radix Tabs and Tooltip, plus Button, Input, Textarea, NativeSelect, and Badge) live solely under `apps/playground/src/components/ui/`. Distributed components under `packages/frilcraft` never import Playground UI, Radix, or Three.js.
 
-## Architecture
+## Development and verification
 
-React 19 is the component interface; Tailwind CSS v4 and `cn` provide DOM styling and class composition. Stage/View contracts remain type-only boundaries for future GPU components. React Three Fiber is the preferred future React integration for a real 3D component, with Drei as an optional helper library; no GPU runtime is installed or implemented. See [Rendering Foundations](docs/architecture/rendering-foundations.md).
+- Node.js `^22.22.2`, `^24.15.0`, or `>=26.0.0`
+- npm 10 or newer
 
-## Proposed Experience Library Direction
+```bash
+npm ci
+npm run typecheck
+npm run test
+npm run test:registry
+npm run build
+```
 
-For the long-term vision, read the [Experience Library Plan](docs/architecture/experience-library-plan.md). It explains in plain terms how FrilCraft can reuse the five demos, extract editing concepts from `demo-test`, keep FrilStudio as a separate product, and deliver one complete feature at a time.
+Or run the full verification suite in one command:
 
-The plan **proposes** a shared Vanilla Three.js runtime with a thin React adapter for future 3D experiences, with optional Rust/WASM for measured computational needs. It does **not** describe a shipped runtime or change the current contributor rules; the existing R3F guidance remains in place pending architecture review.
+```bash
+npm run check
+```
+
+Individual commands:
+
+- `npm run dev` — Start the Playground dev server at <http://localhost:5173> (served at `/`).
+- `npm run preview` — Serve the production Playground build at <http://localhost:4173/frilcraft/> (run `npm run build` first).
+- `npm run typecheck` — Typecheck library, Playground, consumers, and tests with `tsc --noEmit`.
+- `npm run test` — Run all Vitest unit and integration tests for components, Playground, and Registry helpers.
+- `npm run registry:sync` — Update SHA-256 digests in `registry.json` after editing Registry-listed source files.
+- `npm run test:registry` — Read-only verification of `registry.json` hashes, paths, and Playground catalog consistency.
+- `npm run build` — Runs `build:library`, `build:playground` (including route prerendering, bundle-split audit, and simulated GitHub Pages verification), `build:consumer`, `build:source-consumer`, and `build:pack-consumer`.
+- `bash scripts/check-friladd-add.sh` — End-to-end installation and build check using the pinned published `friladd@0.2.3` CLI.
+
+## Adding a component
+
+See [Adding components](docs/adding-components.md) and [Project Map](docs/architecture/project-map.md) for the explicit registration checklist covering package exports, scoped CSS, lazy Playground entries, Registry hashes, and consumer tests.
+
+## Deployment and release procedures
+
+GitHub Pages deployment and npm publishing are intentionally separated into distinct workflows.
+
+### GitHub Pages deployment
+
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) verifies builds on pull requests and deploys `apps/playground/dist` on relevant pushes to `main` or manual `workflow_dispatch`.
+
+Initial one-time repository setup required before the first Pages deployment:
+
+1. Open **Repository Settings -> Pages**.
+2. Under **Build and deployment -> Source**, select **GitHub Actions**.
+3. Merge this branch to `main` (or trigger **Deploy Playground to GitHub Pages** manually on `main`).
+4. Confirm <https://frillab.github.io/frilcraft/> and direct links such as <https://frillab.github.io/frilcraft/components/flip-card/> load and refresh cleanly.
+
+### Publishing `frilcraft` to npm
+
+[`.github/workflows/release.yml`](.github/workflows/release.yml) is manual (`workflow_dispatch` only) and defaults to `dry_run: true`.
+
+Before the first public npm release:
+
+1. Confirm availability/ownership of the `frilcraft` package name on npm.
+2. Create the `npm-release` GitHub Actions environment (configure npm Trusted Publishing OIDC or add an `NPM_TOKEN` secret with publish permission).
+3. In `packages/frilcraft/package.json`, remove `"private": true` and set the release version (for example `"0.1.0"`).
+4. Run `npm run check` and trigger **Release frilcraft** with `dry_run: true` first, then `dry_run: false` on `main`.
+5. After `npm view frilcraft version` confirms the published version, set `PUBLISHED_PACKAGE_VERSION` in `apps/playground/src/lib/package-release.ts` so the Playground's **npm** tab displays the install command.
+
+## Architecture and roadmap
+
+- [Project Map](docs/architecture/project-map.md) — Current source, Playground, and distribution flow.
+- [Rendering Foundations](docs/architecture/rendering-foundations.md) — Future-facing Stage/View type contracts (no 3D/Three.js runtime is installed for DOM components).
+- [Experience Library Plan](docs/architecture/experience-library-plan.md) — Long-term architecture proposal.
 
 ## License
 

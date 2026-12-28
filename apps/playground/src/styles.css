@@ -1,0 +1,83 @@
+@import "tailwindcss" source(none);
+
+@source "./";
+@source "../../../packages/frilcraft/src/interactive";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Neutral surfaces from the FrilLab design system. Brand colors stay in the wordmark and small accents. */
+:root {
+  color-scheme: light;
+  --brand-fril: #1677b8;
+  --brand-craft: #b98500;
+  --background: #fafafa;
+  --foreground: #171717;
+  --card: #ffffff;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --muted: #ededed;
+  --muted-foreground: #575757;
+  --border: #d4d4d4;
+  --input: #a3a3a3;
+  --ring: #1186ce;
+  --destructive: #b91c1c;
+}
+
+.dark {
+  color-scheme: dark;
+  --brand-fril: #1186ce;
+  --brand-craft: #ffcd49;
+  --background: #151515;
+  --foreground: #f5f5f5;
+  --card: #1c1c1c;
+  --primary: #f5f5f5;
+  --primary-foreground: #171717;
+  --muted: #252525;
+  --muted-foreground: #b6b6b6;
+  --border: #414141;
+  --input: #6b6b6b;
+  --destructive: #fca5a5;
+}
+
+@theme inline {
+  --color-brand-fril: var(--brand-fril);
+  --color-brand-craft: var(--brand-craft);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+}

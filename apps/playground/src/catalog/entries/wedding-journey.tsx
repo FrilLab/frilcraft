@@ -1,6 +1,5 @@
-import "@frillab/interactive/wedding-journey.css";
-import { WeddingJourney } from "@frillab/interactive/wedding-journey";
-import type { WeddingJourneyProps } from "@frillab/interactive/wedding-journey";
+import "frilcraft/interactive/wedding-journey.css";
+import { WeddingJourney } from "frilcraft/interactive/wedding-journey";
 import { registerComponent } from "../codegen.js";
 
 type WeddingJourneyPlaygroundProps = {
@@ -10,63 +9,70 @@ type WeddingJourneyPlaygroundProps = {
   timezone: string;
   venueName: string;
   venueAddress: string;
-  locale: "ko" | "en";
+  locale: string;
 };
 
-function WeddingJourneyPreview(props: WeddingJourneyPlaygroundProps) {
-  const artwork: NonNullable<WeddingJourneyProps["artwork"]> = {
-    landscape: "/wedding-journey/garden-landscape.webp",
-    portrait: "/wedding-journey/garden-portrait.webp",
-    guestWalkCycle: "/wedding-journey/guest-walk-cycle.webp",
-    couple: "/wedding-journey/couple.webp",
-    foreground: "/wedding-journey/foreground-blooms.webp",
-  };
+function formatDate(value: string, timeZone: string, locale: string) {
+  try {
+    return new Intl.DateTimeFormat(locale, { timeZone, dateStyle: "full", timeStyle: "short" }).format(new Date(value));
+  } catch {
+    return value;
+  }
+}
 
+/** The invitation links to page sections, so the preview includes the two it uses. */
+function WeddingJourneyPreview({ locale, ...props }: WeddingJourneyPlaygroundProps) {
+  const isKorean = locale === "ko";
   return (
-    <WeddingJourney
-      {...props}
-      locale={props.locale}
-      scheduleHref="#event-schedule"
-      mapHref="#event-venues"
-      rsvpHref="#event-rsvp"
-      galleryHref="#event-gallery"
-      artwork={artwork}
-      preview
-    />
+    <div>
+      <WeddingJourney
+        names={props.names}
+        invitationTitle={props.invitationTitle}
+        startsAt={props.startsAt}
+        timezone={props.timezone}
+        venueName={props.venueName}
+        venueAddress={props.venueAddress}
+        locale={isKorean ? "ko" : "en"}
+        preview
+      />
+      <div className="mt-6 grid gap-6 text-sm sm:grid-cols-2">
+        <section id="event-schedule" className="scroll-mt-6">
+          <h3 className="font-medium">{isKorean ? "일정" : "Schedule"}</h3>
+          <p className="mt-1 text-muted-foreground">{formatDate(props.startsAt, props.timezone, isKorean ? "ko-KR" : "en-US")}</p>
+        </section>
+        <section id="event-venues" className="scroll-mt-6">
+          <h3 className="font-medium">{isKorean ? "장소" : "Venue"}</h3>
+          <p className="mt-1 text-muted-foreground">{[props.venueName, props.venueAddress].filter(Boolean).join(", ")}</p>
+        </section>
+      </div>
+    </div>
   );
 }
 
-const defaultProps: WeddingJourneyPlaygroundProps = {
-  names: "Jisoo & Minseo",
-  invitationTitle: "Wedding Invitation",
-  startsAt: "2027-05-16T05:00:00.000Z",
-  timezone: "Asia/Seoul",
-  venueName: "The Garden Hall",
-  venueAddress: "Seoul, Korea",
-  locale: "en",
-};
-
 export const componentDetail = registerComponent<WeddingJourneyPlaygroundProps>({
+  id: "wedding-journey",
   componentName: "WeddingJourney",
-  workspaceImportPath: "@frillab/interactive/wedding-journey",
-  workspaceCssImportPath: "@frillab/interactive/wedding-journey.css",
-  sourceImportPath: "./index",
-  sourceCssImportPath: "./wedding-journey.css",
   Preview: WeddingJourneyPreview,
-  defaultProps,
+  defaultProps: {
+    names: "Jisoo & Minseo",
+    invitationTitle: "Wedding Invitation",
+    startsAt: "2027-05-16T05:00:00.000Z",
+    timezone: "Asia/Seoul",
+    venueName: "The Garden Hall",
+    venueAddress: "Seoul, Korea",
+    locale: "en",
+  },
   controls: [
     { key: "names", label: "Couple names", description: "The names shown at the garden arch and on the invitation.", kind: "text" },
     { key: "invitationTitle", label: "Invitation title", description: "A short line between the names and event details.", kind: "text" },
     { key: "startsAt", label: "Event date and time (ISO)", description: "An ISO date and time, formatted in the event timezone.", kind: "text" },
     { key: "timezone", label: "Event timezone", description: "An IANA timezone such as Asia/Seoul.", kind: "text" },
-    { key: "venueName", label: "Venue name", description: "The ceremony venue.", kind: "text" },
-    { key: "venueAddress", label: "Venue address", description: "The venue address shown on the invitation.", kind: "text" },
-    { key: "locale", label: "Language", description: "Choose Korean or English interface copy.", kind: "text" },
+    { key: "venueName", label: "Venue name", kind: "text" },
+    { key: "venueAddress", label: "Venue address", kind: "text" },
+    { key: "locale", label: "Language", description: "The language of the component's own text.", kind: "select", options: [{ value: "en", label: "English" }, { value: "ko", label: "Korean" }] },
   ],
-  sourceFiles: [],
-  sourceFileCount: 5,
-  loadSourceFiles: () => import("./wedding-journey-source.js").then((module) => module.weddingJourneySourceFiles),
-  sourceInstructions: "Copy all five files into src/components/wedding-journey/. Import wedding-journey.css from your application once, and add @source \"./components/wedding-journey\"; to the application CSS entry so Tailwind can scan the component. The local index bundles the artwork as data URLs for copied-source use. Requires React 19 and Tailwind CSS v4 with @tailwindcss/vite; FrilAdd copies source files but does not install dependencies or configure Tailwind.",
-  previewHint: "Follow the garden path with the arrow keys or tap a point; use Skip to see the invitation now.",
-  previewFeatures: ["Touch and keyboard controls", "Reduced motion", "Invitation fallback"],
+  loadSourceFiles: async () => (await import("./wedding-journey-source.js")).sourceFiles,
+  sourceSetup: { dependencies: [], tailwind: false, stylesheet: "wedding-journey.css" },
+  usageNote: "The invitation links to #event-schedule and #event-venues; add those sections or set scheduleHref and mapHref.",
+  previewHint: "Tap the path or use the arrow keys to walk. Skip opens the invitation; fold it to start over.",
 });
