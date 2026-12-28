@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import RotateCcw from "lucide-react/icons/rotate-ccw";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -7,31 +7,14 @@ import type { ComponentCatalogEntry, ComponentDetailRegistration, PlaygroundProp
 import { componentCategories, componentTags } from "../catalog/metadata.js";
 import { CodeBlock } from "../components/CopyButton.js";
 import { FrilAddGuide, PackageGuide, SourceGuide } from "../components/InstallGuide.js";
+import { Lazy } from "../components/Lazy.js";
 import { PropertyControls } from "../components/PropertyControls.js";
 import { SiteLink } from "../lib/navigation.js";
 import { PUBLISHED_PACKAGE_VERSION } from "../lib/package-release.js";
 
 type InstallMethod = "friladd" | "source" | "npm";
-type LoadState =
-  | { status: "loading" }
-  | { status: "loaded"; detail: ComponentDetailRegistration }
-  | { status: "error" };
-
 /** Show one component. Its implementation loads only after its route is selected. */
 export function ComponentDetail({ selectedComponent }: { selectedComponent: ComponentCatalogEntry }) {
-  const [attempt, setAttempt] = useState(0);
-  const [loadState, setLoadState] = useState<LoadState>({ status: "loading" });
-
-  useEffect(() => {
-    let active = true;
-    setLoadState({ status: "loading" });
-    selectedComponent.load().then(
-      (detail) => { if (active) setLoadState({ status: "loaded", detail }); },
-      () => { if (active) setLoadState({ status: "error" }); },
-    );
-    return () => { active = false; };
-  }, [selectedComponent, attempt]);
-
   return (
     <div className="pb-20">
       <nav className="pt-6 text-sm text-muted-foreground" aria-label="Breadcrumb">
@@ -55,17 +38,9 @@ export function ComponentDetail({ selectedComponent }: { selectedComponent: Comp
         </div>
       </header>
 
-      {loadState.status === "loading" && (
-        <p className="grid min-h-[480px] place-items-center rounded-lg border bg-card text-sm text-muted-foreground" role="status">Loading {selectedComponent.name}…</p>
-      )}
-      {loadState.status === "error" && (
-        <div className="rounded-lg border bg-card px-6 py-16 text-center" role="alert">
-          <p className="font-semibold">Could not load {selectedComponent.name}.</p>
-          <p className="mt-1 text-sm text-muted-foreground">Check your connection and try again.</p>
-          <Button className="mt-5" variant="outline" onClick={() => setAttempt((value) => value + 1)}>Try again</Button>
-        </div>
-      )}
-      {loadState.status === "loaded" && <ComponentEditor selectedComponent={selectedComponent} detail={loadState.detail} />}
+      <Lazy name={selectedComponent.name} load={selectedComponent.load}>
+        {(detail) => <ComponentEditor selectedComponent={selectedComponent} detail={detail} />}
+      </Lazy>
     </div>
   );
 }
@@ -77,10 +52,13 @@ function ComponentEditor({ selectedComponent, detail }: { selectedComponent: Com
   const [resetCount, setResetCount] = useState(0);
   const [method, setMethod] = useState<InstallMethod>("friladd");
 
-  const usageCode = useMemo(
-    () => detail.generateUsageCode(values, method === "npm" ? "package" : "source"),
-    [detail, values, method],
-  );
+  const { usageCode, timelineExamples } = useMemo(() => {
+    const target = method === "npm" ? "package" : "source";
+    return {
+      usageCode: detail.generateUsageCode(values, target),
+      timelineExamples: detail.generateTimelineExamples?.(values, target) ?? [],
+    };
+  }, [detail, values, method]);
 
   const updateProperty = (key: string, value: PlaygroundValue) => setValues((current) => ({ ...current, [key]: value }));
   const reset = () => {
@@ -119,6 +97,12 @@ function ComponentEditor({ selectedComponent, detail }: { selectedComponent: Com
           {(["friladd", "source", "npm"] as const).map((tab) => (
             <TabsContent className="grid gap-8" key={tab} value={tab}>
               <CodeBlock title="Usage" code={usageCode} copyLabel="Copy usage code" />
+              {timelineExamples.length > 0 && (
+                <div className="grid min-w-0 gap-4">
+                  <h3 className="text-lg font-semibold">Control the time</h3>
+                  {timelineExamples.map(({ title, code }) => <CodeBlock key={title} title={title} code={code} copyLabel={`Copy ${title} code`} />)}
+                </div>
+              )}
               <div className="grid min-w-0 gap-4">
                 <h3 className="text-lg font-semibold">Setup</h3>
                 {tab === "friladd" && <FrilAddGuide component={selectedComponent} setup={detail.sourceSetup} />}

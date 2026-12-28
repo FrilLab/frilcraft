@@ -2,7 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { cn } from "cn";
-import { usePlayback, type PlaybackProps } from "./playback.js";
+import { useTimeline, type PlaybackProps } from "./playback.js";
 
 export interface MetricCounterProps extends PlaybackProps {
   from?: number;
@@ -24,7 +24,7 @@ export function MetricCounter({
   ...motion
 }: MetricCounterProps) {
   const host = useRef<HTMLSpanElement>(null);
-  const { value } = usePlayback(host, { ...motion, easing: motion.easing ?? "out" });
+  const { value } = useTimeline(host, { ...motion, easing: motion.easing ?? "ease-out" });
   const digitsForDisplay = Math.min(12, Math.max(0, Math.floor(decimals) || 0));
   const formatter = useMemo(() => {
     const digits = digitsForDisplay;
@@ -57,3 +57,5 @@ export function MetricCounter({
     </span>
   );
 }
+
+export { frameToTime, usePlayback } from "./playback.js";

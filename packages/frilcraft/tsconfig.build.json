@@ -20,7 +20,10 @@
     "src/interactive/motion/MetricCounter.tsx",
     "src/interactive/motion/TrendLine.tsx",
     "src/interactive/motion/ComparisonBars.tsx",
-    "src/interactive/motion/playback.ts"
+    "src/interactive/motion/playback.ts",
+    "src/motion/index.ts",
+    "src/motion/animate-entry.ts",
+    "src/motion/stagger-entry.ts"
   ],
   "exclude": [
     "**/*.test.ts",

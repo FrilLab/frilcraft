@@ -1,8 +1,21 @@
 # frilcraft
 
-Interactive React 19 components from [FrilCraft](https://github.com/FrilLab/frilcraft).
+Motion and interactive React 19 components from [FrilCraft](https://github.com/FrilLab/frilcraft).
 
 > **Pre-release status:** `frilcraft` is currently private and has not been published to npm yet. To use these components in an external project today, install their source files via [FrilAdd](https://github.com/FrilLab/frilcraft/blob/main/docs/friladd-integration.md) or copy them from the FrilCraft repository.
+
+## Motion (`frilcraft/motion`)
+
+- `Animate` — Fades, slides, scales, or rotates any content by state, time, or progress.
+- `Stagger` — Animates a group of items one after another.
+- `usePlayback` — Plays, pauses, loops, and seeks a timeline.
+- `ease`, `progressAt`, `frameToTime`, `motionStyle`, `staggerDuration` — Pure timing functions for sliders and video frames.
+
+Motion needs only React and no stylesheet:
+
+```tsx
+import { Animate } from "frilcraft/motion/animate";
+```
 
 ## Components (`frilcraft/interactive`)
 

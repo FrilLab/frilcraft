@@ -13,6 +13,9 @@ const tailwindGuide = "https://tailwindcss.com/docs/installation/using-vite";
 
 /** Packages and CSS that copied source needs; FrilAdd does not install these. */
 function ProjectSetup({ id, setup }: { id: string; setup: ComponentDetailRegistration["sourceSetup"] }) {
+  if (!setup.tailwind && !setup.stylesheet) {
+    return <p className="text-sm leading-6 text-muted-foreground">This component needs only React 19. It uses inline styles, so there is no CSS to set up.</p>;
+  }
   if (!setup.tailwind) {
     return <p className="text-sm leading-6 text-muted-foreground">This component needs React 19 and the stylesheet imported in the usage code. It has no other dependencies.</p>;
   }
@@ -120,7 +123,7 @@ export function PackageGuide({ publishedVersion }: { publishedVersion: string | 
   return (
     <div className="grid gap-4">
       <CodeBlock title="Install" code={`npm install ${PACKAGE_NAME}@${publishedVersion}`} copyLabel="Copy npm install command" />
-      <p className="text-sm leading-6 text-muted-foreground">The stylesheet in the usage code works with or without Tailwind CSS.</p>
+      <p className="text-sm leading-6 text-muted-foreground">Any stylesheet in the usage code works with or without Tailwind CSS.</p>
     </div>
   );
 }

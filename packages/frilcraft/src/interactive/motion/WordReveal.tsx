@@ -2,7 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { cn } from "cn";
-import { clamp, usePlayback, type PlaybackProps } from "./playback.js";
+import { clamp, useTimeline, type PlaybackProps } from "./playback.js";
 
 export interface WordRevealProps extends PlaybackProps {
   text: string;
@@ -13,7 +13,7 @@ export interface WordRevealProps extends PlaybackProps {
 
 export function WordReveal({ text, unit = "word", stagger = 0.62, className, ...motion }: WordRevealProps) {
   const host = useRef<HTMLSpanElement>(null);
-  const { value } = usePlayback(host, { ...motion, easing: motion.easing ?? "linear" });
+  const { value } = useTimeline(host, { ...motion, easing: motion.easing ?? "linear" });
   const words = useMemo(() => {
     const segmenter = unit === "grapheme" ? new Intl.Segmenter("en", { granularity: "grapheme" }) : null;
     return text.split(/(\s+)/u).map((word) => {
@@ -58,3 +58,5 @@ export function WordReveal({ text, unit = "word", stagger = 0.62, className, ...
     </span>
   );
 }
+
+export { frameToTime, usePlayback } from "./playback.js";

@@ -12,11 +12,11 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("motion timelines", () => {
   it("clamps frame and time inputs before applying easing", () => {
-    expect(progressAt(-1, 60)).toBe(0);
-    expect(progressAt(30, 60)).toBe(progressAt(500, 1000));
-    expect(progressAt(1, 0)).toBe(1);
-    expect(ease(0.5, "out")).toBe(0.875);
-    expect(ease(Infinity)).toBe(0);
+    expect(progressAt(-1, { duration: 60 })).toBe(0);
+    expect(progressAt(30, { duration: 60 })).toBe(progressAt(500, { duration: 1000 }));
+    expect(progressAt(1, { duration: 0 })).toBe(1);
+    expect(ease(0.5, "ease-out")).toBeGreaterThan(0.5);
+    expect(ease(NaN)).toBe(0);
     expect(ease(2)).toBe(1);
   });
 
@@ -91,13 +91,13 @@ describe("motion timelines", () => {
     vi.stubGlobal("cancelAnimationFrame", cancel);
     const view = render(<WordReveal text="Hello" />);
     expect(request).not.toHaveBeenCalled();
-    intersect(true);
+    act(() => intersect(true));
     expect(request).toHaveBeenCalledOnce();
-    intersect(false);
+    act(() => intersect(false));
     expect(cancel).toHaveBeenCalledWith(12);
     view.unmount();
     expect(disconnect).toHaveBeenCalledOnce();
-    intersect(true);
+    act(() => intersect(true));
     expect(request).toHaveBeenCalledOnce();
   });
 
@@ -158,4 +158,11 @@ it("inspects points by pointer and keyboard and restores the timeline", () => {
   expect(slider).toHaveAttribute("aria-valuenow", "1");
   rerender(<TrendLine points={[]} label="Visits" progress={1} />);
   expect(screen.getByText("No data")).toBeInTheDocument();
+});
+
+it("accepts milliseconds and lets progress override the clock", () => {
+  const view = render(<MetricCounter time={250} duration={1000} to={100} easing="linear" />);
+  expect(view.container.querySelector(".fc-metric-counter > span:last-child")).toHaveTextContent("25");
+  view.rerender(<MetricCounter time={250} progress={0.75} duration={1000} to={100} easing="linear" />);
+  expect(view.container.querySelector(".fc-metric-counter > span:last-child")).toHaveTextContent("75");
 });

@@ -9,6 +9,8 @@ import { FlipCard } from "frilcraft/interactive/flip-card";
 import { ImageCompare } from "frilcraft/interactive/image-compare";
 import { StepFlow } from "frilcraft/interactive/step-flow";
 import { WeddingJourney } from "frilcraft/interactive/wedding-journey";
+import { Animate } from "frilcraft/motion/animate";
+import { Stagger } from "frilcraft/motion/stagger";
 import "frilcraft/interactive/wedding-journey.css";
 import "./consumer.css";
 
@@ -36,5 +38,7 @@ createRoot(root).render(
     <TrendLine label="Total" points={[{label:"June",value:5},{label:"July",value:8}]} />
     <ComparisonBars items={[{label:"Change",value:-3}]} />
     <BalanceScale left="Left side" right="Right side" leftWeight={2} />
+    <Animate type="slide"><p>Animated content</p></Animate>
+    <Stagger as="ul" itemAs="li" time={120}><p>First</p><p>Second</p></Stagger>
   </main>,
 );

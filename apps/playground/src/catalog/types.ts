@@ -15,6 +15,8 @@ export type PlaygroundControl<Props extends object = PlaygroundProps> = ControlI
   readonly description?: string;
   /** Emit this property even when unchanged: the component requires it, or its own default differs from the Playground's. */
   readonly required?: boolean;
+  /** Show and emit this property only while it has an effect. */
+  readonly when?: (values: Readonly<Props>) => boolean;
   /** Replace a Playground-only choice with the component properties it stands for. */
   readonly toUsageProps?: (value: PlaygroundValue) => PlaygroundProps;
 };
@@ -27,7 +29,14 @@ export interface UsageCodeDefinition<Props extends { [Key in keyof Props]: Playg
   readonly controls: readonly PlaygroundControl<Props>[];
   /** Fixed JSON values for required properties that have no control, such as a list of items. */
   readonly exampleProps?: Readonly<Record<string, unknown>>;
+  /** JSX source for the component's children, one line per array item. */
+  readonly exampleChildren?: (props: Props) => readonly string[];
   readonly usageNote?: string;
+}
+
+export interface UsageExample {
+  readonly title: string;
+  readonly code: string;
 }
 
 export interface SourceFile {
@@ -39,7 +48,7 @@ export interface SourceFile {
 export interface SourceSetup {
   readonly dependencies: readonly string[];
   readonly tailwind: boolean;
-  /** Stylesheet next to the copied component that the application must import. */
+  /** Stylesheet next to the copied component. Without one and without Tailwind, the component needs no CSS. */
   readonly stylesheet?: string;
 }
 
@@ -62,6 +71,9 @@ export interface ComponentDetailDefinition<Props extends { [Key in keyof Props]:
   readonly loadSourceFiles: () => Promise<readonly SourceFile[]>;
   readonly sourceSetup: SourceSetup;
   readonly exampleProps?: Readonly<Record<string, unknown>>;
+  readonly exampleChildren?: (props: Props) => readonly string[];
+  /** For components with a `time` property: the timeline settings behind the preview. */
+  readonly timeline?: (props: Props) => { readonly duration: number; readonly loop: boolean };
   readonly usageNote?: string;
   readonly previewHint: string;
 }
@@ -74,6 +86,8 @@ export interface ComponentDetailRegistration {
   readonly sourceSetup: SourceSetup;
   readonly render: (props: PlaygroundProps, callbacks: PreviewCallbacks) => ReactNode;
   readonly generateUsageCode: (props: PlaygroundProps, target: UsageTarget) => string;
+  /** More ways to drive the component, using the same values. */
+  readonly generateTimelineExamples?: (props: PlaygroundProps, target: UsageTarget) => readonly UsageExample[];
 }
 
 export interface ComponentCatalogEntry {
@@ -86,5 +100,7 @@ export interface ComponentCatalogEntry {
   readonly installable: boolean;
   /** Path below the Playground's public base. */
   readonly previewImage?: string;
+  /** Animated artwork that replaces the static image while the card has a pointer or focus. */
+  readonly motionImage?: string;
   readonly load: () => Promise<ComponentDetailRegistration>;
 }

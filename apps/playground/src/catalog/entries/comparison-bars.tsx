@@ -13,7 +13,7 @@ type Props = Timing & { unit: string; color: string; stagger: number };
 export const componentDetail = registerComponent<Props>({
   id: "comparison-bars",
   componentName: "ComparisonBars",
-  defaultProps: { unit: "%", color: "#25849b", stagger: 0.32, duration: 1500, easing: "smooth" },
+  defaultProps: { unit: "%", color: "#25849b", stagger: 0.32, duration: 1500, easing: "ease-in-out" },
   exampleProps: { items },
   Preview: ({ duration, easing, unit, color, stagger }) => (
     <MotionPreview duration={duration}>
@@ -31,6 +31,7 @@ export const componentDetail = registerComponent<Props>({
     { key: "stagger", label: "Stagger", kind: "number", min: 0, max: 0.95, step: 0.05 },
     ...timingControls,
   ],
+  timeline: ({ duration }) => ({ duration, loop: false }),
   sourceSetup: { dependencies: ["cn"], tailwind: true },
   loadSourceFiles: async () => (await import("./comparison-bars-source.js")).sourceFiles,
   previewHint: "Scrub to compare growth and losses. Set stagger to zero to start every bar together.",

@@ -67,6 +67,14 @@ export async function verifyMotionSources(root) {
       },
     });
     const modules = output.flatMap((file) => (file.type === "chunk" ? Object.keys(file.modules) : []));
-    assert.deepEqual(modules.sort(), [entry, join(directory, "playback.ts")].sort());
+    assert.deepEqual(
+      modules.sort(),
+      [
+        entry,
+        join(directory, "playback.ts"),
+        join(directory, "timing.ts"),
+        join(directory, "usePlayback.ts"),
+      ].sort(),
+    );
   }
 }

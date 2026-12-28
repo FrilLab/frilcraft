@@ -126,4 +126,29 @@ describe("FlipCard", () => {
     expect(root).toHaveAttribute("data-state", "front");
     vi.restoreAllMocks();
   });
+
+  it("holds an exact point of its turn when a timeline sets the progress", async () => {
+    const user = userEvent.setup();
+    const onFlippedChange = vi.fn();
+    const at = (progress: number, axis: "x" | "y" = "y") => (
+      <FlipCard front="Front" back="Back" axis={axis} progress={progress} flipped onFlippedChange={onFlippedChange} />
+    );
+    const { container, rerender } = render(at(0));
+    const inner = faces(container).front.parentElement!;
+
+    for (const [progress, transform, state] of [
+      [0, "rotateY(0deg)", "front"], [0.25, "rotateY(45deg)", "front"], [0.75, "rotateY(135deg)", "back"], [3, "rotateY(180deg)", "back"], [Number.NaN, "rotateY(0deg)", "front"],
+    ] as const) {
+      rerender(at(progress));
+      expect(inner).toHaveStyle({ transform, transition: "none" });
+      expect(faces(container).root).toHaveAttribute("data-state", state);
+      expect(faces(container).front.hasAttribute("inert")).toBe(state === "back");
+    }
+    rerender(at(0.5, "x"));
+    expect(inner).toHaveStyle({ transform: "rotateX(90deg)" });
+
+    await user.click(screen.getByText("Front"));
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(onFlippedChange).not.toHaveBeenCalled();
+  });
 });
