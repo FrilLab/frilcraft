@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { EnvelopeReveal } from "frilcraft/interactive/envelope-reveal";
 import { FlipCard } from "frilcraft/interactive/flip-card";
 import { ImageCompare } from "frilcraft/interactive/image-compare";
+import { StepFlow } from "frilcraft/interactive/step-flow";
 import { WeddingJourney } from "frilcraft/interactive/wedding-journey";
 import "frilcraft/interactive/wedding-journey.css";
 import "./consumer.css";
@@ -24,5 +25,6 @@ createRoot(root).render(
       afterAlt="After sample"
     />
     <FlipCard front="Front side" back="Back side" />
+    <StepFlow steps={[{ id: "s1", title: "Step 1" }, { id: "s2", title: "Step 2" }]} />
   </main>,
 );

@@ -92,6 +92,19 @@ describe("createUsageCode", () => {
     expect(code).not.toContain("count=");
   });
 
+  it("emits fixed example properties that have no control", () => {
+    const code = createUsageCode(
+      { ...syntheticDefinition, exampleProps: { items: [{ id: "a", title: "It's \"one\"" }] } },
+      syntheticDefinition.defaultProps,
+    );
+    expect(code).toContain('items={[');
+    expect(code).toContain(`"title": ${JSON.stringify('It\'s "one"')}`);
+    expect(ts.transpileModule(code, {
+      compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
+      reportDiagnostics: true,
+    }).diagnostics).toEqual([]);
+  });
+
   it.each(componentCatalog.map((entry) => [entry.id, entry] as const))("generates valid TSX for the default %s preview", async (id, entry) => {
     const detail = await entry.load();
     for (const [target, path] of [["package", `frilcraft/interactive/${id}`], ["source", `./components/${id}`]] as const) {

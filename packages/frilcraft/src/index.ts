@@ -3,6 +3,7 @@ export {
   EnvelopeReveal,
   FlipCard,
   ImageCompare,
+  StepFlow,
   WeddingJourney,
 } from "./interactive/index.js";
 export type {
@@ -10,6 +11,10 @@ export type {
   FlipCardProps,
   ImageCompareDirection,
   ImageCompareProps,
+  StepFlowItem,
+  StepFlowOrientation,
+  StepFlowProps,
+  StepFlowTone,
   WeddingJourneyArtwork,
   WeddingJourneyLocale,
   WeddingJourneyProps,

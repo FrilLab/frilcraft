@@ -2,10 +2,14 @@ import { createElement } from "react";
 import { PACKAGE_NAME } from "../lib/package-release.js";
 import type { ComponentDetailDefinition, ComponentDetailRegistration, PlaygroundControl, PlaygroundProps, PlaygroundValue, UsageCodeDefinition } from "./types.js";
 
-export function serializeString(value: string): string {
-  return JSON.stringify(value)
+function serializeJson(value: unknown, indent?: number): string {
+  return JSON.stringify(value, null, indent)
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
+}
+
+export function serializeString(value: string): string {
+  return serializeJson(value);
 }
 
 function serializeJsxValue(value: PlaygroundValue): string {
@@ -20,7 +24,9 @@ export function createUsageCode<Props extends { [Key in keyof Props]: Playground
   definition: UsageCodeDefinition<Props>,
   props: Props,
 ): string {
-  const usageProps = definition.controls.flatMap((control): [string, PlaygroundValue][] => {
+  const exampleProps = Object.entries(definition.exampleProps ?? {})
+    .map(([name, value]) => `      ${name}={${serializeJson(value, 2).replace(/\n/g, "\n      ")}}`);
+  const controlProps = definition.controls.flatMap((control): [string, PlaygroundValue][] => {
     const value = props[control.key];
     if (value === undefined) return [];
     if (control.toUsageProps) return Object.entries(control.toUsageProps(value));
@@ -28,6 +34,7 @@ export function createUsageCode<Props extends { [Key in keyof Props]: Playground
     return [[control.key, value]];
   }).map(([name, value]) => `      ${name}=${serializeJsxValue(value)}`);
 
+  const usageProps = [...exampleProps, ...controlProps];
   const component = usageProps.length === 0
     ? `    <${definition.componentName} />`
     : [`    <${definition.componentName}`, ...usageProps, "    />"].join("\n");
@@ -51,7 +58,7 @@ export function createUsageCode<Props extends { [Key in keyof Props]: Playground
 export function registerComponent<Props extends { [Key in keyof Props]: PlaygroundValue }>(
   definition: ComponentDetailDefinition<Props>,
 ): ComponentDetailRegistration {
-  const { id, module = "interactive", componentName, defaultProps, controls, sourceSetup, usageNote } = definition;
+  const { id, module = "interactive", componentName, defaultProps, controls, sourceSetup, exampleProps, usageNote } = definition;
   const packagePath = `${PACKAGE_NAME}/${module}/${id}`;
   const sourcePath = `./components/${id}`;
   return {
@@ -69,6 +76,7 @@ export function registerComponent<Props extends { [Key in keyof Props]: Playgrou
         : sourceSetup.stylesheet && `${sourcePath}/${sourceSetup.stylesheet}`,
       defaultProps,
       controls,
+      exampleProps,
       usageNote,
     }, props as Props),
   };

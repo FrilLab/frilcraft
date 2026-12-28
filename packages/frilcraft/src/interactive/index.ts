@@ -4,6 +4,8 @@ export { FlipCard } from "./flip-card/index.js";
 export type { FlipCardProps } from "./flip-card/index.js";
 export { ImageCompare } from "./image-compare/index.js";
 export type { ImageCompareDirection, ImageCompareProps } from "./image-compare/index.js";
+export { StepFlow } from "./step-flow/index.js";
+export type { StepFlowItem, StepFlowOrientation, StepFlowProps, StepFlowTone } from "./step-flow/index.js";
 export { DEFAULT_WEDDING_JOURNEY_ARTWORK, WeddingJourney } from "./wedding-journey/package-entry.js";
 export type {
   WeddingJourneyArtwork,

@@ -25,6 +25,7 @@ FrilCraft is an interactive React 19 component library (`frilcraft`) authored in
 | **Wedding Journey** | `frilcraft/interactive/wedding-journey` | Interaction | Namespaced CSS + bundled artwork | [Wedding Journey](docs/components/wedding-journey.md) |
 | **Image Compare** | `frilcraft/interactive/image-compare` | Gallery | Tailwind CSS v4 (or scoped CSS) | [Image Compare](docs/components/image-compare.md) |
 | **Flip Card** | `frilcraft/interactive/flip-card` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Flip Card](docs/components/flip-card.md) |
+| **Step Flow** | `frilcraft/interactive/step-flow` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Step Flow](docs/components/step-flow.md) |
 
 ## Installation
 
@@ -45,6 +46,7 @@ npx --yes friladd@latest add envelope-reveal
 npx --yes friladd@latest add wedding-journey
 npx --yes friladd@latest add image-compare
 npx --yes friladd@latest add flip-card
+npx --yes friladd@latest add step-flow
 ```
 
 If you registered the alias without `--default`, use the qualified name (for example `npx --yes friladd@latest add frilcraft/envelope-reveal`). See [FrilAdd installation options](docs/friladd-integration.md) for project-local registration and pinned commit URLs.

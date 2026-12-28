@@ -29,6 +29,7 @@ assert.match(css, /clip-path:\s*polygon/, "Consumer Tailwind stylesheet should c
 assert.match(css, /--fc-image-compare-position/, "Consumer Tailwind stylesheet should contain Image Compare's divider utilities.");
 assert.match(css, /perspective:\s*1100px/, "Consumer Tailwind stylesheet should contain Flip Card's perspective utility.");
 assert.match(css, /transform-style:\s*preserve-3d/, "Consumer Tailwind stylesheet should contain Flip Card's 3D transform utility.");
+assert.match(css, /--fc-step-flow-accent/, "Consumer Tailwind stylesheet should contain Step Flow utilities.");
 assert.match(css, /prefers-reduced-motion/, "Consumer Tailwind stylesheet should preserve reduced-motion styling.");
 assert.match(css, /\.fc-wedding-journey(?:[\s{.:#[]|$)/, "Consumer should load Wedding Journey's exported CSS stylesheet.");
 
@@ -56,6 +57,7 @@ for (const entry of [
   "interactive/wedding-journey.js",
   "interactive/image-compare.js",
   "interactive/flip-card.js",
+  "interactive/step-flow.js",
 ]) {
   assert.ok(packageJsContents.has(entry), `Package build should emit ${entry}.`);
 }
@@ -81,6 +83,7 @@ for (const [stylesheet, expectedPattern] of [
   ["interactive/envelope-reveal.css", /:where\(\[data-component=envelope-reveal\]/],
   ["interactive/image-compare.css", /:where\(\[data-component=image-compare\]/],
   ["interactive/flip-card.css", /:where\(\[data-component=flip-card\]/],
+  ["interactive/step-flow.css", /:where\(\[data-component=step-flow\]/],
   ["interactive/wedding-journey.css", /\.fc-wedding-journey/],
   ["interactive/styles.css", /:where\(\[data-component=flip-card\]/],
   ["styles.css", /:where\(\[data-component=flip-card\]/],
@@ -93,7 +96,7 @@ for (const [stylesheet, expectedPattern] of [
 // Verify TypeScript declaration files for root, interactive barrel, and every component subpath.
 for (const barrelPath of ["types/index.d.ts", "types/interactive/index.d.ts"]) {
   const barrel = await readFile(join(packageOutput, barrelPath), "utf8");
-  for (const symbol of ["EnvelopeReveal", "EnvelopeRevealProps", "WeddingJourney", "WeddingJourneyProps", "ImageCompare", "ImageCompareProps", "FlipCard", "FlipCardProps"]) {
+  for (const symbol of ["EnvelopeReveal", "EnvelopeRevealProps", "WeddingJourney", "WeddingJourneyProps", "ImageCompare", "ImageCompareProps", "FlipCard", "FlipCardProps", "StepFlow", "StepFlowProps"]) {
     assert.match(barrel, new RegExp(`\\b${symbol}\\b`), `${barrelPath} must expose ${symbol}.`);
   }
 }
@@ -108,6 +111,10 @@ for (const property of ["before", "after", "initialPosition", "direction", "show
 const flipCardDeclarations = await readFile(join(packageOutput, "types/interactive/flip-card/FlipCard.d.ts"), "utf8");
 for (const property of ["front", "back", "axis", "flipped", "defaultFlipped", "onFlippedChange", "flipOnClick"]) {
   assert.match(flipCardDeclarations, new RegExp(`\\b${property}\\??:`), `FlipCard declaration must preserve ${property}.`);
+}
+const stepFlowDeclarations = await readFile(join(packageOutput, "types/interactive/step-flow/StepFlow.d.ts"), "utf8");
+for (const property of ["steps", "activeStep", "defaultActiveStep", "onActiveStepChange", "orientation", "showSummary", "accentColor"]) {
+  assert.match(stepFlowDeclarations, new RegExp(`\\b${property}\\??:`), `StepFlow declaration must preserve ${property}.`);
 }
 
 console.log("Package consumer passed: frilcraft/interactive exports, Tailwind scanning, scoped CSS, client directives, and declarations verified.");

@@ -46,6 +46,17 @@ export const componentCatalog: readonly ComponentCatalogEntry[] = [
     previewImage: "previews/flip-card.svg",
     load: async () => (await import("./entries/flip-card.js")).componentDetail,
   },
+  {
+    id: "step-flow",
+    name: "Step Flow",
+    description: "An interactive multi-step process chain with animated SVG connectors.",
+    category: "interaction",
+    tags: ["reveal", "animation", "click"],
+    badges: ["React", "Tailwind"],
+    installable: true,
+    previewImage: "previews/step-flow.svg",
+    load: async () => (await import("./entries/step-flow.js")).componentDetail,
+  },
 ];
 
 export type { ComponentCategory, ComponentTag } from "./metadata.js";
