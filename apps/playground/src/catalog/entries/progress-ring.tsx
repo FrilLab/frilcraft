@@ -33,6 +33,7 @@ export const componentDetail = registerComponent<Props>({
     { key: "color", label: "Arc color", kind: "color", required: true },
     ...timingControls,
   ],
+  timeline: ({ duration }) => ({ duration, loop: false }),
   sourceSetup: { dependencies: ["cn"], tailwind: true },
   loadSourceFiles: async () => (await import("./progress-ring-source.js")).sourceFiles,
   previewHint: "Set the goal marker, then replay the week to see how close the team came to its target.",

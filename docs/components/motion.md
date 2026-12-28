@@ -111,7 +111,7 @@ export function Reading() {
 
 `focus-zoom` magnifies an illustration or other non-interactive `children` with a logarithmic scale. Set `zoom` to a factor of at least 1 (default 2). `defaultFocus` is the initial transform origin in normalized coordinates from the top left, defaulting to the center. Supply `focus` to control it. Use `onFocusChange` to receive pan requests. A controlled focus without a callback is fixed.
 
-The local clock enables panning by default. With explicit `progress`, opt into panning with `interactive`. Give the region a descriptive `label`. Drag the enlarged content or use arrow keys, Shift for larger steps and Home to restore the default origin. Normal page scrolling remains available outside the enlarged surface. Keep a meaningful description of information that can be cropped.
+The local clock enables panning by default. With explicit `time` or `progress`, opt into panning with `interactive`. Give the region a descriptive `label`. Drag the enlarged content or use arrow keys, Shift for larger steps and Home to restore the default origin. Normal page scrolling remains available outside the enlarged surface. Keep a meaningful description of information that can be cropped.
 
 ```tsx
 import { FocusZoom } from "./components/focus-zoom";
@@ -131,7 +131,7 @@ export function MapDetail({ frame }: { frame: number }) {
 
 `cue-track` highlights timed phrases in a short transcript and underlines each in the supplied `color`. Each cue has `text`, inclusive `startMs` and exclusive `endMs`. Supply non-overlapping cues in reading order. Gaps leave no current phrase. Nonfinite, negative and empty time intervals are skipped. The timeline runs linearly to the last end time. A longer `duration` adds trailing silence. Shorter durations are extended to cover the last cue.
 
-With local playback, buttons jump to each cue. With external progress, pass `onSeek` to request a player seek in milliseconds or omit it for a non-interactive transcript. Use the media clock for synchronization. For accessible video, also provide a caption track in the player.
+With local playback, buttons jump to each cue. With external time or progress, pass `onSeek` to request a player seek in milliseconds or omit it for a non-interactive transcript. Use the media clock for synchronization. For accessible video, also provide a caption track in the player.
 
 ```tsx
 import { CueTrack } from "./components/cue-track";
