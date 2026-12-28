@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "./src",
+    "declarationDir": "./dist/types"
+  },
+  "include": [
+    "src/index.ts",
+    "src/interactive/index.ts",
+    "src/interactive/envelope-reveal/index.ts",
+    "src/interactive/wedding-journey/package-entry.tsx",
+    "src/interactive/image-compare/index.ts",
+    "src/interactive/flip-card/index.ts"
+  ],
+  "exclude": [
+    "**/*.test.ts",
+    "**/*.test.tsx"
+  ]
+}

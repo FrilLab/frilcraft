@@ -1,0 +1,51 @@
+name: Release frilcraft
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Verify and preview the npm package without publishing"
+        type: boolean
+        required: true
+        default: true
+
+permissions: {}
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.22.2
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run check
+      - name: Preview packed tarball
+        if: inputs.dry_run
+        run: npm pack --dry-run --workspace frilcraft
+      - name: Verify package is ready for public release
+        if: ${{ !inputs.dry_run }}
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const pkg = JSON.parse(readFileSync("packages/frilcraft/package.json", "utf8"));
+            if (pkg.name !== "frilcraft") throw new Error("Expected package name frilcraft.");
+            if (pkg.private === true) throw new Error("Set private: false (or remove private) before publishing.");
+            if (!pkg.version || pkg.version === "0.0.0") throw new Error("Set a release version before publishing.");
+          '
+      - name: Publish frilcraft to npm
+        if: ${{ !inputs.dry_run }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --workspace frilcraft --provenance --access public

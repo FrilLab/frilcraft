@@ -1,5 +1,6 @@
 import { createElement } from "react";
-import type { ComponentDetailDefinition, ComponentDetailRegistration, PlaygroundProps, PlaygroundValue, UsageCodeDefinition } from "./types.js";
+import { PACKAGE_NAME } from "../lib/package-release.js";
+import type { ComponentDetailDefinition, ComponentDetailRegistration, PlaygroundControl, PlaygroundProps, PlaygroundValue, UsageCodeDefinition } from "./types.js";
 
 export function serializeString(value: string): string {
   return JSON.stringify(value)
@@ -19,22 +20,20 @@ export function createUsageCode<Props extends { [Key in keyof Props]: Playground
   definition: UsageCodeDefinition<Props>,
   props: Props,
 ): string {
-  const changedProps = definition.controls.flatMap(({ key }) => {
-    const value = props[key];
-    if (value === undefined || value === definition.defaultProps[key]) return [];
-    return [`      ${String(key)}=${serializeJsxValue(value)}`];
-  });
+  const usageProps = definition.controls.flatMap((control): [string, PlaygroundValue][] => {
+    const value = props[control.key];
+    if (value === undefined) return [];
+    if (control.toUsageProps) return Object.entries(control.toUsageProps(value));
+    if (!control.required && value === definition.defaultProps[control.key]) return [];
+    return [[control.key, value]];
+  }).map(([name, value]) => `      ${name}=${serializeJsxValue(value)}`);
 
-  const additionalProps = definition.additionalProps?.map(({ name, value }) => `      ${name}={${value}}`) ?? [];
-  const allProps = [...changedProps, ...additionalProps];
-
-  const component = allProps.length === 0
+  const component = usageProps.length === 0
     ? `    <${definition.componentName} />`
-    : [`    <${definition.componentName}`, ...allProps, "    />"].join("\n");
+    : [`    <${definition.componentName}`, ...usageProps, "    />"].join("\n");
   const imports = [
     `import { ${definition.componentName} } from ${serializeString(definition.importPath)};`,
     ...(definition.cssImportPath ? [`import ${serializeString(definition.cssImportPath)};`] : []),
-    ...(definition.additionalImports ?? []),
   ];
 
   return [
@@ -52,27 +51,25 @@ export function createUsageCode<Props extends { [Key in keyof Props]: Playground
 export function registerComponent<Props extends { [Key in keyof Props]: PlaygroundValue }>(
   definition: ComponentDetailDefinition<Props>,
 ): ComponentDetailRegistration {
+  const { id, module = "interactive", componentName, defaultProps, controls, sourceSetup, usageNote } = definition;
+  const packagePath = `${PACKAGE_NAME}/${module}/${id}`;
+  const sourcePath = `./components/${id}`;
   return {
-    defaultProps: definition.defaultProps,
-    controls: definition.controls.map(({ key, label, description, kind }) => ({ key: String(key), label, description, kind })),
+    defaultProps,
+    controls: controls as unknown as readonly PlaygroundControl[],
     previewHint: definition.previewHint,
-    previewFeatures: definition.previewFeatures ?? [],
-    sourceFiles: definition.sourceFiles,
     loadSourceFiles: definition.loadSourceFiles,
-    sourceFileCount: definition.sourceFileCount ?? definition.sourceFiles.length,
-    sourceInstructions: definition.sourceInstructions,
-    render: (props) => createElement(definition.Preview, props as Props),
+    sourceSetup,
+    render: (props, callbacks) => createElement(definition.Preview, { ...(props as Props), ...callbacks }),
     generateUsageCode: (props, target) => createUsageCode({
-      componentName: definition.componentName,
-      importPath: target === "workspace" ? definition.workspaceImportPath : definition.sourceImportPath,
-      cssImportPath: target === "workspace" ? definition.workspaceCssImportPath : definition.sourceCssImportPath,
-      defaultProps: definition.defaultProps,
-      controls: definition.controls,
-      usageNote: target === "workspace"
-        ? "Workspace usage only: @frillab/interactive is private and unpublished."
-        : "Copied source usage: place the component files at the paths shown in the source instructions.",
-      additionalImports: target === "source" ? definition.sourceUsageImports : undefined,
-      additionalProps: target === "source" ? definition.sourceUsageProps : undefined,
-    }, props as typeof definition.defaultProps),
+      componentName,
+      importPath: target === "package" ? packagePath : sourcePath,
+      cssImportPath: target === "package"
+        ? `${packagePath}.css`
+        : sourceSetup.stylesheet && `${sourcePath}/${sourceSetup.stylesheet}`,
+      defaultProps,
+      controls,
+      usageNote,
+    }, props as Props),
   };
 }

@@ -3,14 +3,21 @@ import type { ComponentCategory, ComponentTag } from "./metadata.js";
 
 export type PlaygroundValue = string | number | boolean | undefined;
 export type PlaygroundProps = Record<string, PlaygroundValue>;
-export type ControlKind = "text" | "textarea" | "color" | "number" | "boolean";
 
-export interface PlaygroundControl<Props extends object = PlaygroundProps> {
-  readonly key: keyof Props;
+type ControlInput =
+  | { readonly kind: "text" | "textarea" | "color" | "boolean" }
+  | { readonly kind: "number"; readonly min?: number; readonly max?: number; readonly step?: number }
+  | { readonly kind: "select"; readonly options: readonly { readonly value: string; readonly label: string }[] };
+
+export type PlaygroundControl<Props extends object = PlaygroundProps> = ControlInput & {
+  readonly key: Extract<keyof Props, string>;
   readonly label: string;
   readonly description?: string;
-  readonly kind: ControlKind;
-}
+  /** Emit this property even when it equals its default, because the component requires it. */
+  readonly required?: boolean;
+  /** Replace a Playground-only choice with the component properties it stands for. */
+  readonly toUsageProps?: (value: PlaygroundValue) => PlaygroundProps;
+};
 
 export interface UsageCodeDefinition<Props extends { [Key in keyof Props]: PlaygroundValue } = PlaygroundProps> {
   readonly componentName: string;
@@ -19,8 +26,6 @@ export interface UsageCodeDefinition<Props extends { [Key in keyof Props]: Playg
   readonly defaultProps: Props;
   readonly controls: readonly PlaygroundControl<Props>[];
   readonly usageNote?: string;
-  readonly additionalImports?: readonly string[];
-  readonly additionalProps?: readonly { readonly name: string; readonly value: string }[];
 }
 
 export interface SourceFile {
@@ -28,36 +33,44 @@ export interface SourceFile {
   readonly content: string;
 }
 
+/** What a project needs before the copied source works. */
+export interface SourceSetup {
+  readonly dependencies: readonly string[];
+  readonly tailwind: boolean;
+  /** Stylesheet next to the copied component that the application must import. */
+  readonly stylesheet?: string;
+}
+
+export interface PreviewCallbacks {
+  /** Report a state change made inside the preview back to the controls. */
+  readonly onPropChange: (key: string, value: PlaygroundValue) => void;
+}
+
+/** `package` imports from npm; `source` imports files copied into the project. */
+export type UsageTarget = "package" | "source";
+
 export interface ComponentDetailDefinition<Props extends { [Key in keyof Props]: PlaygroundValue }> {
+  readonly id: string;
+  /** Package subpath module under `frilcraft`, such as `"interactive"`. */
+  readonly module?: string;
   readonly componentName: string;
-  readonly workspaceImportPath: string;
-  readonly workspaceCssImportPath?: string;
-  readonly sourceImportPath: string;
-  readonly sourceCssImportPath?: string;
-  readonly sourceUsageImports?: readonly string[];
-  readonly sourceUsageProps?: readonly { readonly name: string; readonly value: string }[];
-  readonly loadSourceFiles?: () => Promise<readonly SourceFile[]>;
-  readonly sourceFileCount?: number;
-  readonly Preview: ComponentType<Props>;
+  readonly Preview: ComponentType<Props & PreviewCallbacks>;
   readonly defaultProps: Props;
   readonly controls: readonly PlaygroundControl<Props>[];
-  readonly sourceFiles: readonly SourceFile[];
-  readonly sourceInstructions: string;
-  readonly previewHint?: string;
-  readonly previewFeatures?: readonly string[];
+  readonly loadSourceFiles: () => Promise<readonly SourceFile[]>;
+  readonly sourceSetup: SourceSetup;
+  readonly usageNote?: string;
+  readonly previewHint: string;
 }
 
 export interface ComponentDetailRegistration {
   readonly defaultProps: PlaygroundProps;
   readonly controls: readonly PlaygroundControl[];
-  readonly previewHint?: string;
-  readonly previewFeatures: readonly string[];
-  readonly sourceFiles: readonly SourceFile[];
-  readonly sourceInstructions: string;
-  readonly render: (props: PlaygroundProps) => ReactNode;
-  readonly generateUsageCode: (props: PlaygroundProps, target: "workspace" | "source") => string;
-  readonly loadSourceFiles?: () => Promise<readonly SourceFile[]>;
-  readonly sourceFileCount: number;
+  readonly previewHint: string;
+  readonly loadSourceFiles: () => Promise<readonly SourceFile[]>;
+  readonly sourceSetup: SourceSetup;
+  readonly render: (props: PlaygroundProps, callbacks: PreviewCallbacks) => ReactNode;
+  readonly generateUsageCode: (props: PlaygroundProps, target: UsageTarget) => string;
 }
 
 export interface ComponentCatalogEntry {
@@ -68,6 +81,7 @@ export interface ComponentCatalogEntry {
   readonly tags: readonly ComponentTag[];
   readonly badges: readonly string[];
   readonly installable: boolean;
+  /** Path below the Playground's public base. */
   readonly previewImage?: string;
   readonly load: () => Promise<ComponentDetailRegistration>;
 }

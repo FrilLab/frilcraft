@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration of a card turning over">
+  <rect width="640" height="400" fill="#ededed"/>
+  <path d="M338 92 500 62a10 10 0 0 1 12 10V328a10 10 0 0 1-12 10L338 308Z" fill="#171717"/>
+  <path d="M372 168 474 154M372 200 474 194M372 232 440 232" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/>
+  <path d="M302 92 140 62a10 10 0 0 0-12 10V328a10 10 0 0 0 12 10L302 308Z" fill="#fff" stroke="#d4d4d4" stroke-width="2"/>
+  <path d="M166 160 268 172" stroke="#171717" stroke-width="14" stroke-linecap="round"/>
+  <path d="M166 200 268 204M166 236 232 236" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/>
+  <path d="M320 76V324" stroke="#a3a3a3" stroke-width="2" stroke-dasharray="7 9"/>
+</svg>

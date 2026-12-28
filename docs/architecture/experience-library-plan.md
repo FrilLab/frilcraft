@@ -33,10 +33,10 @@ The Paper Theater's CSS/DOM rendering need not be forced into a 3D mesh model. A
 
 ## What exists today (do not confuse this with the proposal)
 
-- `packages/interactive` owns the reusable **React 19** Envelope Reveal component; it is private/unpublished.
+- `packages/frilcraft` owns the reusable **React 19** components under `src/interactive/`; the package is private/unpublished.
 - `apps/playground` previews that component, edits its properties, shows source files, and generates usage examples.
 - `registry.json` and FrilAdd support the **copied-source** workflow.
-- `packages/interactive/src/core/stage` and `core/view` contain **type-only** Stage/View contracts. There is **no** working GPU Stage runtime.
+- `packages/frilcraft/src/core/stage` and `core/view` contain **type-only** Stage/View contracts. There is **no** working GPU Stage runtime.
 - `AGENTS.md` and [Rendering Foundations](rendering-foundations.md) currently recommend R3F as a future React integration for 3D. This proposal recommends **evaluating a shared Vanilla Three.js runtime with a thin React adapter instead**. That is a **proposed change**, not a silently adopted contributor rule.
 - Rust/WASM, a framework-independent experience runtime, WebGPU/WebGL2 fallback validation, a full scene editor, and production-ready demo ports are **not implemented**.
 

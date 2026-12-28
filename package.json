@@ -11,16 +11,18 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev --workspace @frillab/playground",
-    "build": "npm run build:library && npm run build:playground && npm run build:consumer && npm run build:source-consumer",
-    "build:library": "npm run build --workspace @frillab/interactive",
-    "build:playground": "npm run build --workspace @frillab/playground",
+    "dev": "npm run dev --workspace @frilcraft/playground",
+    "build": "npm run build:library && npm run build:playground && npm run build:consumer && npm run build:source-consumer && npm run build:pack-consumer",
+    "build:library": "npm run build --workspace frilcraft",
+    "build:playground": "npm run build --workspace @frilcraft/playground",
     "build:consumer": "vite build --config tests/consumers/react-vite/vite.config.ts && node tests/consumers/react-vite/verify-build.mjs",
     "build:source-consumer": "node tests/consumers/source-vite/build.mjs",
+    "build:pack-consumer": "node tests/consumers/pack-consumer/verify-pack.mjs",
+    "check": "npm run typecheck && npm run test && npm run test:registry && npm run build",
     "registry:sync": "node scripts/sync-friladd-registry.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "preview": "npm run preview --workspace @frillab/playground",
+    "preview": "npm run preview --workspace @frilcraft/playground",
     "test:registry": "node scripts/verify-friladd-registry.mjs"
   },
   "devDependencies": {

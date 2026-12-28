@@ -1,18 +1,19 @@
 {
-  "name": "@frillab/playground",
+  "name": "@frilcraft/playground",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build && node scripts/verify-production-bundle.mjs",
+    "build": "vite build && node scripts/prerender-routes.mjs && node scripts/verify-production-bundle.mjs && node scripts/verify-pages.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 4173"
   },
   "dependencies": {
-    "@frillab/interactive": "0.0.0",
     "@radix-ui/react-tabs": "^1.2.2",
     "@radix-ui/react-tooltip": "^1.4.2",
     "cn": "^0.5.2",
+    "frilcraft": "0.0.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

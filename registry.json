@@ -7,12 +7,12 @@
       "description": "An accessible React envelope reveal interaction styled with Tailwind CSS v4.",
       "files": [
         {
-          "source": "packages/interactive/src/components/envelope-reveal/EnvelopeReveal.tsx",
+          "source": "packages/frilcraft/src/interactive/envelope-reveal/EnvelopeReveal.tsx",
           "target": "src/components/envelope-reveal/EnvelopeReveal.tsx",
-          "sha256": "9c447a4efe8705fc969844364b0a1174997b0dd9c0748ca72f8b1ca35a62ddea"
+          "sha256": "cc73e3afe4c8b26577c3a3f6735c570679019fbc9b7e53b1f8ef7177f723095c"
         },
         {
-          "source": "packages/interactive/src/components/envelope-reveal/index.ts",
+          "source": "packages/frilcraft/src/interactive/envelope-reveal/index.ts",
           "target": "src/components/envelope-reveal/index.ts",
           "sha256": "04968ad358fa11959c461981c6b741b565709617a0d21d78ca799215bbe607c3"
         },
@@ -28,28 +28,75 @@
       "description": "A layered illustrated wedding invitation journey built with React and CSS.",
       "files": [
         {
-          "source": "packages/interactive/src/components/wedding-journey/WeddingJourney.tsx",
+          "source": "packages/frilcraft/src/interactive/wedding-journey/WeddingJourney.tsx",
           "target": "src/components/wedding-journey/WeddingJourney.tsx",
-          "sha256": "bdcb0d481bcf887df098d8b3a81f975b3cd5283d6b2649e9f17e6ec1fe70b56a"
+          "sha256": "b615524a4bcaf0bd5e56616db345061cce03fd8506ec7ea67faaa039b61ad510"
         },
         {
-          "source": "packages/interactive/src/components/wedding-journey/index.ts",
+          "source": "packages/frilcraft/src/interactive/wedding-journey/WeddingJourneyScene.ts",
+          "target": "src/components/wedding-journey/WeddingJourneyScene.ts",
+          "sha256": "ef4115634a6a4fa2d8412f1fea61b6ff38cf2a375e8f366e4c0d29bb18b7c23d"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/wedding-journey/index.ts",
           "target": "src/components/wedding-journey/index.ts",
-          "sha256": "53acee41042ca8a3705155a297fe5f12689c54882b0ead1e80bd8f72f9d71767"
+          "sha256": "5fd389b49649c40bb4be9e9598eb304269ac328ae6dcd078a3c9cf210644fb4b"
         },
         {
-          "source": "packages/interactive/src/components/wedding-journey/wedding-journey.css",
+          "source": "packages/frilcraft/src/interactive/wedding-journey/wedding-journey.css",
           "target": "src/components/wedding-journey/wedding-journey.css",
-          "sha256": "1086689a09045b6e77231f4a4c73fbe2b34d4ee03e2f3f2821a1dce68647a03e"
+          "sha256": "758a9cc41d474a6bd8ac3e3a1eaa4a4c5543bb11b99ad3d0ea5bc926e1ca0b3f"
         },
         {
-          "source": "packages/interactive/src/components/wedding-journey/WeddingJourneyArtwork.ts",
+          "source": "packages/frilcraft/src/interactive/wedding-journey/WeddingJourneyArtwork.ts",
           "target": "src/components/wedding-journey/WeddingJourneyArtwork.ts",
           "sha256": "bb7a9a070513d590174fb4a7da75658acc086b80a24f62dc37698c6ab478a996"
         },
         {
           "source": "LICENSE",
           "target": "src/components/wedding-journey/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
+    },
+    {
+      "name": "image-compare",
+      "description": "A React slider that compares two images by drag, touch, or keyboard, styled with Tailwind CSS v4.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/image-compare/ImageCompare.tsx",
+          "target": "src/components/image-compare/ImageCompare.tsx",
+          "sha256": "7b3e4cb6100b44a7d7782a4eb78183c89418318f5206da82a4e6959da1e35f20"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/image-compare/index.ts",
+          "target": "src/components/image-compare/index.ts",
+          "sha256": "81c1a94746e0034f98a6702d0222e0a095bbe6c570dbd9a27ce9f5b9e7925c3a"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/image-compare/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
+    },
+    {
+      "name": "flip-card",
+      "description": "An accessible two-sided React card that flips on either axis, styled with Tailwind CSS v4.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/flip-card/FlipCard.tsx",
+          "target": "src/components/flip-card/FlipCard.tsx",
+          "sha256": "368a72ba6f6c59801ca0a597fcbc2c58331236df2834e2462dff209b34eb0533"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/flip-card/index.ts",
+          "target": "src/components/flip-card/index.ts",
+          "sha256": "3cf1e9a875f4961d4f5741ebbd5623602d4368bfa69436c86c6da127de028f4f"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/flip-card/LICENSE",
           "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
         }
       ]

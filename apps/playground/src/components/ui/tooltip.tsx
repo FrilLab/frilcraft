@@ -27,7 +27,7 @@ function TooltipContent({
       <TooltipPrimitive.Content
         sideOffset={sideOffset}
         className={cn(
-          "z-50 max-w-xs rounded-sm bg-ink px-3 py-2 text-xs leading-5 text-paper shadow-sm outline-none data-[state=closed]:scale-95 data-[state=closed]:opacity-0 data-[state=delayed-open]:scale-100 data-[state=delayed-open]:opacity-100 data-[state=instant-open]:scale-100 data-[state=instant-open]:opacity-100 transition-[opacity,transform] duration-150",
+          "z-50 max-w-xs rounded-md bg-foreground px-3 py-1.5 text-xs leading-5 text-background outline-none data-[state=closed]:scale-95 data-[state=closed]:opacity-0 data-[state=delayed-open]:scale-100 data-[state=delayed-open]:opacity-100 data-[state=instant-open]:scale-100 data-[state=instant-open]:opacity-100 transition-[opacity,transform] duration-150",
           className,
         )}
         {...props}

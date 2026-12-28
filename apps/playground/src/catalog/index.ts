@@ -10,7 +10,7 @@ export const componentCatalog: readonly ComponentCatalogEntry[] = [
     tags: ["reveal", "invitation", "animation", "click"],
     badges: ["React", "Tailwind"],
     installable: true,
-    previewImage: "/previews/envelope-reveal.svg",
+    previewImage: "previews/envelope-reveal.svg",
     load: async () => (await import("./entries/envelope-reveal.js")).componentDetail,
   },
   {
@@ -19,12 +19,42 @@ export const componentCatalog: readonly ComponentCatalogEntry[] = [
     description: "Walk through an illustrated garden and open a real invitation when you meet the couple.",
     category: "interaction",
     tags: ["invitation", "animation"],
-    badges: ["React", "CSS", "SVG"],
+    badges: ["React", "CSS"],
     installable: true,
-    previewImage: "/previews/wedding-journey.svg",
+    previewImage: "previews/wedding-journey.webp",
     load: async () => (await import("./entries/wedding-journey.js")).componentDetail,
+  },
+  {
+    id: "image-compare",
+    name: "Image Compare",
+    description: "Drag a divider to compare two versions of an image.",
+    category: "gallery",
+    tags: ["comparison", "drag"],
+    badges: ["React", "Tailwind"],
+    installable: true,
+    previewImage: "previews/image-compare.svg",
+    load: async () => (await import("./entries/image-compare.js")).componentDetail,
+  },
+  {
+    id: "flip-card",
+    name: "Flip Card",
+    description: "A two-sided card that turns by click, touch, or keyboard.",
+    category: "interaction",
+    tags: ["card", "reveal", "animation", "click"],
+    badges: ["React", "Tailwind"],
+    installable: true,
+    previewImage: "previews/flip-card.svg",
+    load: async () => (await import("./entries/flip-card.js")).componentDetail,
   },
 ];
 
 export type { ComponentCategory, ComponentTag } from "./metadata.js";
-export type { ComponentCatalogEntry, ComponentDetailRegistration, PlaygroundProps, PlaygroundValue, SourceFile } from "./types.js";
+export type {
+  ComponentCatalogEntry,
+  ComponentDetailRegistration,
+  PlaygroundControl,
+  PlaygroundProps,
+  PlaygroundValue,
+  SourceFile,
+  UsageTarget,
+} from "./types.js";

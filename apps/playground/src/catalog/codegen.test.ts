@@ -1,6 +1,7 @@
 import ts from "typescript-api";
 import { describe, expect, it } from "vitest";
 import { createUsageCode } from "./codegen.js";
+import { componentCatalog } from "./index.js";
 import type { UsageCodeDefinition } from "./types.js";
 
 interface SyntheticProps {
@@ -78,19 +79,30 @@ describe("createUsageCode", () => {
     expect(code).not.toContain(".css");
   });
 
-  it("supports local artwork modules in copied-source examples", () => {
+  it("always emits required properties and expands Playground-only choices", () => {
     const code = createUsageCode({
       ...syntheticDefinition,
-      additionalImports: ['import { posterArtwork } from "./PosterArtwork";'],
-      additionalProps: [{ name: "artwork", value: "posterArtwork" }],
-    }, {
-      caption: "Default caption",
-      count: 0,
-      enabled: false,
-      optionalNote: undefined,
-    });
+      controls: [
+        { key: "caption", label: "Caption", kind: "text", required: true },
+        { key: "count", label: "Preset", kind: "select", options: [], toUsageProps: (value) => ({ width: value, height: 20 }) },
+      ],
+    }, syntheticDefinition.defaultProps);
 
-    expect(code).toContain('import { posterArtwork } from "./PosterArtwork";');
-    expect(code).toContain("<PosterCard\n      artwork={posterArtwork}\n    />");
+    expect(code).toContain('<PosterCard\n      caption={"Default caption"}\n      width={0}\n      height={20}\n    />');
+    expect(code).not.toContain("count=");
+  });
+
+  it.each(componentCatalog.map((entry) => [entry.id, entry] as const))("generates valid TSX for the default %s preview", async (id, entry) => {
+    const detail = await entry.load();
+    for (const [target, path] of [["package", `frilcraft/interactive/${id}`], ["source", `./components/${id}`]] as const) {
+      const code = detail.generateUsageCode(detail.defaultProps, target);
+      expect(code).toContain(`from "${path}";`);
+      const diagnostics = ts.transpileModule(code, {
+        compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
+        reportDiagnostics: true,
+      }).diagnostics;
+      expect(diagnostics).toEqual([]);
+    }
+    expect(detail.generateUsageCode(detail.defaultProps, "package")).toContain(`import "frilcraft/interactive/${id}.css";`);
   });
 });

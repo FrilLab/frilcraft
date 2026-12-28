@@ -1,48 +1,35 @@
 # Wedding Journey
 
-Wedding Journey is a React invitation experience built from CSS layers and supplied garden illustrations. Guests can follow the path with touch or keyboard controls, skip the journey, and open the invitation after meeting the couple. It does not use Canvas, a game engine, or an animation runtime.
+Wedding Journey is a layered React invitation experience built with CSS and garden illustrations. Guests walk along a curved path using touch, pointer, or keyboard controls, can skip directly to the invitation, and can fold the invitation to start over. It does not use Canvas, a game engine, or an animation runtime.
 
 ## Preview
 
-Run `npm ci` and `npm run dev` from the repository root, then open <http://localhost:5173/components/wedding-journey>. The preview lets you edit couple names, event date and timezone, venue details, and language. Artwork and CSS load with the component detail; the larger source copy loads only when the Source Files tab opens.
+Run `npm ci` and `npm run dev` from the repository root, then open <http://localhost:5173/components/wedding-journey>. The Playground lets you edit couple names, event date and timezone, venue details, and language (`en` or `ko`). The large embedded artwork source module loads only when you open the **Source** tab.
 
-## Copy or install outside this workspace
+## Install outside this workspace
 
-The `@frillab/interactive` package is private and unpublished. Use FrilAdd or copy the files from the Playground's **Source Files** tab into `src/components/wedding-journey/`:
+`frilcraft` is currently private and unpublished on npm. Install with FrilAdd or copy these files from the Playground's **Source** tab into `src/components/wedding-journey/`:
 
 ```text
 src/components/wedding-journey/
   WeddingJourney.tsx
+  WeddingJourneyScene.ts
   index.ts
   wedding-journey.css
   WeddingJourneyArtwork.ts
   LICENSE
 ```
 
-The source artwork module embeds the WebP illustrations as data URLs. It keeps the copied component self-contained and avoids external image hosting. The component requires React 19 and Tailwind CSS v4 with `@tailwindcss/vite`; FrilAdd copies files but does not install dependencies or configure Tailwind.
-
-Install from a React project after registering FrilCraft once:
+Install with FrilAdd after registering the FrilCraft Registry:
 
 ```bash
 npx --yes friladd@latest registry add frilcraft https://raw.githubusercontent.com/FrilLab/frilcraft/main/registry.json --global --default
 npx --yes friladd@latest add wedding-journey
 ```
 
-Use the official Tailwind Vite plugin and expose the copied source to Tailwind's scanner:
+The source `WeddingJourneyArtwork.ts` module embeds the five WebP illustrations as data URLs so copied installations do not depend on FrilCraft-hosted image URLs. Wedding Journey uses its own namespaced `wedding-journey.css` stylesheet and requires only React 19 — no Tailwind CSS or `cn` dependency is needed.
 
-```ts
-import { defineConfig } from "vite";
-import tailwindcss from "@tailwindcss/vite";
-
-export default defineConfig({ plugins: [tailwindcss()] });
-```
-
-```css
-@import "tailwindcss";
-@source "./components/wedding-journey";
-```
-
-Import the stylesheet once and use the component; the copied-source entry includes its artwork:
+Import the stylesheet once and render the component:
 
 ```tsx
 import "./components/wedding-journey/wedding-journey.css";
@@ -66,29 +53,35 @@ export function Invitation() {
 }
 ```
 
-## Properties
+## Package usage (workspace / pre-release)
 
-All properties are optional. `names`, `invitationTitle`, `startsAt`, `timezone`, `venueName`, `venueAddress`, and `heroImage` supply invitation content. `locale` selects Korean (`ko`) or English (`en`) interface text. `scheduleHref`, `mapHref`, `rsvpHref`, and `galleryHref` connect existing invitation sections. `artwork` overrides the five illustrated layers, and `preview` constrains height for an editor preview. `reducedMotion` can explicitly disable motion; by default the component follows the browser's reduced-motion setting.
-
-## Input, accessibility, and lifecycle
-
-- Tap or click a point to move along the garden path. Keyboard users can focus the scene and use arrow keys or WASD. A butterfly provides one optional intermediate destination.
-- Movement stays on a bounded authored path, with no score, timer, or failure condition.
-- The skip link opens the invitation immediately. If the background art fails, the experience falls back to the invitation.
-- A live status announces progress to screen readers, focus moves into the opened invitation, and decorative artwork is hidden from assistive technology.
-- Reduced motion shortens or removes transition effects. Resize observers, input listeners, animation frames, and timers are removed on unmount.
-
-## Workspace package usage
-
-Inside this repository's npm workspace, import the private package subpath and stylesheet. The package is not available from npm; use copied source or FrilAdd outside the workspace.
+Inside this repository (or once `frilcraft` is published to npm):
 
 ```tsx
-import "@frillab/interactive/wedding-journey.css";
-import { WeddingJourney } from "@frillab/interactive/wedding-journey";
+import { WeddingJourney } from "frilcraft/interactive/wedding-journey";
+import "frilcraft/interactive/wedding-journey.css";
 
 <WeddingJourney names="Jisoo & Minseo" scheduleHref="#event-schedule" />
 ```
 
-## Source and verification
+The built package bundles the five `.webp` artwork files as static assets via `package-entry.tsx` rather than inlining them as base64 data URLs.
 
-The component and CSS are read from their canonical package paths. The built workspace package includes the five WebP artwork files and uses those bundled assets as its defaults. The copied-source entry uses the embedded `WeddingJourneyArtwork.ts` module; the Playground preview loads static images from `apps/playground/public/wedding-journey/`. The Registry Manifest v1 lists the component, stylesheet, artwork module, and license for FrilAdd. The isolated source consumer typechecks and builds copied files without importing `@frillab/interactive`.
+## Properties
+
+All properties are optional:
+
+- `names`, `invitationTitle`, `startsAt`, `timezone`, `venueName`, `venueAddress`, and `heroImage` configure invitation copy and metadata.
+- `locale`: `"en"` (default) or `"ko"`.
+- `scheduleHref`, `mapHref`, `rsvpHref`, and `galleryHref`: Links to existing page sections.
+- `artwork`: Overrides any of the five illustrated layers (`landscape`, `portrait`, `guestWalkCycle`, `couple`, `foreground`).
+- `preview`: Constrains viewport height for embedded preview containers.
+- `reducedMotion`: Explicitly disables animated walking (also honors `prefers-reduced-motion`).
+- `id`: Base HTML ID for anchors and `aria-describedby` (default `"wedding-journey"`).
+
+## Input, accessibility, and lifecycle
+
+- Tap, click, or drag along the garden path, or focus the stage and use Arrow keys / WASD. Up always walks toward the couple and Down walks back; Left and Right follow the curve. The butterfly button walks to the lily pond.
+- Skip link jumps straight to the invitation; background artwork errors fall back to the invitation automatically.
+- Screen readers receive live progress updates (`role="status"`), focus moves cleanly into the opened invitation and back to the reopen/stage controls, and decorative images are hidden from assistive technology.
+- ResizeObserver, IntersectionObserver, keydown/resize listeners, animation frames, and arrival timers are cleaned up on unmount.
+- Starts with `"use client"` for Next.js App Router compatibility.

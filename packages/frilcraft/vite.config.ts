@@ -1,0 +1,30 @@
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  base: "./",
+  build: {
+    lib: {
+      entry: {
+        index: "src/index.ts",
+        "interactive/index": "src/interactive/index.ts",
+        "interactive/envelope-reveal": "src/interactive/envelope-reveal/index.ts",
+        "interactive/wedding-journey": "src/interactive/wedding-journey/package-entry.tsx",
+        "interactive/image-compare": "src/interactive/image-compare/index.ts",
+        "interactive/flip-card": "src/interactive/flip-card/index.ts",
+      },
+      formats: ["es"],
+      fileName: (_format, entryName) => `${entryName}.js`,
+    },
+    rollupOptions: {
+      external: ["react", "react/jsx-runtime", "cn"],
+      // Every entry is an interactive component, so Next.js must treat it as a client module.
+      output: { banner: '"use client";' },
+      onwarn(warning, warn) {
+        if (warning.code === "MODULE_LEVEL_DIRECTIVE" && warning.message.includes('"use client"')) return;
+        warn(warning);
+      },
+    },
+    outDir: "dist",
+    emptyOutDir: true,
+  },
+});

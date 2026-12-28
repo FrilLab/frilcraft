@@ -14,6 +14,9 @@ export const componentTags = {
   invitation: "Invitation",
   animation: "Animation",
   click: "Click",
+  drag: "Drag",
+  comparison: "Comparison",
+  card: "Card",
 } as const;
 
 export type ComponentTag = keyof typeof componentTags;

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration of two overlaid images with a divider">
+  <defs>
+    <clipPath id="left"><rect width="320" height="400"/></clipPath>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#1a4f7a"/><stop offset=".6" stop-color="#e59a5c"/><stop offset="1" stop-color="#ffcd49"/></linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#dusk)"/>
+  <circle cx="420" cy="205" r="46" fill="#fff1c4"/>
+  <path d="M0 290 130 170 235 265 365 130 520 270 640 190V400H0Z" fill="#274a63"/>
+  <path d="M0 340 160 270 320 330 470 275 640 335V400H0Z" fill="#12293b"/>
+  <g clip-path="url(#left)">
+    <rect width="640" height="400" fill="#d9d9d9"/>
+    <circle cx="420" cy="205" r="46" fill="#ededed"/>
+    <path d="M0 290 130 170 235 265 365 130 520 270 640 190V400H0Z" fill="#a3a3a3"/>
+    <path d="M0 340 160 270 320 330 470 275 640 335V400H0Z" fill="#737373"/>
+  </g>
+  <path d="M320 0V400" stroke="#fff" stroke-width="4"/>
+  <circle cx="320" cy="200" r="30" fill="#fff"/>
+  <path d="m309 188-12 12 12 12M331 188l12 12-12 12" fill="none" stroke="#171717" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

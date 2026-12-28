@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1186ce"/><stop offset="1" stop-color="#bfe3f7"/></linearGradient><clipPath id="hero"><rect x="680" y="170" width="440" height="400" rx="20"/></clipPath></defs>
+  <path fill="#fff" d="M0 0H1200V800H0Z"/>
+  <g font-family="system-ui,sans-serif" fill="#171717">
+    <text x="80" y="86" font-size="30" font-weight="700">Northwind</text>
+    <g font-size="20" fill="#575757"><text x="850" y="84">Trails</text><text x="940" y="84">Gear</text><text x="1040" y="84">Journal</text></g>
+    <g font-size="62" font-weight="700" letter-spacing="-2"><text x="80" y="245">Find a quieter</text><text x="80" y="320">way up.</text></g>
+    <g font-size="23" fill="#575757"><text x="80" y="380">Marked routes, honest timings, and a map</text><text x="80" y="413">that still works without a signal.</text></g>
+    <rect x="80" y="490" width="180" height="56" rx="10"/><text x="112" y="526" font-size="20" font-weight="600" fill="#fff">Plan a route</text>
+    <rect x="290" y="491" width="160" height="54" rx="10" fill="none" stroke="#d4d4d4" stroke-width="2"/><text x="322" y="526" font-size="20">See maps</text>
+    <g fill="none" stroke="#d4d4d4" stroke-width="2"><rect x="80" y="640" width="320" height="100" rx="12"/><rect x="440" y="640" width="320" height="100" rx="12"/><rect x="800" y="640" width="320" height="100" rx="12"/></g>
+    <g font-size="21" font-weight="600"><text x="106" y="683">Ridge loop</text><text x="466" y="683">Lake path</text><text x="826" y="683">Summit trail</text></g>
+    <g font-size="18" fill="#575757"><text x="106" y="713">Half day, moderate</text><text x="466" y="713">Two hours, easy</text><text x="826" y="713">Full day, hard</text></g>
+  </g>
+  <g clip-path="url(#hero)"><path fill="url(#sky)" d="M680 170H1120V570H680Z"/><circle cx="1010" cy="265" r="38" fill="#ffcd49"/><path fill="#3d7d9e" d="m680 440 120-130 90 95 90-150 140 170v145H680Z"/><path fill="#fff" d="m980 255 34 42-22-6-14 12-22-8Z"/><path fill="#17384a" d="m680 520 150-80 120 70 170-90v150H680Z"/></g>
+</svg>

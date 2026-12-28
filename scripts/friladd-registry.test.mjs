@@ -19,8 +19,8 @@ async function saveManifest() {
 
 beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), "frilcraft-registry-test-"));
-  sourcePath = "packages/interactive/src/components/sample.tsx";
-  await mkdir(join(root, "packages/interactive/src/components"), { recursive: true });
+  sourcePath = "packages/frilcraft/src/interactive/sample.tsx";
+  await mkdir(join(root, "packages/frilcraft/src/interactive"), { recursive: true });
   await mkdir(join(root, "apps/playground/src/catalog"), { recursive: true });
   await writeFile(join(root, sourcePath), "export const value = 'before';\n");
   await writeFile(join(root, "apps/playground/src/catalog/index.ts"), `export const componentCatalog = [
@@ -63,7 +63,7 @@ describe("FrilAdd Registry maintenance", () => {
     await saveManifest();
     await expect(syncRegistry(root)).rejects.toThrow("Unsafe registry source path");
 
-    manifest.items[0].files[0].source = "packages/interactive/src/components/missing.tsx";
+    manifest.items[0].files[0].source = "packages/frilcraft/src/interactive/missing.tsx";
     await saveManifest();
     await expect(verifyRegistry(root)).rejects.toThrow("Missing registry source file");
   });
