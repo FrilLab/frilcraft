@@ -28,7 +28,7 @@ friladd add envelope-reveal --project "$CONSUMER" --dry-run
 test "$(find "$CONSUMER" -type f | wc -l | tr -d ' ')" = "0"
 
 echo "Install all Registry components from the default Registry without --registry"
-for item in animate stagger envelope-reveal wedding-journey image-compare flip-card step-flow balance-scale word-reveal metric-counter trend-line comparison-bars; do
+for item in animate stagger envelope-reveal wedding-journey image-compare flip-card step-flow balance-scale word-reveal metric-counter trend-line comparison-bars scene-transition progress-ring focus-zoom cue-track; do
   friladd add "$item" --project "$CONSUMER"
 done
 
@@ -137,6 +137,10 @@ import { WordReveal } from "./components/word-reveal";
 import { MetricCounter } from "./components/metric-counter";
 import { TrendLine } from "./components/trend-line";
 import { ComparisonBars } from "./components/comparison-bars";
+import { SceneTransition } from "./components/scene-transition";
+import { ProgressRing } from "./components/progress-ring";
+import { FocusZoom } from "./components/focus-zoom";
+import { CueTrack } from "./components/cue-track";
 import { BalanceScale } from "./components/balance-scale";
 import { Animate } from "./components/animate";
 import { EnvelopeReveal } from "./components/envelope-reveal";
@@ -161,6 +165,10 @@ createRoot(element).render(
     <MetricCounter to={147} />
     <TrendLine label="Total" points={[{label:"June",value:5},{label:"July",value:8}]} />
     <ComparisonBars items={[{label:"Change",value:-3}]} />
+    <SceneTransition from="Draft" to="Published" />
+    <ProgressRing label="Focus" value={72} />
+    <FocusZoom zoom={2} children="Detail" />
+    <CueTrack cues={[{text:"Start",startMs:0,endMs:500}]} />
     <BalanceScale left="Left" right="Right" />
     <Animate type="slide"><p>Animated content</p></Animate>
     <Stagger as="ul" itemAs="li" time={120}><p>First</p><p>Second</p></Stagger>
@@ -175,6 +183,10 @@ cat > "$CONSUMER/src/consumer.css" <<'CSS'
 @source "./components/flip-card";
 @source "./components/step-flow";
 @source "./components/balance-scale";
+@source "./components/scene-transition";
+@source "./components/progress-ring";
+@source "./components/focus-zoom";
+@source "./components/cue-track";
 @source "./components/word-reveal";
 @source "./components/metric-counter";
 @source "./components/trend-line";

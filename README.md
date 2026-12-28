@@ -17,6 +17,8 @@ FrilCraft is a React 19 library (`frilcraft`) for reusable motion and interactio
 - **Expected GitHub Pages URL:** <https://frillab.github.io/frilcraft/>
 - **Deployment status:** The static build, route prerendering (`/frilcraft/components/<id>/` and `404.html`), asset path verification, and GitHub Actions workflow ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) are implemented. Live hosting requires enabling GitHub Pages (**Settings -> Pages -> Source: GitHub Actions**) and merging to `main` (see [GitHub Pages deployment](#github-pages-deployment)).
 
+Use [motion components](docs/components/motion.md) with local playback, a media clock, or an explicit frame. [Compare the 32 candidates](docs/roadmap/motion-interaction-backlog.md) considered for this collection.
+
 ## Motion in one minute
 
 ```tsx
@@ -54,6 +56,10 @@ See the [Motion guide](docs/motion.md), or open **Examples** in the Playground f
 | **Metric Counter** | `frilcraft/interactive/metric-counter` | Data | Tailwind CSS v4 (or scoped CSS) | [Metric Counter](docs/components/motion.md#metric-counter) |
 | **Trend Line** | `frilcraft/interactive/trend-line` | Data | Tailwind CSS v4 (or scoped CSS) | [Trend Line](docs/components/motion.md#trend-line) |
 | **Comparison Bars** | `frilcraft/interactive/comparison-bars` | Data | Tailwind CSS v4 (or scoped CSS) | [Comparison Bars](docs/components/motion.md#comparison-bars) |
+| **Scene Transition** | `frilcraft/interactive/scene-transition` | Scene | Tailwind CSS v4 (or scoped CSS) | [Scene Transition](docs/components/motion.md#scene-transition) |
+| **Progress Ring** | `frilcraft/interactive/progress-ring` | Data | Tailwind CSS v4 (or scoped CSS) | [Progress Ring](docs/components/motion.md#progress-ring) |
+| **Focus Zoom** | `frilcraft/interactive/focus-zoom` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Focus Zoom](docs/components/motion.md#focus-zoom) |
+| **Cue Track** | `frilcraft/interactive/cue-track` | Typography | Tailwind CSS v4 (or scoped CSS) | [Cue Track](docs/components/motion.md#cue-track) |
 
 ## Installation
 
@@ -78,6 +84,10 @@ npx --yes friladd@latest add image-compare
 npx --yes friladd@latest add flip-card
 npx --yes friladd@latest add step-flow
 npx --yes friladd@latest add balance-scale
+npx --yes friladd@latest add scene-transition
+npx --yes friladd@latest add progress-ring
+npx --yes friladd@latest add focus-zoom
+npx --yes friladd@latest add cue-track
 npx --yes friladd@latest add word-reveal
 npx --yes friladd@latest add metric-counter
 npx --yes friladd@latest add trend-line
@@ -142,6 +152,10 @@ Configure `@tailwindcss/vite` in `vite.config.ts` and include each copied compon
 @source "./components/flip-card";
 @source "./components/step-flow";
 @source "./components/balance-scale";
+@source "./components/scene-transition";
+@source "./components/progress-ring";
+@source "./components/focus-zoom";
+@source "./components/cue-track";
 @source "./components/word-reveal";
 @source "./components/metric-counter";
 @source "./components/trend-line";
@@ -154,7 +168,7 @@ Configure `@tailwindcss/vite` in `vite.config.ts` and include each copied compon
 
 ### Built `frilcraft` package (with or without Tailwind)
 
-- **Projects without Tailwind CSS:** Import the component's scoped stylesheet (`frilcraft/interactive/envelope-reveal.css`, `frilcraft/interactive/image-compare.css`, `frilcraft/interactive/flip-card.css`, `frilcraft/interactive/step-flow.css`, `frilcraft/interactive/balance-scale.css`, `frilcraft/interactive/wedding-journey.css`), the interactive module stylesheet (`frilcraft/interactive.css`), or the root stylesheet (`frilcraft/styles.css`). Every Tailwind-compiled stylesheet is scoped to its `[data-component="<id>"]` root without preflight resets, so it will not alter host page styles.
+- **Projects without Tailwind CSS:** Import the component's scoped stylesheet (`frilcraft/interactive/<id>.css`), the interactive module stylesheet (`frilcraft/interactive.css`), or the root stylesheet (`frilcraft/styles.css`). Every Tailwind-compiled stylesheet is scoped to its `[data-component="<id>"]` root without preflight resets, so it will not alter host page styles.
 - **Projects with Tailwind CSS v4:** Either import the component stylesheet above or scan `frilcraft/dist` with `@source` in your application CSS (Wedding Journey still requires `frilcraft/interactive/wedding-journey.css`).
 
 ## Repository structure
@@ -251,8 +265,6 @@ Before the first public npm release:
 5. After `npm view frilcraft version` confirms the published version, set `PUBLISHED_PACKAGE_VERSION` in `apps/playground/src/lib/package-release.ts` so the Playground's **npm** tab displays the install command.
 
 ## Architecture and roadmap
-
-See the [motion and interaction backlog](docs/roadmap/motion-interaction-backlog.md) for the selection criteria and remaining candidates.
 
 - [Project Map](docs/architecture/project-map.md) — Current source, Playground, and distribution flow.
 - [Rendering Foundations](docs/architecture/rendering-foundations.md) — Future-facing Stage/View type contracts (no 3D/Three.js runtime is installed for DOM components).

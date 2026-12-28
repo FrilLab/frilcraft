@@ -117,6 +117,10 @@ describe("createUsageCode", () => {
 
   it.each(componentCatalog.map((entry) => [entry.id, entry] as const))("generates valid TSX for the default %s preview", async (id, entry) => {
     const detail = await entry.load();
+    if (entry.tags.includes("video")) {
+      const examples = detail.generateTimelineExamples?.(detail.defaultProps, "source");
+      expect(examples?.map(({ title }) => title)).toEqual(["Play, pause, and seek", "Render a video frame"]);
+    }
     const packagePath = `frilcraft/${entry.category === "motion" ? "motion" : "interactive"}/${id}`;
     for (const [target, path] of [["package", packagePath], ["source", `./components/${id}`]] as const) {
       const code = detail.generateUsageCode(detail.defaultProps, target);

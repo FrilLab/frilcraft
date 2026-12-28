@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Scene Transition, Progress Ring, Focus Zoom and Cue Track with keyboard and pointer examples in the Playground.
 - **Motion** (`frilcraft/motion`) with `Animate` and `Stagger`, the `usePlayback` clock, and pure timing functions. It fades, slides, scales, or rotates any content by state, time, or progress, and needs only React.
 - Flip Card `progress` property for timelines and video frames.
 - Playground playback bar, timeline and video-frame code examples, properties that appear only when they apply, animated gallery artwork on hover or focus, and an Examples page with a product menu, a news card, and a video scene.

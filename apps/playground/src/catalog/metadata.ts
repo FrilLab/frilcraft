@@ -4,6 +4,7 @@ export const componentCategories = {
   interaction: "Interaction",
   experience: "Experience",
   data: "Data",
+  scene: "Scene",
   typography: "Typography",
   "3d": "3D",
 } as const;

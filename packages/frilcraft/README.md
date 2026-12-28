@@ -29,6 +29,10 @@ import { Animate } from "frilcraft/motion/animate";
 - `MetricCounter` — Count between formatted values without shifting the surrounding text.
 - `TrendLine` — Trace a time series and inspect individual points with touch, pointer or arrow keys.
 - `ComparisonBars` — Compare gains and losses as bars grow from a shared zero line.
+- `SceneTransition` — Switch between two views with a push, wipe or fade while keeping one view interactive.
+- `ProgressRing` — Measure work toward a goal with an animated arc and a fixed target marker.
+- `FocusZoom` — Zoom into a detail and pan with a pointer, touch or the arrow keys.
+- `CueTrack` — Follow a timed transcript and jump to a phrase by selecting it.
 
 ## Package imports (once published or packed locally)
 

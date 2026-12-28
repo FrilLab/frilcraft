@@ -24,7 +24,7 @@ export function MotionPreview({
   children,
 }: {
   duration: number;
-  children: (position: number) => ReactNode;
+  children: (position: number, seek: (position: number) => void) => ReactNode;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const [paused, pause] = useState(false);
@@ -38,7 +38,10 @@ export function MotionPreview({
         data-frame=""
         className="grid min-h-72 w-full min-w-0 grid-cols-1 items-center sm:min-h-[360px] rounded-xl border bg-background p-5 sm:p-8"
       >
-        {children(position)}
+        {children(position, (next) => {
+          pause(true);
+          seek(next);
+        })}
       </div>
       <PlaybackControls
         playback={{

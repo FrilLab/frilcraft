@@ -9,6 +9,10 @@ const components = {
   "metric-counter": "MetricCounter",
   "trend-line": "TrendLine",
   "comparison-bars": "ComparisonBars",
+  "scene-transition": "SceneTransition",
+  "progress-ring": "ProgressRing",
+  "focus-zoom": "FocusZoom",
+  "cue-track": "CueTrack",
 };
 
 export async function verifyMotionBundles(root) {

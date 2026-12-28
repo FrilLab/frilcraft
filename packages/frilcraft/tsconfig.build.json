@@ -21,6 +21,10 @@
     "src/interactive/motion/TrendLine.tsx",
     "src/interactive/motion/ComparisonBars.tsx",
     "src/interactive/motion/playback.ts",
+    "src/interactive/motion/SceneTransition.tsx",
+    "src/interactive/motion/ProgressRing.tsx",
+    "src/interactive/motion/FocusZoom.tsx",
+    "src/interactive/motion/CueTrack.tsx",
     "src/motion/index.ts",
     "src/motion/animate-entry.ts",
     "src/motion/stagger-entry.ts"

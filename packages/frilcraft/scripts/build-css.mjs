@@ -24,6 +24,10 @@ const tailwindComponents = {
   "metric-counter": "motion/MetricCounter.tsx",
   "trend-line": "motion/TrendLine.tsx",
   "comparison-bars": "motion/ComparisonBars.tsx",
+  "scene-transition": "motion/SceneTransition.tsx",
+  "progress-ring": "motion/ProgressRing.tsx",
+  "focus-zoom": "motion/FocusZoom.tsx",
+  "cue-track": "motion/CueTrack.tsx",
 };
 const pseudoElement = /::?(?:before|after)$/;
 
