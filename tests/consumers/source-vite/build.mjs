@@ -13,7 +13,7 @@ const isolatedApplication = await mkdtemp(join(repositoryRoot, "tests/consumers/
 
 try {
   // Copy the exact canonical files listed in registry.json for every component.
-  const expectedItems = ["envelope-reveal", "wedding-journey", "image-compare", "flip-card", "step-flow", "balance-scale"];
+  const expectedItems = ["animate", "stagger", "envelope-reveal", "wedding-journey", "image-compare", "flip-card", "step-flow", "balance-scale"];
   for (const name of expectedItems) {
     const item = registry.items.find((entry) => entry.name === name);
     assert.ok(item, `Registry must include ${name}.`);
@@ -51,12 +51,14 @@ try {
   await mkdir(join(isolatedApplication, "src"), { recursive: true });
   await writeFile(join(isolatedApplication, "src/main.tsx"), `import { createRoot } from "react-dom/client";
 import { BalanceScale } from "./components/balance-scale/index";
+import { Animate } from "./components/animate/index";
 import { EnvelopeReveal } from "./components/envelope-reveal/index";
 import { FlipCard } from "./components/flip-card/index";
 import { ImageCompare } from "./components/image-compare/index";
 import { StepFlow } from "./components/step-flow/index";
 import "./components/wedding-journey/wedding-journey.css";
 import { WeddingJourney } from "./components/wedding-journey/index";
+import { Stagger } from "./components/stagger/index";
 import "./consumer.css";
 
 const root = document.getElementById("root");
@@ -69,6 +71,8 @@ createRoot(root).render(
     <FlipCard front="Front" back="Back" />
     <StepFlow steps={[{ id: "s1", title: "Step 1" }, { id: "s2", title: "Step 2" }]} />
     <BalanceScale left="Left" right="Right" />
+    <Animate type="slide"><p>Animated content</p></Animate>
+    <Stagger as="ul" itemAs="li" time={120}><p>First</p><p>Second</p></Stagger>
   </>,
 );
 `);
@@ -119,6 +123,7 @@ createRoot(root).render(
   assert.match(javascript, /--fc-image-compare-position/, "Copied Image Compare implementation should be included in the app bundle.");
   assert.match(javascript, /data-face/, "Copied Flip Card implementation should be included in the app bundle.");
   assert.match(javascript, /--fc-step-flow-accent/, "Copied Step Flow implementation should be included in the app bundle.");
+  assert.match(javascript, /Animated content/, "Copied Motion components should be included in the app bundle.");
   assert.match(javascript, /data:image\/webp;base64/, "Copied Wedding Journey artwork should be embedded in the local artwork module.");
   assert.doesNotMatch(javascript, /(?:from\s*|import\s*\()\s*["']frilcraft(?:\/|["'])/, "Source consumer must not import the workspace package.");
   assert.doesNotMatch(javascript, /@radix-ui\//, "Source consumer must not require Playground Radix primitives.");
@@ -136,7 +141,7 @@ createRoot(root).render(
     const dir = join(isolatedApplication, "src/components", name);
     assert.ok((await readdir(dir)).includes("LICENSE"), `${name} copy must retain the MIT LICENSE file.`);
   }
-  console.log("Source consumer passed: all 6 copied Registry components typecheck and build without the workspace package.");
+  console.log("Source consumer passed: all 8 copied Registry components typecheck and build without the workspace package.");
   console.log(`Source consumer passed: all ${expectedItems.length} copied Registry components typecheck and build without the workspace package.`);
 } finally {
   await rm(isolatedApplication, { recursive: true, force: true });

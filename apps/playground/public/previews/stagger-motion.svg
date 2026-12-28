@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Animation of list items arriving one after another">
+  <style>@media (prefers-reduced-motion: no-preference) {.m{animation:m 2.6s cubic-bezier(.22,1,.36,1) infinite backwards}@keyframes m{0%{opacity:0;transform:translateX(60px)}30%,85%{opacity:1;transform:none}100%{opacity:0;transform:none}}}</style>
+  <rect width="640" height="400" fill="#ededed"/>
+  <g class="m" style="animation-delay:0.00s"><rect x="150" y="66" width="340" height="56" rx="10" fill="#fff" stroke="#d4d4d4" stroke-width="2"/><circle cx="180" cy="94" r="8" fill="#171717"/><path d="M206 94H370" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/></g>
+  <g class="m" style="animation-delay:0.12s"><rect x="150" y="136" width="340" height="56" rx="10" fill="#fff" stroke="#d4d4d4" stroke-width="2"/><circle cx="180" cy="164" r="8" fill="#171717"/><path d="M206 164H352" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/></g>
+  <g class="m" style="animation-delay:0.24s"><rect x="150" y="206" width="340" height="56" rx="10" fill="#fff" stroke="#d4d4d4" stroke-width="2"/><circle cx="180" cy="234" r="8" fill="#171717"/><path d="M206 234H334" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/></g>
+  <g class="m" style="animation-delay:0.36s"><rect x="150" y="276" width="340" height="56" rx="10" fill="#fff" stroke="#d4d4d4" stroke-width="2"/><circle cx="180" cy="304" r="8" fill="#171717"/><path d="M206 304H316" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Illustration of list items arriving one after another">
+  <rect width="640" height="400" fill="#ededed"/>
+  <g opacity="1"><rect x="150" y="66" width="340" height="56" rx="10" fill="#fff" stroke="#d4d4d4" stroke-width="2"/><circle cx="180" cy="94" r="8" fill="#171717"/><path d="M206 94H370" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/></g>
+  <g opacity="1"><rect x="150" y="136" width="340" height="56" rx="10" fill="#fff" stroke="#d4d4d4" stroke-width="2"/><circle cx="180" cy="164" r="8" fill="#171717"/><path d="M206 164H352" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/></g>
+  <g opacity="0.65"><rect x="174" y="206" width="340" height="56" rx="10" fill="#fff" stroke="#d4d4d4" stroke-width="2"/><circle cx="204" cy="234" r="8" fill="#171717"/><path d="M230 234H358" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/></g>
+  <g opacity="0.3"><rect x="206" y="276" width="340" height="56" rx="10" fill="#fff" stroke="#d4d4d4" stroke-width="2"/><circle cx="236" cy="304" r="8" fill="#171717"/><path d="M262 304H372" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/></g>
+</svg>

@@ -91,7 +91,7 @@ export function PropertyControls({ componentId, controls, values, onChange }: {
 }) {
   return (
     <div className="grid gap-5 p-4">
-      {controls.map((control) => {
+      {controls.filter((control) => control.when?.(values) !== false).map((control) => {
         const id = `${componentId}-${control.key}`;
         return (
           <div className="grid gap-2" key={control.key}>

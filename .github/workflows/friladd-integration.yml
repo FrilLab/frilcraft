@@ -8,6 +8,7 @@ on:
       - "registry.json"
       - "apps/playground/src/catalog/**"
       - "packages/frilcraft/src/interactive/**"
+      - "packages/frilcraft/src/motion/**"
       - "scripts/check-friladd-add.sh"
       - ".github/workflows/friladd-integration.yml"
   push:
@@ -16,6 +17,7 @@ on:
       - "registry.json"
       - "apps/playground/src/catalog/**"
       - "packages/frilcraft/src/interactive/**"
+      - "packages/frilcraft/src/motion/**"
       - "scripts/check-friladd-add.sh"
       - ".github/workflows/friladd-integration.yml"
   workflow_dispatch:

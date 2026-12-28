@@ -92,6 +92,16 @@ describe("createUsageCode", () => {
     expect(code).not.toContain("count=");
   });
 
+  it("emits children and leaves out properties that have no effect", () => {
+    const code = createUsageCode({
+      ...syntheticDefinition,
+      controls: [{ key: "count", label: "Count", kind: "number", when: ({ enabled }) => enabled === true }],
+      exampleChildren: ({ caption }) => [`<p>${caption}</p>`],
+    }, { caption: "Hello", count: 7, enabled: false });
+    expect(code).toContain("    <PosterCard>\n      <p>Hello</p>\n    </PosterCard>");
+    expect(code).not.toContain("count=");
+  });
+
   it("emits fixed example properties that have no control", () => {
     const code = createUsageCode(
       { ...syntheticDefinition, exampleProps: { items: [{ id: "a", title: "It's \"one\"" }] } },
@@ -107,7 +117,8 @@ describe("createUsageCode", () => {
 
   it.each(componentCatalog.map((entry) => [entry.id, entry] as const))("generates valid TSX for the default %s preview", async (id, entry) => {
     const detail = await entry.load();
-    for (const [target, path] of [["package", `frilcraft/interactive/${id}`], ["source", `./components/${id}`]] as const) {
+    const packagePath = `frilcraft/${entry.category === "motion" ? "motion" : "interactive"}/${id}`;
+    for (const [target, path] of [["package", packagePath], ["source", `./components/${id}`]] as const) {
       const code = detail.generateUsageCode(detail.defaultProps, target);
       expect(code).toContain(`from "${path}";`);
       const diagnostics = ts.transpileModule(code, {
@@ -116,6 +127,13 @@ describe("createUsageCode", () => {
       }).diagnostics;
       expect(diagnostics).toEqual([]);
     }
-    expect(detail.generateUsageCode(detail.defaultProps, "package")).toContain(`import "frilcraft/interactive/${id}.css";`);
+    const needsCss = detail.sourceSetup.tailwind || detail.sourceSetup.stylesheet !== undefined;
+    expect(detail.generateUsageCode(detail.defaultProps, "package").includes(`import "${packagePath}.css";`)).toBe(needsCss);
+    for (const { code } of detail.generateTimelineExamples?.(detail.defaultProps, "source") ?? []) {
+      expect(ts.transpileModule(code, {
+        compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
+        reportDiagnostics: true,
+      }).diagnostics).toEqual([]);
+    }
   });
 });

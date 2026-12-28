@@ -1,7 +1,8 @@
 /** Stable category IDs and their display labels for the Playground Gallery. */
 export const componentCategories = {
+  motion: "Motion",
   interaction: "Interaction",
-  gallery: "Gallery",
+  experience: "Experience",
   typography: "Typography",
   "3d": "3D",
 } as const;
@@ -17,6 +18,7 @@ export const componentTags = {
   drag: "Drag",
   comparison: "Comparison",
   card: "Card",
+  timeline: "Timeline",
 } as const;
 
 export type ComponentTag = keyof typeof componentTags;

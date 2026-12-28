@@ -63,6 +63,7 @@ The distributed stylesheet is scoped to `[data-component="flip-card"]` and works
 - `flipped`: Controlled boolean state; pair with `onFlippedChange`.
 - `defaultFlipped`: Initial side for uncontrolled usage (default `false`).
 - `onFlippedChange(flipped)`: Called when the user requests a flip.
+- `progress`: Hold the card at a point of its turn, from `0` (front) to `1` (back), for a timeline or video. It replaces `flipped`, removes the button and the transition, and ignores clicks. See the [Motion guide](../motion.md#video-frame).
 - `flipOnClick`: Allow clicking non-interactive card surface area to flip (default `true`). The dedicated toggle button always works.
 - `showBackLabel`, `showFrontLabel`: Accessible button labels (defaults `"Show back"` and `"Show front"`).
 - `className`, `faceClassName`, `style`: Styling overrides merged via `cn`.

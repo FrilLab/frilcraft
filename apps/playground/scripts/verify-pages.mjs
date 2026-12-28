@@ -39,7 +39,7 @@ async function verify() {
   const origin = `http://127.0.0.1:${server.address().port}`;
   try {
     const assets = new Set();
-    const routes = ["", ...componentCatalog.map(({ id }) => `components/${id}`)];
+    const routes = ["", "examples", ...componentCatalog.map(({ id }) => `components/${id}`)];
     for (const route of routes) {
       const response = await fetch(`${origin}${base}${route}`);
       assert.equal(response.status, 200, `/${route} must open directly.`);
@@ -51,9 +51,14 @@ async function verify() {
       const entry = componentCatalog.find(({ id }) => route.endsWith(`/${id}`));
       if (entry) assert.ok(html.includes(`<title>${entry.name} · FrilCraft</title>`), `/${route} must have its own title.`);
     }
-    for (const { id, previewImage } of componentCatalog) {
+    for (const { id, previewImage, motionImage } of componentCatalog) {
       assert.ok(previewImage && !previewImage.startsWith("/"), `${id} needs a preview image path relative to the public base.`);
       assets.add(`${base}${previewImage}`);
+      if (motionImage) {
+        assert.ok(!motionImage.startsWith("/"), `${id} needs a motion image path relative to the public base.`);
+        assert.match(await readFile(join(dist, motionImage), "utf8"), /prefers-reduced-motion: no-preference/, `${motionImage} must move only when motion is welcome.`);
+        assets.add(`${base}${motionImage}`);
+      }
     }
 
     // Root-absolute URLs inside chunks would leave the repository path.

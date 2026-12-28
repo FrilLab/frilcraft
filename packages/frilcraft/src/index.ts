@@ -21,3 +21,4 @@ export type {
   WeddingJourneyLocale,
   WeddingJourneyProps,
 } from "./interactive/index.js";
+export * from "./motion/index.js";

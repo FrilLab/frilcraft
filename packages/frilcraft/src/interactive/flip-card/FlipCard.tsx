@@ -14,6 +14,11 @@ export interface FlipCardProps {
   /** Starting side when `flipped` is not provided. */
   defaultFlipped?: boolean;
   onFlippedChange?: (flipped: boolean) => void;
+  /**
+   * Hold the card at a point of its turn, from 0 (front) to 1 (back), for a timeline
+   * or video. The caller owns the position, so clicks and the button are turned off.
+   */
+  progress?: number;
   /** Let a click on the card surface flip it. The button always works. */
   flipOnClick?: boolean;
   /** Button name while the front is visible. */
@@ -58,6 +63,7 @@ export function FlipCard({
   flipped,
   defaultFlipped = false,
   onFlippedChange,
+  progress,
   flipOnClick = true,
   showBackLabel = "Show back",
   showFrontLabel = "Show front",
@@ -68,7 +74,10 @@ export function FlipCard({
   const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [uncontrolledFlipped, setUncontrolledFlipped] = useState(defaultFlipped);
-  const isFlipped = flipped ?? uncontrolledFlipped;
+  // NaN counts as 0. Past the halfway point the back faces the viewer.
+  const turn = progress === undefined ? undefined : progress > 0 ? Math.min(1, progress) : 0;
+  const isFlipped = turn === undefined ? flipped ?? uncontrolledFlipped : turn > 0.5;
+  const clickable = flipOnClick && turn === undefined;
 
   const toggle = () => {
     if (flipped === undefined) setUncontrolledFlipped(!isFlipped);
@@ -106,8 +115,12 @@ export function FlipCard({
     >
       {/* The button below is the keyboard path; a surface click is a pointer shortcut. */}
       <div
-        className={cn(styles.inner, isFlipped && turned, flipOnClick && "cursor-pointer")}
-        onClick={flipOnClick ? handleSurfaceClick : undefined}
+        className={cn(styles.inner, isFlipped && turned, clickable && "cursor-pointer")}
+        style={turn === undefined ? undefined : {
+          transform: `rotate${axis === "x" ? "X" : "Y"}(${Number((turn * 180).toFixed(4))}deg)`,
+          transition: "none",
+        }}
+        onClick={clickable ? handleSurfaceClick : undefined}
       >
         <div className={cn(styles.face, faceClassName)} data-face="front" aria-hidden={isFlipped} inert={isFlipped}>
           {front}
@@ -116,20 +129,22 @@ export function FlipCard({
           {back}
         </div>
       </div>
-      <button
-        ref={toggleRef}
-        className={styles.toggle}
-        type="button"
-        aria-label={isFlipped ? showFrontLabel : showBackLabel}
-        onClick={toggle}
-      >
-        <svg
-          width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"
-          stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+      {turn === undefined && (
+        <button
+          ref={toggleRef}
+          className={styles.toggle}
+          type="button"
+          aria-label={isFlipped ? showFrontLabel : showBackLabel}
+          onClick={toggle}
         >
-          <path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5" />
-        </svg>
-      </button>
+          <svg
+            width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+          >
+            <path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5" />
+          </svg>
+        </button>
+      )}
     </div>
   );
 }

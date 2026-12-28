@@ -12,6 +12,8 @@ const readOutput = (file) => readFile(join(dist, file), "utf8");
 const runtime3d = /(?:from|import\()\s*["'](?:three(?:\/|["'])|@react-three\/(?:fiber|drei))/i;
 /** Uncompressed marker that only the component's implementation contains. */
 const implementationMarkers = {
+  animate: "cubic-bezier(${",
+  stagger: "itemClassName",
   "envelope-reveal": "--fc-envelope-color",
   "wedding-journey": "fc-wedding-journey__world",
   "image-compare": "--fc-image-compare-position",
@@ -64,6 +66,8 @@ for (const { id } of componentCatalog) {
   assert.match(sourceCode, sourceText, `The ${id} source chunk must contain the component source.`);
   assert.match(sourceCode, /Permission is hereby granted/, `The ${id} source must include the license.`);
 }
+const examples = manifest["src/examples/index.tsx"];
+assert.ok(examples?.isDynamicEntry, "The examples must load on demand.");
 assert.equal(detailFiles.size, componentCatalog.length, "Each detail entry needs its own chunk.");
 
 for (const [pattern, reason] of [

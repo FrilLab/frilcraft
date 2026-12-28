@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Search from "lucide-react/icons/search";
 import X from "lucide-react/icons/x";
 import { cn } from "cn";
@@ -37,11 +37,22 @@ function FilterButton({ pressed, onClick, children }: { pressed: boolean; onClic
 }
 
 function ComponentCard({ component }: { component: ComponentCatalogEntry }) {
+  // Only the card in use moves, and only when the visitor accepts motion. Browsers do not
+  // reliably pass that preference to an SVG inside an image, so check it here.
+  const [active, setActive] = useState(false);
+  const activate = () => setActive(!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  const image = active && component.motionImage ? component.motionImage : component.previewImage;
   return (
-    <article className="group relative flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card transition-colors focus-within:border-foreground hover:border-foreground">
+    <article
+      onPointerEnter={activate}
+      onPointerLeave={() => setActive(false)}
+      onFocus={activate}
+      onBlur={() => setActive(false)}
+      className="group relative flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card transition-colors focus-within:border-foreground hover:border-foreground"
+    >
       <div className="aspect-[8/5] overflow-hidden border-b bg-muted">
-        {component.previewImage && (
-          <img className="size-full object-cover" src={toPublicPath(component.previewImage)} alt="" width={640} height={400} loading="lazy" />
+        {image && (
+          <img className="size-full object-cover" src={toPublicPath(image)} alt="" width={640} height={400} loading="lazy" />
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">
@@ -94,8 +105,8 @@ export function ComponentGallery({ search }: { search: string }) {
   return (
     <div className="pb-20">
       <section className="py-10 sm:py-14" aria-labelledby="gallery-title">
-        <h1 id="gallery-title" className="text-4xl font-bold tracking-tight sm:text-5xl">Interactive React components</h1>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">Try each one, change its properties, and take the code into your own project.</p>
+        <h1 id="gallery-title" className="text-4xl font-bold tracking-tight sm:text-5xl">Motion and interaction for React</h1>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">Try each component, change its properties, and take the code into your own project.</p>
       </section>
 
       <section className="grid gap-4" aria-label="Find a component">
