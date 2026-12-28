@@ -9,8 +9,8 @@
     "preview": "vite preview --host 0.0.0.0 --port 4173"
   },
   "dependencies": {
-    "@radix-ui/react-tabs": "^1.2.2",
-    "@radix-ui/react-tooltip": "^1.4.2",
+    "@radix-ui/react-tabs": "^1.2.6",
+    "@radix-ui/react-tooltip": "^1.5.1",
     "cn": "^0.5.2",
     "frilcraft": "0.0.0",
     "lucide-react": "^1.96.0",
