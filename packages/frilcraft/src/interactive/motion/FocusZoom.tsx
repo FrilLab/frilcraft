@@ -2,7 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { cn } from "cn";
-import { clamp, usePlayback, type PlaybackProps } from "./playback.js";
+import { clamp, useTimeline, type PlaybackProps } from "./playback.js";
 
 type Focus = { x: number; y: number };
 
@@ -28,7 +28,7 @@ export function FocusZoom({
   ...motion
 }: FocusZoomProps) {
   const host = useRef<HTMLDivElement>(null);
-  const { value } = usePlayback(host, motion);
+  const { value } = useTimeline(host, motion);
   const [local, setLocal] = useState(defaultFocus);
   const active = focus ?? local;
   const x = clamp(active.x);
@@ -36,7 +36,10 @@ export function FocusZoom({
   const factor = Number.isFinite(zoom) ? Math.max(1, zoom) : 1;
   // Interpolate in log space so equal time steps cover equal zoom ratios.
   const scale = factor ** value;
-  const enabled = (interactive ?? motion.progress === undefined) && factor > 1 && (!focus || !!onFocusChange);
+  const enabled =
+    (interactive ?? (motion.progress === undefined && motion.time === undefined)) &&
+    factor > 1 &&
+    (!focus || !!onFocusChange);
   const drag = useRef<{
     id: number;
     left: number;
@@ -122,3 +125,5 @@ export function FocusZoom({
     </div>
   );
 }
+
+export { frameToTime, usePlayback } from "./playback.js";

@@ -3,7 +3,10 @@
 ## Unreleased
 
 ### Added
-- Scene Transition, Stagger Group, Focus Zoom and Cue Track with keyboard and pointer examples in the Playground.
+- Scene Transition, Progress Ring, Focus Zoom and Cue Track with keyboard and pointer examples in the Playground.
+- **Motion** (`frilcraft/motion`) with `Animate` and `Stagger`, the `usePlayback` clock, and pure timing functions. It fades, slides, scales, or rotates any content by state, time, or progress, and needs only React.
+- Flip Card `progress` property for timelines and video frames.
+- Playground playback bar, timeline and video-frame code examples, properties that appear only when they apply, animated gallery artwork on hover or focus, and an Examples page with a product menu, a news card, and a video scene.
 - Word Reveal, Metric Counter, Trend Line and Comparison Bars with a shared timeline, independent source installs and [frame-driven examples](docs/components/motion.md).
 - **Image Compare** (`image-compare`) component with mouse/touch drag (preserving page scroll), keyboard slider controls, horizontal/vertical orientations, and image error fallback/recovery.
 - **Flip Card** (`flip-card`) component with X/Y axis rotation, controlled and uncontrolled state, `inert` accessibility management on hidden faces, interactive-control click guards, and reduced-motion support.
@@ -17,6 +20,7 @@
 - Component documentation for [Image Compare](docs/components/image-compare.md) and [Flip Card](docs/components/flip-card.md).
 
 ### Changed
+- Gallery categories are now Motion, Interaction, and Experience. Wedding Journey moved to Experience and Image Compare to Interaction. Package paths did not change. Links with `?category=gallery` now show every component.
 - Restructured the library workspace from `packages/interactive` (`@frillab/interactive`) to `packages/frilcraft` (`frilcraft`) with components organized under `src/interactive/` and exported under `frilcraft/interactive`.
 - Reorganized `apps/playground/src/` into `pages/`, `components/`, `catalog/`, `lib/`, and `styles.css`, and removed the unused custom `?sourceText` Vite plugin in favor of standard Vite `?raw` imports.
 - Extracted `WeddingJourneyScene.ts` path/projection geometry from `WeddingJourney.tsx` and bundled Wedding Journey artwork in the package build while keeping embedded data-URL artwork in copied-source/FrilAdd installations.

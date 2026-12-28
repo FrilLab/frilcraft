@@ -13,23 +13,23 @@ npm install -D tailwindcss @tailwindcss/vite
 @source "./components/word-reveal";
 ```
 
-Substitute any item ID below. Keep its `index.tsx`, `playback.ts` and MIT license together. The private, unpublished workspace build also provides `frilcraft/interactive/<id>` and `frilcraft/interactive/<id>.css` for each component. The latter contains scoped utilities for apps without Tailwind.
+Substitute any item ID below. Keep its `index.tsx`, `playback.ts`, `usePlayback.ts`, `timing.ts` and MIT license together. The private, unpublished workspace build also provides `frilcraft/interactive/<id>` and `frilcraft/interactive/<id>.css` for each component. The latter contains scoped utilities for apps without Tailwind.
 
 ## Timing
 
 - Default playback runs once on mount when visible. Set `duration` in milliseconds (default 1400), `paused` to hold, and `reverse` to start at the end or change direction in place. A new React key restarts playback. Invalid or nonpositive durations settle immediately.
 - `loop` alternates direction. Provide a pause control for looping or extended motion. Automatic playback pauses outside the viewport and in hidden tabs. Reduced motion settles at the destination. Explicitly selected frames remain available.
-- `progress` selects an absolute timeline position from 0 to 1 before easing. It disables the clock, including looping and reversal. Use `1 - progress` to reverse an external clock. Keep the component controlled throughout a sequence. Use `easing="linear"` for an already eased input. Other options are `smooth` (default cubic smoothstep) and `out` (cubic ease-out). `className` styles the root.
-- The local `playback.ts` and private `frilcraft/interactive/playback` export `progressAt(elapsed, duration)` for matching units, `clamp(value)`, `ease(position, easing)`, `PlaybackProps` and `usePlayback(elementRef, options)`. The hook supplies raw `position`, eased `value`, a local `seek(position)` setter and `finished`. One hook can drive several controlled children.
+- `progress` selects an absolute timeline position from 0 to 1 before easing. It takes precedence over `time` in milliseconds. Either prop disables the clock, including looping and reversal. Use `1 - progress` to reverse an external clock. Keep the component controlled throughout a sequence. Use `easing="linear"` for an already eased input. The default is `ease-in-out`. The [Motion guide](../motion.md) covers named and custom curves. `className` styles the root.
+- The local `playback.ts` and private `frilcraft/interactive/playback` export `progressAt(elapsed, { duration })` for matching units, `clamp(value)`, `ease(position, easing)`, `PlaybackProps` and `useTimeline(elementRef, options)`. The hook supplies raw `position`, eased `value`, a local `seek(position)` setter and `finished`. One hook can drive several controlled children. Each component entry also exports `usePlayback` and `frameToTime` for the Playground examples. For webpack consumers such as Remotion, configure [extension aliases](../motion.md#remotion).
 
-For a 60-frame composition pass the current zero-based frame from the host. The first and last frames land exactly on the endpoints. With a millisecond clock use `progressAt(timeMs, 2000)` instead. The same inputs render synchronously in any seek order, including on the server. Use the same fonts, locale data and viewport across render workers. No Remotion dependency is needed.
+For a 60-frame composition pass the current zero-based frame from the host. The first and last frames land exactly on the endpoints. With a millisecond clock use `progressAt(timeMs, { duration: 2000 })` instead. The same inputs render synchronously in any seek order, including on the server. Use the same fonts, locale data and viewport across render workers. No Remotion dependency is needed.
 
 ```tsx
 import { WordReveal } from "./components/word-reveal";
 import { progressAt } from "./components/word-reveal/playback";
 
 export function Title({ frame }: { frame: number }) {
-  return <h1><WordReveal text="The next chapter" progress={progressAt(frame, 59)} /></h1>;
+  return <h1><WordReveal text="The next chapter" progress={progressAt(frame, { duration: 59 })} /></h1>;
 }
 ```
 
@@ -47,7 +47,7 @@ export function Headline() {
 
 ## Metric Counter
 
-`metric-counter` interpolates from `from` (default 0) to `to`. The default easing is out. It reserves room for both endpoints and exposes a stable destination to screen readers. Use `locale` (default en-US), `decimals` (0–12), `prefix` and `suffix` to format the display. Invalid locale syntax falls back to en-US. Change the key to count a new range.
+`metric-counter` interpolates from `from` (default 0) to `to`. The default easing is ease-out. It reserves room for both endpoints and exposes a stable destination to screen readers. Use `locale` (default en-US), `decimals` (0–12), `prefix` and `suffix` to format the display. Invalid locale syntax falls back to en-US. Change the key to count a new range.
 
 ```tsx
 import { MetricCounter } from "./components/metric-counter";
@@ -95,19 +95,15 @@ export function Deployment({ progress }: { progress: number }) {
 
 For a resting state, start with progress 0 or 1. Use opaque panel backgrounds for a full-screen wipe.
 
-## Stagger Group
+## Progress Ring
 
-`stagger-group` wraps each direct child in a grid item. Give sibling elements stable keys and avoid elements that require a specific parent, such as bare table rows. The `order` of entry can be first, last or center. Center starts the middle pair together for even counts. DOM order stays fixed. Unrevealed children are inert. Default `stagger` is 0.58 (range 0–0.95), vertical `distance` is 22 px and the outer easing is linear.
+`progress-ring` measures `value` against `max` (default 100) and optionally marks a `goal` in the same units. The arc and percentage animate to the clamped value. The progressbar exposes the actual value and a required `label` to assistive technology. Use `color` to set the arc and `children` to replace the center label with non-interactive content. Set `progress={1}` to display a live measurement without an entrance animation.
 
 ```tsx
-import { StaggerGroup } from "./components/stagger-group";
+import { ProgressRing } from "./components/progress-ring";
 
-export function Activity() {
-  return <StaggerGroup order="center">
-    <article>Brief shared</article>
-    <article>Cover approved</article>
-    <article>Publication scheduled</article>
-  </StaggerGroup>;
+export function Reading() {
+  return <ProgressRing label="Reading minutes" value={32} max={60} goal={45} />;
 }
 ```
 

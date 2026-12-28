@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
 import { SceneTransition } from "./SceneTransition.js";
-import { StaggerGroup } from "./StaggerGroup.js";
+import { ProgressRing } from "./ProgressRing.js";
 import { CueTrack } from "./CueTrack.js";
 import { FocusZoom } from "./FocusZoom.js";
 
@@ -32,22 +32,22 @@ it.each(["push", "wipe", "fade"] as const)(
   },
 );
 
-it("preserves DOM order while admitting the center pair together", () => {
-  const { container, rerender } = render(
-    <StaggerGroup progress={0.25} order="center">
-      {["A", "B", "C", "D"]}
-    </StaggerGroup>,
+it("reports the actual progress while animating toward a clamped target", () => {
+  const view = render(<ProgressRing label="Hours" value={15} max={20} goal={10} progress={0.5} easing="linear" />);
+  const ring = screen.getByRole("progressbar", { name: "Hours" });
+  expect(ring).toHaveAttribute("aria-valuenow", "15");
+  expect(ring.querySelector("path")).toHaveAttribute("transform", "rotate(180 60 60)");
+  expect(ring.querySelector("[stroke-dashoffset]")).toHaveAttribute("stroke-dashoffset", "0.625");
+  view.rerender(
+    <ProgressRing label="Hours" value={25} max={20} progress={1}>
+      Done
+    </ProgressRing>,
   );
-  expect(container.textContent).toBe("ABCD");
-  expect([...container.querySelectorAll("[inert]")].map((el) => el.textContent)).toEqual(["A", "D"]);
-  expect(screen.getByText("B").style.transform).toBe(screen.getByText("C").style.transform);
-  rerender(
-    <StaggerGroup progress={1} order="last">
-      {["A", "B", "C", "D"]}
-    </StaggerGroup>,
-  );
-  expect(container.querySelector("[inert]")).toBeNull();
-  expect(screen.getByText("A")).toHaveStyle({ transform: "none" });
+  expect(ring).toHaveAttribute("aria-valuenow", "20");
+  expect(ring).toHaveTextContent("Done");
+  view.rerender(<ProgressRing label="Hours" value={-1} max={0} progress={1} />);
+  expect(ring).toHaveAttribute("aria-valuenow", "0");
+  expect(ring.innerHTML).not.toMatch(/NaN|Infinity/);
 });
 
 it("clamps interactive focus and keeps the controlled origin until the parent applies changes", () => {

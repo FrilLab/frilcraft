@@ -1,14 +1,14 @@
 # FrilCraft
 
-**Craft motion for websites and videos.**
+**Motion and interaction for React.**
 
-FrilCraft is an interactive React 19 component library (`frilcraft`) authored in TypeScript and styled with Tailwind CSS v4 (with scoped CSS exports for non-Tailwind projects). It ships with a static Vite Playground for live interaction previews, property editing, generated usage examples, and copyable source files.
+FrilCraft is a React 19 library (`frilcraft`) for reusable motion and interaction, written in TypeScript. Motion works on your own content with no images, stylesheet, or animation library. Interactive components use Tailwind CSS v4, with scoped CSS exports for other projects. It ships with a static Vite Playground for live interaction previews, property editing, generated usage examples, and copyable source files.
 
 ## FrilLab ecosystem
 
 - **FrilLab** — Official homepage, project overview, and news
 - **FrilAssets** — Images, 3D models, textures, and asset platform
-- **FrilCraft** — Interactive React component library (`frilcraft`, this repository)
+- **FrilCraft** — Motion and interactive React component library (`frilcraft`, this repository)
 - **FrilAdd** — Source-code installation and registry CLI
 - **FrilStudio** — Interactive experiences applied in real products
 
@@ -19,13 +19,36 @@ FrilCraft is an interactive React 19 component library (`frilcraft`) authored in
 
 Use [motion components](docs/components/motion.md) with local playback, a media clock, or an explicit frame. [Compare the 32 candidates](docs/roadmap/motion-interaction-backlog.md) considered for this collection.
 
-## Components (`frilcraft/interactive`)
+## Motion in one minute
+
+```tsx
+import { Animate, Stagger, frameToTime, usePlayback } from "./components/stagger";
+
+// On mount or by state
+<Animate show={open} type="scale"><Menu /></Animate>
+
+// One item after another
+<Stagger as="ul" itemAs="li" type="slide">{items}</Stagger>
+
+// By a clock you can play, pause, loop, and seek
+const { time, play, pause, seek } = usePlayback({ duration: 500 });
+<Animate type="slide" time={time}><Title /></Animate>
+
+// By a video frame: the same frame always looks the same
+<Animate type="slide" time={frameToTime(frame, fps)}><Title /></Animate>
+```
+
+See the [Motion guide](docs/motion.md), or open **Examples** in the Playground for a product menu, a news card, and a video scene.
+
+## Components
 
 | Component | Import subpath | Category | Styling | Docs |
 | --- | --- | --- | --- | --- |
+| **Animate** | `frilcraft/motion/animate` | Motion | None needed | [Animate](docs/components/animate.md) |
+| **Stagger** | `frilcraft/motion/stagger` | Motion | None needed | [Stagger](docs/components/stagger.md) |
 | **Envelope Reveal** | `frilcraft/interactive/envelope-reveal` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Envelope Reveal](docs/components/envelope-reveal.md) |
-| **Wedding Journey** | `frilcraft/interactive/wedding-journey` | Interaction | Namespaced CSS + bundled artwork | [Wedding Journey](docs/components/wedding-journey.md) |
-| **Image Compare** | `frilcraft/interactive/image-compare` | Gallery | Tailwind CSS v4 (or scoped CSS) | [Image Compare](docs/components/image-compare.md) |
+| **Wedding Journey** | `frilcraft/interactive/wedding-journey` | Experience | Namespaced CSS + bundled artwork | [Wedding Journey](docs/components/wedding-journey.md) |
+| **Image Compare** | `frilcraft/interactive/image-compare` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Image Compare](docs/components/image-compare.md) |
 | **Flip Card** | `frilcraft/interactive/flip-card` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Flip Card](docs/components/flip-card.md) |
 | **Step Flow** | `frilcraft/interactive/step-flow` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Step Flow](docs/components/step-flow.md) |
 | **Balance Scale** | `frilcraft/interactive/balance-scale` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Balance Scale](docs/components/balance-scale.md) |
@@ -34,7 +57,7 @@ Use [motion components](docs/components/motion.md) with local playback, a media 
 | **Trend Line** | `frilcraft/interactive/trend-line` | Data | Tailwind CSS v4 (or scoped CSS) | [Trend Line](docs/components/motion.md#trend-line) |
 | **Comparison Bars** | `frilcraft/interactive/comparison-bars` | Data | Tailwind CSS v4 (or scoped CSS) | [Comparison Bars](docs/components/motion.md#comparison-bars) |
 | **Scene Transition** | `frilcraft/interactive/scene-transition` | Scene | Tailwind CSS v4 (or scoped CSS) | [Scene Transition](docs/components/motion.md#scene-transition) |
-| **Stagger Group** | `frilcraft/interactive/stagger-group` | Scene | Tailwind CSS v4 (or scoped CSS) | [Stagger Group](docs/components/motion.md#stagger-group) |
+| **Progress Ring** | `frilcraft/interactive/progress-ring` | Data | Tailwind CSS v4 (or scoped CSS) | [Progress Ring](docs/components/motion.md#progress-ring) |
 | **Focus Zoom** | `frilcraft/interactive/focus-zoom` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Focus Zoom](docs/components/motion.md#focus-zoom) |
 | **Cue Track** | `frilcraft/interactive/cue-track` | Typography | Tailwind CSS v4 (or scoped CSS) | [Cue Track](docs/components/motion.md#cue-track) |
 
@@ -53,6 +76,8 @@ npx --yes friladd@latest registry add frilcraft https://raw.githubusercontent.co
 Then install any component from your React project root:
 
 ```bash
+npx --yes friladd@latest add animate
+npx --yes friladd@latest add stagger   # includes Animate
 npx --yes friladd@latest add envelope-reveal
 npx --yes friladd@latest add wedding-journey
 npx --yes friladd@latest add image-compare
@@ -60,7 +85,7 @@ npx --yes friladd@latest add flip-card
 npx --yes friladd@latest add step-flow
 npx --yes friladd@latest add balance-scale
 npx --yes friladd@latest add scene-transition
-npx --yes friladd@latest add stagger-group
+npx --yes friladd@latest add progress-ring
 npx --yes friladd@latest add focus-zoom
 npx --yes friladd@latest add cue-track
 npx --yes friladd@latest add word-reveal
@@ -128,7 +153,7 @@ Configure `@tailwindcss/vite` in `vite.config.ts` and include each copied compon
 @source "./components/step-flow";
 @source "./components/balance-scale";
 @source "./components/scene-transition";
-@source "./components/stagger-group";
+@source "./components/progress-ring";
 @source "./components/focus-zoom";
 @source "./components/cue-track";
 @source "./components/word-reveal";
@@ -136,6 +161,8 @@ Configure `@tailwindcss/vite` in `vite.config.ts` and include each copied compon
 @source "./components/trend-line";
 @source "./components/comparison-bars";
 ```
+
+`Animate` and `Stagger` use inline styles and need only React 19.
 
 `WeddingJourney` is authored in namespaced CSS (`wedding-journey.css`) and embeds its illustration data in `WeddingJourneyArtwork.ts`. It requires React 19 and importing `./components/wedding-journey/wedding-journey.css`, and does not require Tailwind CSS or `cn`.
 
@@ -152,12 +179,14 @@ frilcraft/
 │   └── frilcraft/                frilcraft package source, Vite lib build, and scoped CSS
 │       └── src/
 │           ├── index.ts          root exports ("frilcraft")
+│           ├── motion/           "frilcraft/motion": Animate, Stagger, playback, and timing
 │           ├── interactive/      "frilcraft/interactive" and per-component subpaths
 │           └── core/             type-only rendering contracts (future Stage/View)
 ├── apps/
 │   └── playground/               Vite + React Playground (@frilcraft/playground)
 │       └── src/
-│           ├── pages/            ComponentGallery, ComponentDetail
+│           ├── pages/            ComponentGallery, ComponentDetail, ExamplesPage
+│           ├── examples/         product menu, news card, and video scene
 │           ├── components/       Playground controls + shadcn/ui New York (ui/)
 │           ├── catalog/          metadata, filter, codegen, and lazy entries
 │           └── lib/              base-path, navigation, FrilAdd commands, release status

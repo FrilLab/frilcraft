@@ -65,7 +65,7 @@ const defaultFocus = { x: 0.7, y: 0.32 };
 export const componentDetail = registerComponent<Props>({
   id: "focus-zoom",
   componentName: "FocusZoom",
-  defaultProps: { zoom: 2.3, interactive: true, duration: 1600, easing: "smooth" },
+  defaultProps: { zoom: 2.3, interactive: true, duration: 1600, easing: "ease-in-out" },
   exampleProps: { children: "Your map or product view", defaultFocus },
   Preview: ({ duration, easing, zoom, interactive }) => (
     <MotionPreview duration={duration}>
@@ -88,6 +88,7 @@ export const componentDetail = registerComponent<Props>({
     { key: "interactive", label: "Allow panning", kind: "boolean", required: true },
     ...timingControls,
   ],
+  timeline: ({ duration }) => ({ duration, loop: false }),
   sourceSetup: { dependencies: ["cn"], tailwind: true },
   loadSourceFiles: async () => (await import("./focus-zoom-source.js")).sourceFiles,
   usageNote: "Replace children with your own non-interactive illustration.",

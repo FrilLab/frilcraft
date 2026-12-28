@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ts from "typescript-api";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App.js";
 import { componentCatalog } from "./catalog/index.js";
 
@@ -56,8 +56,10 @@ describe("gallery", () => {
     const user = userEvent.setup();
     openRoute("/");
 
-    await user.click(screen.getByRole("button", { name: "Gallery" }));
-    expect(cardNames()).toEqual(["Image Compare"]);
+    await user.click(screen.getByRole("button", { name: "Motion" }));
+    expect(cardNames()).toEqual(["Animate", "Stagger"]);
+    await user.click(screen.getByRole("button", { name: "Experience" }));
+    expect(cardNames()).toEqual(["Wedding Journey"]);
     await user.click(screen.getByRole("button", { name: "Interaction" }));
     await user.click(screen.getByRole("button", { name: "Reveal" }));
     await user.click(screen.getByRole("button", { name: "Card" }));
@@ -74,7 +76,7 @@ describe("gallery", () => {
 
   it("restores filters from a shared URL and through browser history", async () => {
     const user = userEvent.setup();
-    openRoute("/?category=interaction&tag=invitation&q=garden");
+    openRoute("/?category=experience&tag=invitation&q=garden");
     expect(cardNames()).toEqual(["Wedding Journey"]);
     expect(screen.getByRole("searchbox")).toHaveValue("garden");
     expect(screen.getByRole("button", { name: "Invitation" })).toHaveAttribute("aria-pressed", "true");
@@ -97,8 +99,24 @@ describe("gallery", () => {
     expect(document.title).toBe("Envelope Reveal · FrilCraft");
 
     await user.click(screen.getByRole("link", { name: "All components" }));
-    expect(screen.getByRole("heading", { level: 1, name: "Interactive React components" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Motion and interaction for React" })).toBeInTheDocument();
     expect(document.title).toBe("FrilCraft Playground");
+  });
+
+  it("moves only the artwork of the card in use", async () => {
+    const user = userEvent.setup();
+    openRoute("/");
+    const images = () => [...document.querySelectorAll("article img")].map((image) => image.getAttribute("src")!).filter((src) => src.includes("-motion"));
+    expect(images()).toEqual([]);
+    await user.hover(screen.getByRole("link", { name: "Stagger" }));
+    expect(images()).toEqual(["/previews/stagger-motion.svg"]);
+    await user.hover(screen.getByRole("link", { name: "Image Compare" }));
+    expect(images()).toEqual([]);
+
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    await user.hover(screen.getByRole("link", { name: "Stagger" }));
+    expect(images()).toEqual([]);
+    vi.unstubAllGlobals();
   });
 
   it("switches and remembers the theme", async () => {
@@ -227,6 +245,130 @@ describe("component detail", () => {
     await openEnvelope();
     act(() => screen.getByRole("button", { name: "About Title" }).focus());
     expect(await screen.findByRole("tooltip")).toHaveTextContent("The main line printed on the revealed letter.");
+  });
+});
+
+describe("motion", () => {
+  let frames: Map<number, FrameRequestCallback>;
+  const nextFrame = (now: number) => act(() => {
+    const pending = [...frames.values()];
+    frames.clear();
+    for (const callback of pending) callback(now);
+  });
+  const preview = () => document.querySelector<HTMLElement>('[data-component="animate"]')!;
+  const slider = () => screen.getByRole("slider", { name: "Progress" });
+
+  beforeEach(() => {
+    frames = new Map();
+    let id = 0;
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => { frames.set(++id, callback); return id; });
+    vi.stubGlobal("cancelAnimationFrame", (handle: number) => { frames.delete(handle); });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("opens at rest, scrubs to an exact point, plays, and pauses", async () => {
+    const user = userEvent.setup();
+    openRoute("/components/animate");
+    await screen.findByRole("button", { name: "Play" });
+    nextFrame(0); // Radix Tabs requests frames when it mounts.
+    expect(slider()).toHaveValue("100");
+    expect(frames.size).toBe(0);
+
+    await user.selectOptions(screen.getByLabelText("Easing"), "linear");
+    fireEvent.change(slider(), { target: { value: "50" } });
+    expect(preview()).toHaveStyle({ opacity: "0.5", transform: "translate(0px, 12px)" });
+
+    await user.click(screen.getByRole("button", { name: "Play" }));
+    nextFrame(0);
+    nextFrame(125);
+    expect(preview()).toHaveStyle({ opacity: "0.75" });
+    await user.click(screen.getByRole("button", { name: "Pause" }));
+    expect(frames.size).toBe(0);
+    await user.click(screen.getByRole("button", { name: "Back to start" }));
+    expect(preview()).toHaveStyle({ opacity: "0" });
+  });
+
+  it("keeps its place when the duration changes and shows only properties that matter", async () => {
+    const user = userEvent.setup();
+    openRoute("/components/animate");
+    await screen.findByRole("button", { name: "Play" });
+    fireEvent.change(slider(), { target: { value: "40" } });
+    fireEvent.change(screen.getByLabelText("Duration"), { target: { value: "2000" } });
+    expect(slider()).toHaveValue("40");
+
+    expect(screen.getByLabelText("Distance")).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText("Type"), "rotate");
+    expect(screen.queryByLabelText("Distance")).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Angle"), { target: { value: "45" } });
+    await user.click(screen.getByLabelText("Loop"));
+
+    expect(usageCode()).toContain('import { Animate } from "./components/animate";');
+    expect(usageCode()).toContain('type={"rotate"}');
+    expect(usageCode()).toContain("angle={45}");
+    expect(usageCode()).not.toContain("loop");
+    const playback = screen.getByRole("region", { name: "Play, pause, and seek" });
+    expect(playback).toHaveTextContent("usePlayback({ duration: 2000, loop: true })");
+    expect(screen.getByRole("region", { name: "Render a video frame" })).toHaveTextContent("frameToTime(frame, fps) % 2000");
+  });
+
+  it("replays after a property changes at rest and stops when the page changes", async () => {
+    const user = userEvent.setup();
+    openRoute("/components/stagger");
+    await screen.findByRole("button", { name: "Play" });
+    nextFrame(0);
+    expect(screen.getAllByText(/^(Review|Sketch|Build|Test)/)).toHaveLength(4);
+    await user.selectOptions(screen.getByLabelText("Type"), "scale");
+    expect(screen.getByRole("button", { name: "Pause" })).toBeInTheDocument();
+    expect(frames.size).toBe(1);
+    await user.click(screen.getByRole("link", { name: "All components" }));
+    expect(frames.size).toBe(0);
+  });
+
+  it("says that only React is needed", async () => {
+    openRoute("/components/animate");
+    expect(await screen.findByText(/needs only React 19/)).toBeInTheDocument();
+    expect(screen.queryByText(/npm install/)).not.toBeInTheDocument();
+  });
+});
+
+describe("examples", () => {
+  it("runs each example with the public components", async () => {
+    const user = userEvent.setup();
+    openRoute("/");
+    await user.click(screen.getByRole("link", { name: "Examples" }));
+    expect(document.title).toBe("Examples · FrilCraft");
+
+    const menuButton = await screen.findByRole("button", { name: /In progress/ });
+    expect(screen.getByRole("menu").closest("[inert]")).not.toBeNull();
+    await user.click(menuButton);
+    expect(screen.getByRole("menuitemradio", { name: "In progress" })).toHaveFocus();
+    await user.keyboard("{ArrowDown}{ArrowDown}{Enter}");
+    expect(menuButton).toHaveTextContent("Done");
+    expect(menuButton).toHaveFocus();
+    expect(menuButton).toHaveAttribute("aria-expanded", "false");
+    await user.click(menuButton);
+    await user.keyboard("{Escape}");
+    expect(menuButton).toHaveFocus();
+
+    await user.click(screen.getByRole("button", { name: "Read the summary" }));
+    expect(screen.getByRole("button", { name: "Back to the headline" })).toBeInTheDocument();
+
+    const scene = screen.getByRole("region", { name: "Video scene" });
+    const frame = within(scene).getByRole("slider", { name: "Frame" });
+    const card = scene.querySelector('[data-component="flip-card"]')!;
+    fireEvent.change(frame, { target: { value: "0" } });
+    expect(card).toHaveAttribute("data-state", "front");
+    fireEvent.change(frame, { target: { value: "89" } });
+    expect(card).toHaveAttribute("data-state", "back");
+  });
+
+  it("shows code with copied-source imports", async () => {
+    const user = userEvent.setup();
+    openRoute("/examples/");
+    await user.click(await screen.findByRole("button", { name: "View VideoScene.tsx" }));
+    const code = await screen.findByRole("region", { name: "VideoScene.tsx" });
+    expect(code).toHaveTextContent('from "./components/stagger"');
+    expect(code).not.toHaveTextContent("frilcraft/");
   });
 });
 

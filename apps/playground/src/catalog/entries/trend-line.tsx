@@ -16,7 +16,7 @@ export const componentDetail = registerComponent<Props>({
     color: "#2688b5",
     inspectable: true,
     duration: 2000,
-    easing: "smooth",
+    easing: "ease-in-out",
   },
   exampleProps: { points },
   Preview: ({ duration, easing, label, unit, color, inspectable }) => (
@@ -31,6 +31,7 @@ export const componentDetail = registerComponent<Props>({
     { key: "inspectable", kind: "boolean", label: "Inspect points" },
     ...timingControls,
   ],
+  timeline: ({ duration }) => ({ duration, loop: false }),
   sourceSetup: { dependencies: ["cn"], tailwind: true },
   loadSourceFiles: async () => (await import("./trend-line-source.js")).sourceFiles,
   previewHint:

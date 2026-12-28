@@ -25,7 +25,7 @@ const tailwindComponents = {
   "trend-line": "motion/TrendLine.tsx",
   "comparison-bars": "motion/ComparisonBars.tsx",
   "scene-transition": "motion/SceneTransition.tsx",
-  "stagger-group": "motion/StaggerGroup.tsx",
+  "progress-ring": "motion/ProgressRing.tsx",
   "focus-zoom": "motion/FocusZoom.tsx",
   "cue-track": "motion/CueTrack.tsx",
 };

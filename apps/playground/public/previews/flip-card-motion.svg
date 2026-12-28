@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Animation of a card turning over">
+  <style>@media (prefers-reduced-motion: no-preference) {.f,.b{transform-origin:320px 200px;animation:f 3.6s ease-in-out infinite}.b{animation-name:b}@keyframes f{0%,25%,100%{transform:none}37%,88%{transform:scaleX(0)}}@keyframes b{0%,37%,88%,100%{transform:scaleX(0)}50%,75%{transform:none}}}</style>
+  <rect width="640" height="400" fill="#ededed"/>
+  <g class="b" transform="scale(1)"><rect x="190" y="70" width="260" height="260" rx="12" fill="#171717"/><path d="M228 170H410M228 202H410M228 234H330" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/></g>
+  <g class="f"><rect x="190" y="70" width="260" height="260" rx="12" fill="#fff" stroke="#d4d4d4" stroke-width="2"/><path d="M228 170H380" stroke="#171717" stroke-width="14" stroke-linecap="round"/><path d="M228 210H410M228 242H340" stroke="#a3a3a3" stroke-width="9" stroke-linecap="round"/></g>
+</svg>

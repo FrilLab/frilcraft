@@ -2,10 +2,12 @@
 
 FrilAdd is the recommended way to install FrilCraft components into another React project today. User-facing commands use npm's `latest` dist-tag. FrilAdd is an independent developer-side CLI: FrilCraft publishes a compatible Registry Manifest (`registry.json`), and FrilAdd copies the selected item's declared source files into your project. FrilAdd has no FrilCraft-specific logic, does not execute downloaded code, and does not install npm packages.
 
-The `frilcraft` npm package is currently private and unpublished. Installed components are ordinary React TypeScript files copied from `packages/frilcraft/src/interactive/`.
+The `frilcraft` npm package is currently private and unpublished. Installed components are ordinary React TypeScript files copied from `packages/frilcraft/src/`.
 
 ## Available Registry items
 
+- `animate` — Copies into `src/components/animate/` (needs only React 19)
+- `stagger` — Copies into `src/components/stagger/` and includes Animate (needs only React 19)
 - `envelope-reveal` — Copies into `src/components/envelope-reveal/` (needs React 19, `cn`, Tailwind CSS v4)
 - `wedding-journey` — Copies into `src/components/wedding-journey/` (needs React 19 and importing `wedding-journey.css`; no Tailwind or `cn` required)
 - `image-compare` — Copies into `src/components/image-compare/` (needs React 19, `cn`, Tailwind CSS v4)
@@ -17,7 +19,7 @@ The `frilcraft` npm package is currently private and unpublished. Installed comp
 - `trend-line` — Copies into `src/components/trend-line/` (needs React 19, `cn`, Tailwind CSS v4)
 - `comparison-bars` — Copies into `src/components/comparison-bars/` (needs React 19, `cn`, Tailwind CSS v4)
 - `scene-transition` — Copies into `src/components/scene-transition/` (needs React 19, `cn`, Tailwind CSS v4)
-- `stagger-group` — Copies into `src/components/stagger-group/` (needs React 19, `cn`, Tailwind CSS v4)
+- `progress-ring` — Copies into `src/components/progress-ring/` (needs React 19, `cn`, Tailwind CSS v4)
 - `focus-zoom` — Copies into `src/components/focus-zoom/` (needs React 19, `cn`, Tailwind CSS v4)
 - `cue-track` — Copies into `src/components/cue-track/` (needs React 19, `cn`, Tailwind CSS v4)
 
@@ -38,6 +40,8 @@ npx --yes friladd@latest registry add frilcraft https://raw.githubusercontent.co
 After registering as default, install any component from your project root:
 
 ```bash
+npx --yes friladd@latest add animate
+npx --yes friladd@latest add stagger
 npx --yes friladd@latest add envelope-reveal
 npx --yes friladd@latest add wedding-journey
 npx --yes friladd@latest add image-compare
@@ -45,7 +49,7 @@ npx --yes friladd@latest add flip-card
 npx --yes friladd@latest add step-flow
 npx --yes friladd@latest add balance-scale
 npx --yes friladd@latest add scene-transition
-npx --yes friladd@latest add stagger-group
+npx --yes friladd@latest add progress-ring
 npx --yes friladd@latest add focus-zoom
 npx --yes friladd@latest add cue-track
 npx --yes friladd@latest add word-reveal
@@ -82,7 +86,15 @@ Use `--project <directory>` if you run FrilAdd outside the target project direct
 
 The Playground's shadcn/ui and Radix dependencies are never copied and are not required by component consumers.
 
-### Tailwind components (all except Wedding Journey)
+### Motion components (`animate`, `stagger`)
+
+Nothing to set up. They use inline styles and depend only on React 19.
+
+### Projects that use webpack
+
+Copied files import each other with a `.js` ending. Vite and TypeScript resolve it to the copied `.ts` and `.tsx` files. In webpack, including Remotion, add `resolve.extensionAlias: { ".js": [".ts", ".tsx", ".js"] }`. The [Motion guide](motion.md#remotion) shows the Remotion setting.
+
+### Tailwind components (all interactive items except Wedding Journey)
 
 Install `cn` and Tailwind CSS v4 with Vite:
 
@@ -110,7 +122,7 @@ Add `@source` directives in your CSS entry (for example `src/app.css`) for the c
 @source "./components/step-flow";
 @source "./components/balance-scale";
 @source "./components/scene-transition";
-@source "./components/stagger-group";
+@source "./components/progress-ring";
 @source "./components/focus-zoom";
 @source "./components/cue-track";
 @source "./components/word-reveal";

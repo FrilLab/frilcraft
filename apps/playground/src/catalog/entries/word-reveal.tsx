@@ -44,6 +44,7 @@ export const componentDetail = registerComponent<Props>({
     { key: "stagger", label: "Stagger", kind: "number", min: 0, max: 0.95, step: 0.05 },
     ...timingControls,
   ],
+  timeline: ({ duration }) => ({ duration, loop: false }),
   sourceSetup: { dependencies: ["cn"], tailwind: true },
   loadSourceFiles: async () => (await import("./word-reveal-source.js")).sourceFiles,
   previewHint: "Try a two-line title or emoji. Drag the playhead to inspect each entrance.",

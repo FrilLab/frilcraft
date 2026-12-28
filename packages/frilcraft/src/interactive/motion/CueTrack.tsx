@@ -2,7 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { cn } from "cn";
-import { clamp, usePlayback, type PlaybackProps } from "./playback.js";
+import { clamp, useTimeline, type PlaybackProps } from "./playback.js";
 
 export interface CueTrackProps extends Omit<PlaybackProps, "easing"> {
   cues: readonly { text: string; startMs: number; endMs: number }[];
@@ -26,8 +26,8 @@ export function CueTrack({ cues, color = "currentColor", onSeek, className, ...m
   const lastEnd = track.reduce((end, cue) => Math.max(end, cue.endMs), 0);
   const requested = motion.duration ?? lastEnd;
   const duration = Number.isFinite(requested) ? Math.max(requested, lastEnd) : lastEnd;
-  const { position, seek } = usePlayback(host, { ...motion, duration, easing: "linear" });
-  const controlled = motion.progress !== undefined;
+  const { position, seek } = useTimeline(host, { ...motion, duration, easing: "linear" });
+  const controlled = motion.progress !== undefined || motion.time !== undefined;
   const interactive = !controlled || !!onSeek;
   return (
     <div
@@ -83,3 +83,5 @@ export function CueTrack({ cues, color = "currentColor", onSeek, className, ...m
     </div>
   );
 }
+
+export { frameToTime, usePlayback } from "./playback.js";

@@ -45,7 +45,7 @@ function Panel({ title, ready = false }: { title: string; ready?: boolean }) {
 export const componentDetail = registerComponent<Props>({
   id: "scene-transition",
   componentName: "SceneTransition",
-  defaultProps: { preset: "push", from: "Staging", to: "Live worldwide", duration: 900, easing: "smooth" },
+  defaultProps: { preset: "push", from: "Staging", to: "Live worldwide", duration: 900, easing: "ease-in-out" },
   Preview: ({ duration, easing, preset, from, to }) => (
     <MotionPreview duration={duration}>
       {(progress) => (
@@ -76,6 +76,7 @@ export const componentDetail = registerComponent<Props>({
     { key: "to", label: "Second title", kind: "text", required: true },
     ...timingControls,
   ],
+  timeline: ({ duration }) => ({ duration, loop: false }),
   sourceSetup: { dependencies: ["cn"], tailwind: true },
   loadSourceFiles: async () => (await import("./scene-transition-source.js")).sourceFiles,
   usageNote: "Replace the strings with your own React views.",

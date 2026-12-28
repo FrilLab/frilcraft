@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Interactive React components for the web",
+  "description": "Motion and interactive React components for the web",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/FrilLab/frilcraft.git",
@@ -148,14 +148,14 @@
       "types": "./dist/css.d.ts",
       "default": "./dist/interactive/scene-transition.css"
     },
-    "./interactive/stagger-group": {
-      "@frilcraft/source": "./src/interactive/motion/StaggerGroup.tsx",
-      "types": "./dist/types/interactive/motion/StaggerGroup.d.ts",
-      "default": "./dist/interactive/stagger-group.js"
+    "./interactive/progress-ring": {
+      "@frilcraft/source": "./src/interactive/motion/ProgressRing.tsx",
+      "types": "./dist/types/interactive/motion/ProgressRing.d.ts",
+      "default": "./dist/interactive/progress-ring.js"
     },
-    "./interactive/stagger-group.css": {
+    "./interactive/progress-ring.css": {
       "types": "./dist/css.d.ts",
-      "default": "./dist/interactive/stagger-group.css"
+      "default": "./dist/interactive/progress-ring.css"
     },
     "./interactive/focus-zoom": {
       "@frilcraft/source": "./src/interactive/motion/FocusZoom.tsx",
@@ -174,6 +174,21 @@
     "./interactive/cue-track.css": {
       "types": "./dist/css.d.ts",
       "default": "./dist/interactive/cue-track.css"
+    },
+    "./motion": {
+      "@frilcraft/source": "./src/motion/index.ts",
+      "types": "./dist/types/motion/index.d.ts",
+      "default": "./dist/motion/index.js"
+    },
+    "./motion/animate": {
+      "@frilcraft/source": "./src/motion/animate-entry.ts",
+      "types": "./dist/types/motion/animate-entry.d.ts",
+      "default": "./dist/motion/animate.js"
+    },
+    "./motion/stagger": {
+      "@frilcraft/source": "./src/motion/stagger-entry.ts",
+      "types": "./dist/types/motion/stagger-entry.d.ts",
+      "default": "./dist/motion/stagger.js"
     },
     "./package.json": "./package.json"
   },

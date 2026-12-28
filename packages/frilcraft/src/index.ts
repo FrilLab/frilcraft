@@ -10,7 +10,7 @@ export {
   TrendLine,
   ComparisonBars,
   SceneTransition,
-  StaggerGroup,
+  ProgressRing,
   FocusZoom,
   CueTrack,
   WeddingJourney,
@@ -30,10 +30,11 @@ export type {
   TrendLineProps,
   ComparisonBarsProps,
   SceneTransitionProps,
-  StaggerGroupProps,
+  ProgressRingProps,
   FocusZoomProps,
   CueTrackProps,
   WeddingJourneyArtwork,
   WeddingJourneyLocale,
   WeddingJourneyProps,
 } from "./interactive/index.js";
+export * from "./motion/index.js";

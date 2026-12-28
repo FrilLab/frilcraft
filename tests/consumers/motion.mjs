@@ -10,7 +10,7 @@ const components = {
   "trend-line": "TrendLine",
   "comparison-bars": "ComparisonBars",
   "scene-transition": "SceneTransition",
-  "stagger-group": "StaggerGroup",
+  "progress-ring": "ProgressRing",
   "focus-zoom": "FocusZoom",
   "cue-track": "CueTrack",
 };
@@ -71,6 +71,14 @@ export async function verifyMotionSources(root) {
       },
     });
     const modules = output.flatMap((file) => (file.type === "chunk" ? Object.keys(file.modules) : []));
-    assert.deepEqual(modules.sort(), [entry, join(directory, "playback.ts")].sort());
+    assert.deepEqual(
+      modules.sort(),
+      [
+        entry,
+        join(directory, "playback.ts"),
+        join(directory, "timing.ts"),
+        join(directory, "usePlayback.ts"),
+      ].sort(),
+    );
   }
 }

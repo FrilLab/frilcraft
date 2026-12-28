@@ -11,7 +11,7 @@ export { MetricCounter, type MetricCounterProps } from "./motion/MetricCounter.j
 export { TrendLine, type TrendLineProps } from "./motion/TrendLine.js";
 export { ComparisonBars, type ComparisonBarsProps } from "./motion/ComparisonBars.js";
 export { SceneTransition, type SceneTransitionProps } from "./motion/SceneTransition.js";
-export { StaggerGroup, type StaggerGroupProps } from "./motion/StaggerGroup.js";
+export { ProgressRing, type ProgressRingProps } from "./motion/ProgressRing.js";
 export { FocusZoom, type FocusZoomProps } from "./motion/FocusZoom.js";
 export { CueTrack, type CueTrackProps } from "./motion/CueTrack.js";
 export { StepFlow } from "./step-flow/index.js";

@@ -14,7 +14,7 @@ const isolatedApplication = await mkdtemp(join(repositoryRoot, "tests/consumers/
 
 try {
   // Copy the exact canonical files listed in registry.json for every component.
-  const expectedItems = ["envelope-reveal", "wedding-journey", "image-compare", "flip-card", "step-flow", "balance-scale", "word-reveal", "metric-counter", "trend-line", "comparison-bars", "scene-transition", "stagger-group", "focus-zoom", "cue-track"];
+  const expectedItems = ["animate", "stagger", "envelope-reveal", "wedding-journey", "image-compare", "flip-card", "step-flow", "balance-scale", "word-reveal", "metric-counter", "trend-line", "comparison-bars", "scene-transition", "progress-ring", "focus-zoom", "cue-track"];
   for (const name of expectedItems) {
     const item = registry.items.find((entry) => entry.name === name);
     assert.ok(item, `Registry must include ${name}.`);
@@ -56,16 +56,18 @@ import { MetricCounter } from "./components/metric-counter";
 import { TrendLine } from "./components/trend-line";
 import { ComparisonBars } from "./components/comparison-bars";
 import { SceneTransition } from "./components/scene-transition";
-import { StaggerGroup } from "./components/stagger-group";
+import { ProgressRing } from "./components/progress-ring";
 import { FocusZoom } from "./components/focus-zoom";
 import { CueTrack } from "./components/cue-track";
 import { BalanceScale } from "./components/balance-scale/index";
+import { Animate } from "./components/animate/index";
 import { EnvelopeReveal } from "./components/envelope-reveal/index";
 import { FlipCard } from "./components/flip-card/index";
 import { ImageCompare } from "./components/image-compare/index";
 import { StepFlow } from "./components/step-flow/index";
 import "./components/wedding-journey/wedding-journey.css";
 import { WeddingJourney } from "./components/wedding-journey/index";
+import { Stagger } from "./components/stagger/index";
 import "./consumer.css";
 
 const root = document.getElementById("root");
@@ -82,10 +84,12 @@ createRoot(root).render(
     <TrendLine label="Total" points={[{label:"June",value:5},{label:"July",value:8}]} />
     <ComparisonBars items={[{label:"Change",value:-3}]} />
     <SceneTransition from="Draft" to="Published" />
-    <StaggerGroup children={["First", "Second"]} />
+    <ProgressRing label="Focus" value={72} />
     <FocusZoom zoom={2} children="Detail" />
     <CueTrack cues={[{text:"Start",startMs:0,endMs:500}]} />
     <BalanceScale left="Left" right="Right" />
+    <Animate type="slide"><p>Animated content</p></Animate>
+    <Stagger as="ul" itemAs="li" time={120}><p>First</p><p>Second</p></Stagger>
   </>,
 );
 `);
@@ -97,7 +101,7 @@ createRoot(root).render(
 @source "./components/step-flow";
 @source "./components/balance-scale";
 @source "./components/scene-transition";
-@source "./components/stagger-group";
+@source "./components/progress-ring";
 @source "./components/focus-zoom";
 @source "./components/cue-track";
 @source "./components/word-reveal";
@@ -145,6 +149,7 @@ createRoot(root).render(
   assert.match(javascript, /--fc-image-compare-position/, "Copied Image Compare implementation should be included in the app bundle.");
   assert.match(javascript, /data-face/, "Copied Flip Card implementation should be included in the app bundle.");
   assert.match(javascript, /--fc-step-flow-accent/, "Copied Step Flow implementation should be included in the app bundle.");
+  assert.match(javascript, /Animated content/, "Copied Motion components should be included in the app bundle.");
   assert.match(javascript, /data:image\/webp;base64/, "Copied Wedding Journey artwork should be embedded in the local artwork module.");
   assert.doesNotMatch(javascript, /(?:from\s*|import\s*\()\s*["']frilcraft(?:\/|["'])/, "Source consumer must not import the workspace package.");
   assert.doesNotMatch(javascript, /@radix-ui\//, "Source consumer must not require Playground Radix primitives.");

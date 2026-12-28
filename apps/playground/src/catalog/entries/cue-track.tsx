@@ -35,6 +35,7 @@ export const componentDetail = registerComponent<Props>({
     </MotionPreview>
   ),
   controls: [{ key: "color", label: "Underline", kind: "color", required: true }],
+  timeline: () => ({ duration, loop: false }),
   sourceSetup: { dependencies: ["cn"], tailwind: true },
   loadSourceFiles: async () => (await import("./cue-track-source.js")).sourceFiles,
   usageNote: "Set startMs and endMs to match your narration. Use progress to sync to a player.",

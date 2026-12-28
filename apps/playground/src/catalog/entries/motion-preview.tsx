@@ -1,8 +1,9 @@
 import { useRef, useState, type ReactNode } from "react";
-import { usePlayback, type PlaybackProps } from "frilcraft/interactive/playback";
+import { useTimeline, type PlaybackProps } from "frilcraft/interactive/playback";
+import { PlaybackControls } from "../../components/PlaybackControls.js";
 import { Button } from "@/components/ui/button";
 
-export type Timing = { duration: number; easing: NonNullable<PlaybackProps["easing"]> };
+export type Timing = { duration: number; easing: Extract<PlaybackProps["easing"], string> };
 export const timingControls = [
   { key: "duration", label: "Duration (ms)", kind: "number", min: 100, max: 30000, step: 100, required: true },
   {
@@ -12,8 +13,8 @@ export const timingControls = [
     required: true,
     options: [
       { value: "linear", label: "Linear" },
-      { value: "smooth", label: "Ease in and out" },
-      { value: "out", label: "Ease out" },
+      { value: "ease-in-out", label: "Ease in and out" },
+      { value: "ease-out", label: "Ease out" },
     ],
   },
 ] as const;
@@ -29,8 +30,7 @@ export function MotionPreview({
   const [paused, pause] = useState(false);
   const [reverse, setReverse] = useState(false);
   const [loop, setLoop] = useState(false);
-  const { position, seek, finished } = usePlayback(host, { duration, paused, reverse, loop });
-  const playing = !paused && !finished;
+  const { playback, position, seek, finished } = useTimeline(host, { duration, paused, reverse, loop });
 
   return (
     <div ref={host} className="mx-auto grid max-w-xl gap-6">
@@ -43,38 +43,23 @@ export function MotionPreview({
           seek(next);
         })}
       </div>
-      <div className="flex items-center gap-3">
-        <input
-          type="range"
-          className="h-6 min-w-0 flex-1 cursor-pointer accent-primary"
-          aria-label="Playback progress"
-          min={0}
-          max={1000}
-          value={Math.round(position * 1000)}
-          aria-valuetext={`${Math.round(position * 100)}%`}
-          onChange={(event) => {
-            pause(true);
-            seek(event.target.valueAsNumber / 1000);
-          }}
-        />
-        <span className="text-xs tabular-nums text-muted-foreground">
-          {((position * duration) / 1000).toFixed(2)} / {(duration / 1000).toFixed(2)} s
-        </span>
-      </div>
-      <p className="hidden text-xs text-muted-foreground motion-reduce:block">
-        Reduced motion is on. Scrub to preview any frame.
-      </p>
-      <div className="flex flex-wrap gap-2 motion-reduce:hidden">
-        <Button
-          size="sm"
-          className="w-20"
-          onClick={() => {
+      <PlaybackControls
+        playback={{
+          ...playback,
+          pause: () => pause(true),
+          play: () => {
             if (finished) seek(reverse ? 1 : 0);
-            pause(playing);
-          }}
-        >
-          {playing ? "Pause" : finished ? "Replay" : "Play"}
-        </Button>
+            pause(false);
+            playback.play();
+          },
+        }}
+        label="Playback progress"
+        position={Math.round(position * 1000)}
+        max={1000}
+        text={`${((position * duration) / 1000).toFixed(2)} s`}
+        onSeek={(n) => seek(n / 1000)}
+      />
+      <div className="flex flex-wrap gap-2 motion-reduce:hidden">
         <Button
           size="sm"
           variant={reverse ? "default" : "outline"}

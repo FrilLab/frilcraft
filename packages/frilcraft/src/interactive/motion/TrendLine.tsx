@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { cn } from "cn";
-import { clamp, usePlayback, type PlaybackProps } from "./playback.js";
+import { clamp, useTimeline, type PlaybackProps } from "./playback.js";
 
 export interface TrendLineProps extends PlaybackProps {
   points: readonly { label: string; value: number }[];
@@ -22,7 +22,7 @@ export function TrendLine({
   ...motion
 }: TrendLineProps) {
   const host = useRef<HTMLElement>(null);
-  const { value } = usePlayback(host, motion);
+  const { value } = useTimeline(host, motion);
   const [selection, select] = useState<number | null>(null);
   const series = useMemo(() => {
     const data = points.filter((point) => Number.isFinite(point.value));
@@ -152,3 +152,5 @@ export function TrendLine({
     </figure>
   );
 }
+
+export { frameToTime, usePlayback } from "./playback.js";

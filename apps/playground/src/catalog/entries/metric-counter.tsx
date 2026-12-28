@@ -22,7 +22,7 @@ export const componentDetail = registerComponent<Props>({
     suffix: "",
     locale: "en-US",
     duration: 1800,
-    easing: "out",
+    easing: "ease-out",
   },
   Preview: ({ duration, easing, from, to, decimals, prefix, suffix, locale }) => (
     <MotionPreview duration={duration}>
@@ -57,6 +57,7 @@ export const componentDetail = registerComponent<Props>({
     },
     ...timingControls,
   ],
+  timeline: ({ duration }) => ({ duration, loop: false }),
   sourceSetup: { dependencies: ["cn"], tailwind: true },
   loadSourceFiles: async () => (await import("./metric-counter-source.js")).sourceFiles,
   previewHint: "Change the start and target, then replay to see the full count.",

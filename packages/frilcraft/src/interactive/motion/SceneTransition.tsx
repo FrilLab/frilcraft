@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { cn } from "cn";
-import { usePlayback, type PlaybackProps } from "./playback.js";
+import { useTimeline, type PlaybackProps } from "./playback.js";
 
 export interface SceneTransitionProps extends PlaybackProps {
   from: ReactNode;
@@ -20,7 +20,7 @@ export function SceneTransition({
   ...motion
 }: SceneTransitionProps) {
   const host = useRef<HTMLDivElement>(null);
-  const { value } = usePlayback(host, { ...motion, duration: motion.duration ?? 650 });
+  const { value } = useTimeline(host, { ...motion, duration: motion.duration ?? 650 });
   const horizontal = axis === "horizontal";
   const split = value * 100;
   function layer(incoming: boolean) {
@@ -53,3 +53,5 @@ export function SceneTransition({
     </div>
   );
 }
+
+export { frameToTime, usePlayback } from "./playback.js";

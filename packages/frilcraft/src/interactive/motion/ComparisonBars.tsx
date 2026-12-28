@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { cn } from "cn";
-import { clamp, usePlayback, type PlaybackProps } from "./playback.js";
+import { clamp, useTimeline, type PlaybackProps } from "./playback.js";
 
 export interface ComparisonBarsProps extends PlaybackProps {
   items: readonly { label: string; value: number; color?: string }[];
@@ -20,7 +20,7 @@ export function ComparisonBars({
   ...motion
 }: ComparisonBarsProps) {
   const host = useRef<HTMLUListElement>(null);
-  const { value } = usePlayback(host, motion);
+  const { value } = useTimeline(host, motion);
   const data = items.filter((item) => Number.isFinite(item.value));
   const values = data.map((item) => item.value);
   const min = Math.min(0, ...values);
@@ -68,3 +68,5 @@ export function ComparisonBars({
     </ul>
   );
 }
+
+export { frameToTime, usePlayback } from "./playback.js";
