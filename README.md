@@ -27,6 +27,10 @@ FrilCraft is an interactive React 19 component library (`frilcraft`) authored in
 | **Flip Card** | `frilcraft/interactive/flip-card` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Flip Card](docs/components/flip-card.md) |
 | **Step Flow** | `frilcraft/interactive/step-flow` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Step Flow](docs/components/step-flow.md) |
 | **Balance Scale** | `frilcraft/interactive/balance-scale` | Interaction | Tailwind CSS v4 (or scoped CSS) | [Balance Scale](docs/components/balance-scale.md) |
+| **Word Reveal** | `frilcraft/interactive/word-reveal` | Typography | Tailwind CSS v4 (or scoped CSS) | [Word Reveal](docs/components/motion.md#word-reveal) |
+| **Metric Counter** | `frilcraft/interactive/metric-counter` | Data | Tailwind CSS v4 (or scoped CSS) | [Metric Counter](docs/components/motion.md#metric-counter) |
+| **Trend Line** | `frilcraft/interactive/trend-line` | Data | Tailwind CSS v4 (or scoped CSS) | [Trend Line](docs/components/motion.md#trend-line) |
+| **Comparison Bars** | `frilcraft/interactive/comparison-bars` | Data | Tailwind CSS v4 (or scoped CSS) | [Comparison Bars](docs/components/motion.md#comparison-bars) |
 
 ## Installation
 
@@ -49,6 +53,10 @@ npx --yes friladd@latest add image-compare
 npx --yes friladd@latest add flip-card
 npx --yes friladd@latest add step-flow
 npx --yes friladd@latest add balance-scale
+npx --yes friladd@latest add word-reveal
+npx --yes friladd@latest add metric-counter
+npx --yes friladd@latest add trend-line
+npx --yes friladd@latest add comparison-bars
 ```
 
 If you registered the alias without `--default`, use the qualified name (for example `npx --yes friladd@latest add frilcraft/envelope-reveal`). See [FrilAdd installation options](docs/friladd-integration.md) for project-local registration and pinned commit URLs.
@@ -109,6 +117,10 @@ Configure `@tailwindcss/vite` in `vite.config.ts` and include each copied compon
 @source "./components/flip-card";
 @source "./components/step-flow";
 @source "./components/balance-scale";
+@source "./components/word-reveal";
+@source "./components/metric-counter";
+@source "./components/trend-line";
+@source "./components/comparison-bars";
 ```
 
 `WeddingJourney` is authored in namespaced CSS (`wedding-journey.css`) and embeds its illustration data in `WeddingJourneyArtwork.ts`. It requires React 19 and importing `./components/wedding-journey/wedding-journey.css`, and does not require Tailwind CSS or `cn`.
@@ -138,11 +150,11 @@ frilcraft/
 ├── tests/
 │   └── consumers/
 │       ├── react-vite/           built-package consumer validation (Tailwind CSS v4)
-│       ├── source-vite/          isolated copied-source consumer validation (all 6 items)
+│       ├── source-vite/          isolated copied-source consumer validation (all items)
 │       └── pack-consumer/        npm pack tarball validation (no-Tailwind, tree-shaking, Next.js)
 ├── scripts/                      FrilAdd Registry sync, verification, and CLI integration test
 ├── docs/                         component API docs, integration guides, and architecture docs
-├── registry.json                 FrilAdd Registry Manifest v1 (6 items, 21 files)
+├── registry.json                 FrilAdd Registry Manifest v1
 └── .github/workflows/            CI, GitHub Pages deployment, FrilAdd integration, npm release
 ```
 
@@ -210,6 +222,8 @@ Before the first public npm release:
 5. After `npm view frilcraft version` confirms the published version, set `PUBLISHED_PACKAGE_VERSION` in `apps/playground/src/lib/package-release.ts` so the Playground's **npm** tab displays the install command.
 
 ## Architecture and roadmap
+
+See the [motion and interaction backlog](docs/roadmap/motion-interaction-backlog.md) for the selection criteria and remaining candidates.
 
 - [Project Map](docs/architecture/project-map.md) — Current source, Playground, and distribution flow.
 - [Rendering Foundations](docs/architecture/rendering-foundations.md) — Future-facing Stage/View type contracts (no 3D/Three.js runtime is installed for DOM components).

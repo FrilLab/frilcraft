@@ -98,6 +98,47 @@
       "types": "./dist/css.d.ts",
       "default": "./dist/interactive/balance-scale.css"
     },
+    "./interactive/word-reveal": {
+      "@frilcraft/source": "./src/interactive/motion/WordReveal.tsx",
+      "types": "./dist/types/interactive/motion/WordReveal.d.ts",
+      "default": "./dist/interactive/word-reveal.js"
+    },
+    "./interactive/word-reveal.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/word-reveal.css"
+    },
+    "./interactive/metric-counter": {
+      "@frilcraft/source": "./src/interactive/motion/MetricCounter.tsx",
+      "types": "./dist/types/interactive/motion/MetricCounter.d.ts",
+      "default": "./dist/interactive/metric-counter.js"
+    },
+    "./interactive/metric-counter.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/metric-counter.css"
+    },
+    "./interactive/trend-line": {
+      "@frilcraft/source": "./src/interactive/motion/TrendLine.tsx",
+      "types": "./dist/types/interactive/motion/TrendLine.d.ts",
+      "default": "./dist/interactive/trend-line.js"
+    },
+    "./interactive/trend-line.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/trend-line.css"
+    },
+    "./interactive/comparison-bars": {
+      "@frilcraft/source": "./src/interactive/motion/ComparisonBars.tsx",
+      "types": "./dist/types/interactive/motion/ComparisonBars.d.ts",
+      "default": "./dist/interactive/comparison-bars.js"
+    },
+    "./interactive/comparison-bars.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/interactive/comparison-bars.css"
+    },
+    "./interactive/playback": {
+      "@frilcraft/source": "./src/interactive/motion/playback.ts",
+      "types": "./dist/types/interactive/motion/playback.d.ts",
+      "default": "./dist/interactive/playback.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

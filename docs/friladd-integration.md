@@ -12,6 +12,10 @@ The `frilcraft` npm package is currently private and unpublished. Installed comp
 - `flip-card` — Copies into `src/components/flip-card/` (needs React 19, `cn`, Tailwind CSS v4)
 - `step-flow` — Copies into `src/components/step-flow/` (needs React 19, `cn`, Tailwind CSS v4)
 - `balance-scale` — Copies into `src/components/balance-scale/` (needs React 19, `cn`, Tailwind CSS v4)
+- `word-reveal` — Copies into `src/components/word-reveal/` (needs React 19, `cn`, Tailwind CSS v4)
+- `metric-counter` — Copies into `src/components/metric-counter/` (needs React 19, `cn`, Tailwind CSS v4)
+- `trend-line` — Copies into `src/components/trend-line/` (needs React 19, `cn`, Tailwind CSS v4)
+- `comparison-bars` — Copies into `src/components/comparison-bars/` (needs React 19, `cn`, Tailwind CSS v4)
 
 ## Register FrilCraft once for your global setup
 
@@ -36,6 +40,10 @@ npx --yes friladd@latest add image-compare
 npx --yes friladd@latest add flip-card
 npx --yes friladd@latest add step-flow
 npx --yes friladd@latest add balance-scale
+npx --yes friladd@latest add word-reveal
+npx --yes friladd@latest add metric-counter
+npx --yes friladd@latest add trend-line
+npx --yes friladd@latest add comparison-bars
 ```
 
 ## Use the explicit Registry alias
@@ -66,7 +74,7 @@ Use `--project <directory>` if you run FrilAdd outside the target project direct
 
 The Playground's shadcn/ui and Radix dependencies are never copied and are not required by component consumers.
 
-### Tailwind components (`envelope-reveal`, `image-compare`, `flip-card`, `step-flow`, `balance-scale`)
+### Tailwind components (all except Wedding Journey)
 
 Install `cn` and Tailwind CSS v4 with Vite:
 
@@ -93,6 +101,10 @@ Add `@source` directives in your CSS entry (for example `src/app.css`) for the c
 @source "./components/flip-card";
 @source "./components/step-flow";
 @source "./components/balance-scale";
+@source "./components/word-reveal";
+@source "./components/metric-counter";
+@source "./components/trend-line";
+@source "./components/comparison-bars";
 ```
 
 ### CSS-only component (`wedding-journey`)
@@ -116,7 +128,7 @@ https://raw.githubusercontent.com/FrilLab/frilcraft/<commit-sha>/registry.json
 
 ## FrilAdd version selection and verification
 
-User-facing commands use `friladd@latest`. The repository's automated CLI integration test (`scripts/check-friladd-add.sh`, run by `.github/workflows/friladd-integration.yml`) pins the verified `friladd@0.2.3` release and installs and builds all six components in an isolated React project.
+User-facing commands use `friladd@latest`. The repository's automated CLI integration test (`scripts/check-friladd-add.sh`, run by `.github/workflows/friladd-integration.yml`) pins the verified `friladd@0.2.3` release and installs and builds all registered components in an isolated React project.
 
 After modifying any file referenced in `registry.json`, run:
 

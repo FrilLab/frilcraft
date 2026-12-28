@@ -2,6 +2,7 @@
 export const componentCategories = {
   interaction: "Interaction",
   gallery: "Gallery",
+  data: "Data",
   typography: "Typography",
   "3d": "3D",
 } as const;
@@ -17,6 +18,10 @@ export const componentTags = {
   drag: "Drag",
   comparison: "Comparison",
   card: "Card",
+  numbers: "Numbers",
+  chart: "Chart",
+  pointer: "Pointer",
+  video: "Video",
 } as const;
 
 export type ComponentTag = keyof typeof componentTags;

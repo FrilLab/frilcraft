@@ -3,6 +3,7 @@
 // (2) barrel JS tree-shaking and per-component subpath asset isolation, and
 // (3) Next.js App Router client-boundary & Server Component TypeScript check.
 import assert from "node:assert/strict";
+import { verifyMotionBundles } from "../motion.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -198,6 +199,7 @@ createRoot(root).render(
   assert.doesNotMatch(noTailwindJs, /(?:from\s*|import\s*\()\s*["'](?:three(?:\.js)?|@react-three\/(?:fiber|drei))["']/i, "DOM bundle must not import a 3D runtime.");
 
   // 4. Test B: Tree-shaking from "frilcraft/interactive" barrel and subpath asset isolation.
+  await verifyMotionBundles(consumerRoot);
   const treeshakeRoot = join(workDir, "treeshake");
   await mkdir(join(treeshakeRoot, "src"), { recursive: true });
   await symlink(join(consumerRoot, "node_modules"), join(treeshakeRoot, "node_modules"));
@@ -260,6 +262,10 @@ createRoot(document.getElementById("root")!).render(<EnvelopeReveal title="Subpa
     include: ["app/**/*.ts", "app/**/*.tsx"],
   }, null, 2));
   await writeFile(join(nextjsRoot, "app/page.tsx"), `// Server Component page (no "use client") importing client-boundary components.
+import { WordReveal } from "frilcraft/interactive/word-reveal";
+import { MetricCounter } from "frilcraft/interactive/metric-counter";
+import { TrendLine } from "frilcraft/interactive/trend-line";
+import { ComparisonBars } from "frilcraft/interactive/comparison-bars";
 import { EnvelopeReveal } from "frilcraft";
 import { FlipCard } from "frilcraft/interactive";
 import { BalanceScale } from "frilcraft/interactive/balance-scale";
@@ -271,6 +277,10 @@ import "frilcraft/interactive.css";
 export default async function Page() {
   return (
     <main>
+      <WordReveal text="Ready for launch" />
+      <MetricCounter to={147} />
+      <TrendLine label="Total" points={[{label:"June",value:5},{label:"July",value:8}]} />
+      <ComparisonBars items={[{label:"Change",value:-3}]} />
       <EnvelopeReveal title="Next.js Server Component" />
       <FlipCard front="Server rendered front" back="Server rendered back" />
       <BalanceScale left="Server left" right="Server right" />

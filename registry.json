@@ -142,6 +142,90 @@
           "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
         }
       ]
+    },
+    {
+      "name": "word-reveal",
+      "description": "Lift a headline into view by word or grapheme while keeping line breaks intact.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/motion/WordReveal.tsx",
+          "target": "src/components/word-reveal/index.tsx",
+          "sha256": "b8e57ddf5623ead0d020f65ffb69a06c68f1c2fad8e73cfcf1229293bd2f8058"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/motion/playback.ts",
+          "target": "src/components/word-reveal/playback.ts",
+          "sha256": "9460a6ae406c9086cde9acd8bebc7f354d52893a394f588f865611b852445ccc"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/word-reveal/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
+    },
+    {
+      "name": "metric-counter",
+      "description": "Count between formatted values without shifting the surrounding text.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/motion/MetricCounter.tsx",
+          "target": "src/components/metric-counter/index.tsx",
+          "sha256": "e4ecdd6ea6b02566baedb7813c7bff3de3a067802c4df2acb692de1b7ac8a743"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/motion/playback.ts",
+          "target": "src/components/metric-counter/playback.ts",
+          "sha256": "9460a6ae406c9086cde9acd8bebc7f354d52893a394f588f865611b852445ccc"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/metric-counter/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
+    },
+    {
+      "name": "trend-line",
+      "description": "Trace a time series and inspect individual points with touch, pointer or arrow keys.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/motion/TrendLine.tsx",
+          "target": "src/components/trend-line/index.tsx",
+          "sha256": "295ba26380e99038addf8583071d23d248bcd5258ccbe8d0093affd8092db794"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/motion/playback.ts",
+          "target": "src/components/trend-line/playback.ts",
+          "sha256": "9460a6ae406c9086cde9acd8bebc7f354d52893a394f588f865611b852445ccc"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/trend-line/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
+    },
+    {
+      "name": "comparison-bars",
+      "description": "Compare gains and losses as bars grow from a shared zero line.",
+      "files": [
+        {
+          "source": "packages/frilcraft/src/interactive/motion/ComparisonBars.tsx",
+          "target": "src/components/comparison-bars/index.tsx",
+          "sha256": "f6c6a4afcf14c132d8f5862a366d9256dd47981f6439ee31034291b27305514a"
+        },
+        {
+          "source": "packages/frilcraft/src/interactive/motion/playback.ts",
+          "target": "src/components/comparison-bars/playback.ts",
+          "sha256": "9460a6ae406c9086cde9acd8bebc7f354d52893a394f588f865611b852445ccc"
+        },
+        {
+          "source": "LICENSE",
+          "target": "src/components/comparison-bars/LICENSE",
+          "sha256": "6162a73d4f3fbf575202118e89e1bfa4dda02c80274967ec76da45b4431ee752"
+        }
+      ]
     }
   ]
 }

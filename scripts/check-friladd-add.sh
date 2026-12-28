@@ -27,8 +27,8 @@ echo "Validate dry-run through the configured default Registry without project w
 friladd add envelope-reveal --project "$CONSUMER" --dry-run
 test "$(find "$CONSUMER" -type f | wc -l | tr -d ' ')" = "0"
 
-echo "Install all six Registry components from the default Registry without --registry"
-for item in envelope-reveal wedding-journey image-compare flip-card step-flow balance-scale; do
+echo "Install all Registry components from the default Registry without --registry"
+for item in envelope-reveal wedding-journey image-compare flip-card step-flow balance-scale word-reveal metric-counter trend-line comparison-bars; do
   friladd add "$item" --project "$CONSUMER"
 done
 
@@ -133,6 +133,10 @@ HTML
 mkdir -p "$CONSUMER/src"
 cat > "$CONSUMER/src/main.tsx" <<'TSX'
 import { createRoot } from "react-dom/client";
+import { WordReveal } from "./components/word-reveal";
+import { MetricCounter } from "./components/metric-counter";
+import { TrendLine } from "./components/trend-line";
+import { ComparisonBars } from "./components/comparison-bars";
 import { BalanceScale } from "./components/balance-scale";
 import { EnvelopeReveal } from "./components/envelope-reveal";
 import { FlipCard } from "./components/flip-card";
@@ -151,6 +155,10 @@ createRoot(element).render(
     <ImageCompare before="/before.png" after="/after.png" beforeAlt="Before" afterAlt="After" />
     <FlipCard front="Front" back="Back" />
     <StepFlow steps={[{ id: "s1", title: "Step 1" }, { id: "s2", title: "Step 2" }]} />
+    <WordReveal text="Ready for launch" />
+    <MetricCounter to={147} />
+    <TrendLine label="Total" points={[{label:"June",value:5},{label:"July",value:8}]} />
+    <ComparisonBars items={[{label:"Change",value:-3}]} />
     <BalanceScale left="Left" right="Right" />
   </>,
 );
@@ -163,6 +171,10 @@ cat > "$CONSUMER/src/consumer.css" <<'CSS'
 @source "./components/flip-card";
 @source "./components/step-flow";
 @source "./components/balance-scale";
+@source "./components/word-reveal";
+@source "./components/metric-counter";
+@source "./components/trend-line";
+@source "./components/comparison-bars";
 CSS
 cat > "$CONSUMER/vite.config.ts" <<'TS'
 import { defineConfig } from "vite";
@@ -197,4 +209,4 @@ for pattern in 'perspective:850px' '--fc-image-compare-position' 'perspective:11
   fi
 done
 
-echo "FrilAdd 0.2.3 installation and independent React consumer build passed for all 6 components."
+echo "FrilAdd 0.2.3 installation and independent React consumer build passed for all components."

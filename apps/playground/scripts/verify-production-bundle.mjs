@@ -18,6 +18,10 @@ const implementationMarkers = {
   "flip-card": "data-face",
   "step-flow": "--fc-step-flow-accent",
   "balance-scale": "--fc-balance-scale-tilt",
+  "word-reveal": "fc-word-reveal",
+  "metric-counter": "fc-metric-counter",
+  "trend-line": "fc-trend-line",
+  "comparison-bars": "fc-comparison-bars",
 };
 const maxInitialGzip = 130_000;
 

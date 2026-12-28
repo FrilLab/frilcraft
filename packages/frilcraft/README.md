@@ -12,6 +12,10 @@ Interactive React 19 components from [FrilCraft](https://github.com/FrilLab/fril
 - `FlipCard` — Accessible two-sided card supporting X/Y axes and controlled/uncontrolled state.
 - `StepFlow` — Multi-step flow with animated connectors and keyboard navigation.
 - `BalanceScale` — Two-sided scale that tips toward the heavier content.
+- `WordReveal` — Lift a headline into view by word or grapheme while keeping line breaks intact.
+- `MetricCounter` — Count between formatted values without shifting the surrounding text.
+- `TrendLine` — Trace a time series and inspect individual points with touch, pointer or arrow keys.
+- `ComparisonBars` — Compare gains and losses as bars grow from a shared zero line.
 
 ## Package imports (once published or packed locally)
 
