@@ -13,7 +13,7 @@ export type PlaygroundControl<Props extends object = PlaygroundProps> = ControlI
   readonly key: Extract<keyof Props, string>;
   readonly label: string;
   readonly description?: string;
-  /** Emit this property even when it equals its default, because the component requires it. */
+  /** Emit this property even when unchanged: the component requires it, or its own default differs from the Playground's. */
   readonly required?: boolean;
   /** Replace a Playground-only choice with the component properties it stands for. */
   readonly toUsageProps?: (value: PlaygroundValue) => PlaygroundProps;
@@ -25,6 +25,8 @@ export interface UsageCodeDefinition<Props extends { [Key in keyof Props]: Playg
   readonly cssImportPath?: string;
   readonly defaultProps: Props;
   readonly controls: readonly PlaygroundControl<Props>[];
+  /** Fixed JSON values for required properties that have no control, such as a list of items. */
+  readonly exampleProps?: Readonly<Record<string, unknown>>;
   readonly usageNote?: string;
 }
 
@@ -59,6 +61,7 @@ export interface ComponentDetailDefinition<Props extends { [Key in keyof Props]:
   readonly controls: readonly PlaygroundControl<Props>[];
   readonly loadSourceFiles: () => Promise<readonly SourceFile[]>;
   readonly sourceSetup: SourceSetup;
+  readonly exampleProps?: Readonly<Record<string, unknown>>;
   readonly usageNote?: string;
   readonly previewHint: string;
 }

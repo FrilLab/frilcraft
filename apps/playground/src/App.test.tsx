@@ -172,6 +172,8 @@ describe("component detail", () => {
     const user = userEvent.setup();
     openRoute("/components/step-flow");
     const confirmStep = await screen.findByRole("button", { name: "Confirm result" });
+    expect(usageCode()).toContain('"title": "Capture request"');
+    expect(usageCode()).toContain("defaultActiveStep={1}");
     await user.click(confirmStep);
 
     expect(document.querySelector('[data-component="step-flow"]')).toHaveAttribute("data-active-step", "2");

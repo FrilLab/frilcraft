@@ -81,6 +81,8 @@ export const componentDetail = registerComponent<StepFlowPlaygroundProps>({
       kind: "number",
       min: 0,
       max: 2,
+      step: 1,
+      required: true,
     },
     {
       key: "showSummary",
@@ -96,6 +98,7 @@ export const componentDetail = registerComponent<StepFlowPlaygroundProps>({
     },
   ],
   loadSourceFiles: async () => (await import("./step-flow-source.js")).sourceFiles,
+  exampleProps: { steps: demoSteps },
   sourceSetup: { dependencies: ["cn"], tailwind: true },
   previewHint: "Click any step or summary pill, or use Arrow keys, to advance the connected flow.",
 });
