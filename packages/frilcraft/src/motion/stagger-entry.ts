@@ -12,6 +12,7 @@ export {
   progressAt,
   staggerDuration,
   stepTravel,
+  tapAt,
   toCssEasing,
 } from "./timing.js";
 export type {

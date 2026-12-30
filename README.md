@@ -276,6 +276,8 @@ FrilCraft is licensed under the [MIT License](LICENSE). Copyright (c) 2026 FrilL
 
 The animate and stagger entries expose `stepTravel(progress, stops, dwell = 0.35)`. It returns a fractional stop index from zero to stops minus one. The final fraction of each leg holds its destination. Use this for seekable diagrams and discrete controls.
 
+The same entries export `tapAt(progress)` for deterministic pointer feedback. Interpolate a start and end position with `arrival`, trigger contact at 55%, use `pressed` until 70%, and multiply the ripple opacity by `1 - ripple`. The pointer fades out via `opacity`.
+
 ### Walking a jointed figure
 The Animate timing source exports `walkCycle(phase, weight)`. For a Y-up character facing +Z, drive phase from distance in metres times 2π divided by stride length. Fade weight from 1 to 0 to stop. Apply left/right hip, knee, ankle, shoulder and elbow to local X rotations in radians. Subtract drop from pelvis height in metres and apply twist around Y and translate by sway along X. The default proportions assume 0.42 m leg segments. No clock or rendering dependency is required.
 

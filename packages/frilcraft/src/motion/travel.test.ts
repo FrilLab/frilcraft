@@ -7,3 +7,13 @@ it("seeks independently of playback order", () => {
   expect(() => stepTravel(.1, 1)).toThrow();
   expect(() => stepTravel(.1, 3, 1)).toThrow();
 });
+
+import { tapAt } from "./timing.js";
+
+it("seeks before and after pointer contact", () => {
+  expect(tapAt(1).opacity).toBe(0);
+  expect(tapAt(.55)).toMatchObject({ pressed: true, arrival: 1, ripple: 0 });
+  expect(tapAt(.7).pressed).toBe(false);
+  expect(tapAt(-1).opacity).toBe(0);
+  expect(tapAt(.8).ripple).toBeGreaterThan(tapAt(.6).ripple);
+});

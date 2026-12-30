@@ -231,3 +231,16 @@ export function stepTravel(progress: number, stops: number, dwell = 0.35): numbe
   const index = Math.floor(phase);
   return index + ease(Math.min(1, (phase - index) / (1 - dwell)), "ease-in-out");
 }
+
+/** Position and contact of a pointer that approaches, taps once and fades away. */
+export function tapAt(progress: number) {
+  const p = clampProgress(progress);
+  const arrival = ease(Math.min(1, p / 0.55), "smooth");
+  const contact = clampProgress((p - 0.55) / 0.45);
+  return {
+    arrival,
+    pressed: p >= 0.55 && p < 0.7,
+    ripple: ease(contact, "ease-out"),
+    opacity: Math.min(1, p * 8, (1 - p) * 5),
+  };
+}
