@@ -221,3 +221,13 @@ export function walkDrape(phase: number, weight: number, lagPhase: number, lagWe
     bagPitch: 0.066 * lag + 0.038 * Math.cos(lagPhase * 2) * lag + 0.09 * (lag - w),
   };
 }
+
+/** Move a marker between stops and hold at each destination, including the final stop. */
+export function stepTravel(progress: number, stops: number, dwell = 0.35): number {
+  if (!Number.isInteger(stops) || stops < 2 || !Number.isFinite(dwell) || dwell < 0 || dwell >= 1) {
+    throw new RangeError("Expected two or more stops and a dwell fraction in [0, 1)");
+  }
+  const phase = clampProgress(progress) * (stops - 1);
+  const index = Math.floor(phase);
+  return index + ease(Math.min(1, (phase - index) / (1 - dwell)), "ease-in-out");
+}
