@@ -341,3 +341,9 @@ travel from inertial content. Hesitate approaches and retreats without touching
 or triggering a response. Normalized channels include pressure and ripple.
 The descriptors expose contact and release (hover and retreat for hesitate).
 Use the final pose for reduced motion. Supply your own artwork and coordinates.
+
+For sequential delivery, use `relayAt(progress, legs, dwell)` from Animate or
+Stagger. A three-node route has two legs. Interpolate between nodes at
+`index` and `index + 1` using `travel`. Highlight the first `received`
+destinations, draw the payload while `inTransit` and use `settle` during
+the dwell at each node. These values work when seeking backwards too.

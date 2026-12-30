@@ -33,3 +33,17 @@ test("contact semantics differ and invalid input is rejected", () => {
   expect(interactionAt("slide", 0.7).content).toBe(1);
   expect(() => interactionAt("slide", NaN)).toThrow();
 });
+
+import { relayAt } from "./timing.js";
+
+test("delivery holds between legs, seeks in reverse, and ends at the last receiver", () => {
+  expect(relayAt(0.25, 2, 0).travel).toBeCloseTo(0.5);
+  expect(relayAt(0.45, 2, 0.2)).toMatchObject({ inTransit: false, received: 1, index: 0 });
+  expect(relayAt(0.5, 2)).toMatchObject({ received: 1, index: 1, travel: 0 });
+  expect(relayAt(1, 2, 0)).toMatchObject({ received: 2, index: 1, travel: 1 });
+  expect(relayAt(-1, 2)).toEqual(relayAt(0, 2));
+  expect(relayAt(1.1, 2)).toEqual(relayAt(1, 2));
+  expect(() => relayAt(0, 0)).toThrow();
+  expect(() => relayAt(NaN, 2)).toThrow();
+  expect(() => relayAt(0, 1, 1)).toThrow();
+});

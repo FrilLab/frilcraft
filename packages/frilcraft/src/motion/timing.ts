@@ -367,3 +367,26 @@ function interactionDescriptor(name: Interaction) {
 export const interactionMotions = Object.fromEntries(
   interactionNames.map(name => [name, interactionDescriptor(name)]),
 ) as Record<Interaction, ReturnType<typeof interactionDescriptor>>;
+
+/**
+ * Trace a delivery across a chain of receivers. The destination keeps its
+ * receipt after arrival. All coordinates and rendering belong to the caller.
+ */
+export function relayAt(progress: number, legs: number, dwell = 0.18) {
+  if (!Number.isFinite(progress) || !Number.isSafeInteger(legs) || legs < 1 ||
+      !Number.isFinite(dwell) || dwell < 0 || dwell >= 1) {
+    throw new RangeError("Expected finite progress, positive leg count and dwell in [0, 1)");
+  }
+  const p = clampProgress(progress);
+  const index = Math.min(legs - 1, Math.floor(p * legs));
+  const phase = p * legs - index;
+  const portion = clampProgress(phase / (1 - dwell));
+  const arrived = portion === 1;
+  return {
+    index,
+    travel: ease(portion, "ease-in-out"),
+    received: index + Number(arrived),
+    inTransit: !arrived && portion > 0,
+    settle: arrived && dwell > 0 ? clampProgress((phase - 1 + dwell) / dwell) : 0,
+  };
+}

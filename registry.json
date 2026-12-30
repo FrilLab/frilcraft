@@ -14,7 +14,7 @@
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
           "target": "src/components/animate/timing.ts",
-          "sha256": "1e27405c82b550336a0a9762448f8d380250f89e10387779afb378af0708ab64"
+          "sha256": "0cbe65f262ee76f522829feaffc97ed115e982a9f0c7d319de184737f17f92b5"
         },
         {
           "source": "packages/frilcraft/src/motion/usePlayback.ts",
@@ -24,7 +24,7 @@
         {
           "source": "packages/frilcraft/src/motion/animate-entry.ts",
           "target": "src/components/animate/index.ts",
-          "sha256": "c1b2ce2b75b5bcf9ffc473a215b8d5aa284fa4df785dc4c2e65f130ec031a9ce"
+          "sha256": "d3cd045ef2c5c5f5110660d309be21058ee3a20244da22dcae655c7047029693"
         },
         {
           "source": "LICENSE",
@@ -50,7 +50,7 @@
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
           "target": "src/components/stagger/timing.ts",
-          "sha256": "1e27405c82b550336a0a9762448f8d380250f89e10387779afb378af0708ab64"
+          "sha256": "0cbe65f262ee76f522829feaffc97ed115e982a9f0c7d319de184737f17f92b5"
         },
         {
           "source": "packages/frilcraft/src/motion/usePlayback.ts",
@@ -60,7 +60,7 @@
         {
           "source": "packages/frilcraft/src/motion/stagger-entry.ts",
           "target": "src/components/stagger/index.ts",
-          "sha256": "1eb35c2fa081d19df907c5193d40bc910bf672d39eb1b573a3e0b04d9e79ec29"
+          "sha256": "26cebce33110f4175ced0a208a7c435d3d02c4d1dc863b3c568da4bdfbf3e89e"
         },
         {
           "source": "LICENSE",
@@ -227,7 +227,7 @@
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
           "target": "src/components/word-reveal/timing.ts",
-          "sha256": "1e27405c82b550336a0a9762448f8d380250f89e10387779afb378af0708ab64"
+          "sha256": "0cbe65f262ee76f522829feaffc97ed115e982a9f0c7d319de184737f17f92b5"
         },
         {
           "source": "packages/frilcraft/src/motion/usePlayback.ts",
@@ -258,7 +258,7 @@
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
           "target": "src/components/metric-counter/timing.ts",
-          "sha256": "1e27405c82b550336a0a9762448f8d380250f89e10387779afb378af0708ab64"
+          "sha256": "0cbe65f262ee76f522829feaffc97ed115e982a9f0c7d319de184737f17f92b5"
         },
         {
           "source": "packages/frilcraft/src/motion/usePlayback.ts",
@@ -289,7 +289,7 @@
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
           "target": "src/components/trend-line/timing.ts",
-          "sha256": "1e27405c82b550336a0a9762448f8d380250f89e10387779afb378af0708ab64"
+          "sha256": "0cbe65f262ee76f522829feaffc97ed115e982a9f0c7d319de184737f17f92b5"
         },
         {
           "source": "packages/frilcraft/src/motion/usePlayback.ts",
@@ -320,7 +320,7 @@
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
           "target": "src/components/comparison-bars/timing.ts",
-          "sha256": "1e27405c82b550336a0a9762448f8d380250f89e10387779afb378af0708ab64"
+          "sha256": "0cbe65f262ee76f522829feaffc97ed115e982a9f0c7d319de184737f17f92b5"
         },
         {
           "source": "packages/frilcraft/src/motion/usePlayback.ts",
@@ -351,7 +351,7 @@
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
           "target": "src/components/scene-transition/timing.ts",
-          "sha256": "1e27405c82b550336a0a9762448f8d380250f89e10387779afb378af0708ab64"
+          "sha256": "0cbe65f262ee76f522829feaffc97ed115e982a9f0c7d319de184737f17f92b5"
         },
         {
           "source": "packages/frilcraft/src/motion/usePlayback.ts",
@@ -382,7 +382,7 @@
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
           "target": "src/components/progress-ring/timing.ts",
-          "sha256": "1e27405c82b550336a0a9762448f8d380250f89e10387779afb378af0708ab64"
+          "sha256": "0cbe65f262ee76f522829feaffc97ed115e982a9f0c7d319de184737f17f92b5"
         },
         {
           "source": "packages/frilcraft/src/motion/usePlayback.ts",
@@ -413,7 +413,7 @@
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
           "target": "src/components/focus-zoom/timing.ts",
-          "sha256": "1e27405c82b550336a0a9762448f8d380250f89e10387779afb378af0708ab64"
+          "sha256": "0cbe65f262ee76f522829feaffc97ed115e982a9f0c7d319de184737f17f92b5"
         },
         {
           "source": "packages/frilcraft/src/motion/usePlayback.ts",
@@ -444,7 +444,7 @@
         {
           "source": "packages/frilcraft/src/motion/timing.ts",
           "target": "src/components/cue-track/timing.ts",
-          "sha256": "1e27405c82b550336a0a9762448f8d380250f89e10387779afb378af0708ab64"
+          "sha256": "0cbe65f262ee76f522829feaffc97ed115e982a9f0c7d319de184737f17f92b5"
         },
         {
           "source": "packages/frilcraft/src/motion/usePlayback.ts",
