@@ -294,3 +294,29 @@ weight sampled again about 0.15 s earlier. The signed turn amount ranges from
 −1 to 1. Use the two hem angles around X, hem yaw around Y and bag roll and
 pitch around Z and X. Bag lift is a vertical offset in metres. Both helpers
 are pure and support frame seeking.
+
+### Object motion with an external clock
+
+The Animate and Stagger source entries export `objectMotionNames`, `objectPose`,
+`objectStyle` and `objectMotions`. Choose an entrance (stamp, glide, hinge, dock,
+unfold), a physical response (swing, recoil, compress, unlock), or sustained
+attention (inspect, drift, signal). Use a single pass for one-shot events.
+
+```tsx
+import { objectStyle } from "./components/animate";
+
+function Seal({ progress, reduce }: { progress: number; reduce: boolean }) {
+  return <span style={{ display: "inline-block", ...objectStyle("stamp", progress, reduce ? 0 : 1) }}>Approved</span>;
+}
+```
+
+Drive progress from 0 to 1. Intensity is in [0, 1]. For a canvas, multiply
+`objectPose` x/y by the object's width/height, rotate in degrees around the
+chosen origin, then apply scaleX, scaleY and opacity. Set intensity to zero for
+a stationary alternative. Each entry in `objectMotions` exposes contractVersion 1,
+componentId, render({progress, props: {intensity}}) and normalized cues. The
+stamp contact cue is 0.55. Compress and unlock have a peak cue at 0.5.
+
+On the Animate detail page, open **Compare object motions** to play and scrub
+the full set together. This example uses its own clock and leaves the main
+Animate example and its generated code unchanged.
