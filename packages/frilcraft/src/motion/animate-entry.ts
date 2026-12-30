@@ -1,6 +1,7 @@
 export { Animate } from "./Animate.js";
 export type { AnimateProps } from "./Animate.js";
 export {
+  groundedWalk, walkDrape, walkCycle,
   clampProgress,
   ease,
   easingCurves,
