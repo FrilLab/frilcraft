@@ -153,3 +153,71 @@ export function walkCycle(phase: number, weight = 1) {
     right: side(phase + Math.PI),
   };
 }
+
+/**
+ * A planted-foot gait for a +Y up, +Z forward biped. Segment lengths are
+ * vertical projections in the bind pose, with the knee slightly forward.
+ * Phase is distance divided by stride length times 2π. All angles are radians.
+ */
+export function groundedWalk(phase: number, weight = 1, {
+  upper = 0.42, lower = 0.412, bend = 0.014, stride = 1,
+  pivotLift = 0, pivotPhase = 0,
+} = {}) {
+  if (![phase, weight, upper, lower, bend, stride, pivotLift, pivotPhase].every(Number.isFinite) ||
+    Math.min(upper, lower, stride) <= 0 || bend < 0 || stride > (upper + lower) * 1.45) {
+    throw new RangeError("Invalid gait, leg dimensions or stride length");
+  }
+  const w = clampProgress(weight);
+  const pivot = clampProgress(pivotLift);
+  const height = upper + lower;
+  const a = Math.hypot(upper, bend);
+  const b = Math.hypot(lower, bend);
+  const restA = Math.atan2(bend, upper);
+  const restB = Math.atan2(bend, lower);
+  const sway = height * (-0.027 * Math.sin(phase) * w + 0.026 * Math.sin(pivotPhase) * pivot);
+  const drop = height * (0.009 * w + 0.006 * pivot) +
+    (stride * w) ** 2 / height * (0.026 + 0.008 * Math.cos(phase * 2));
+  const foot = (offset: number) => {
+    const p = phase + offset;
+    const u = p / (2 * Math.PI);
+    const step = u - Math.floor(u);
+    const s = Math.max(0, 2 * step - 1);
+    // Linear stance cancels forward travel. Hermite swing meets the same velocity.
+    const forward = stride * w * (0.25 - step + s * s * (3 - 2 * s));
+    const swing = Math.sin(Math.PI * s) ** 2;
+    const turn = Math.max(0, Math.sin(pivotPhase + offset)) ** 2 * pivot;
+    const pitch = 0.23 * Math.sin(2 * Math.PI * s) * swing * w;
+    const up = height * (0.086 * swing * w + 0.049 * turn);
+    const vertical = height - drop - up;
+    const down = Math.hypot(vertical, sway);
+    const c = (down ** 2 + forward ** 2 - a * a - b * b) / (2 * a * b);
+    const flex = Math.acos(Math.max(-1, Math.min(1, c)));
+    const hip = restA - Math.atan2(forward, down) - Math.atan2(b * Math.sin(flex), a + b * Math.cos(flex));
+    const knee = flex - restA - restB;
+    return {
+      hip, knee, ankle: pitch - hip - knee, roll: -Math.atan2(sway, vertical),
+      shoulder: (0.225 * Math.cos(p - 0.19) + 0.025) * w,
+      elbow: -0.14 - 0.115 * (0.5 - 0.5 * Math.cos(p - 0.52)) * w,
+    };
+  };
+  return {left: foot(0), right: foot(Math.PI), sway, drop, twist: -0.075 * Math.cos(phase - 0.24) * w};
+}
+
+/** Sample accessory follow-through from current and lagged gait samples. */
+export function walkDrape(phase: number, weight: number, lagPhase: number, lagWeight: number, turn = 0) {
+  if (![phase, weight, lagPhase, lagWeight, turn].every(Number.isFinite)) {
+    throw new RangeError("Drape inputs must be finite");
+  }
+  const w = clampProgress(weight);
+  const lag = clampProgress(lagWeight);
+  const yaw = Math.min(1, Math.max(-1, turn));
+  const sweep = 0.16 * Math.cos(lagPhase) * lag + 0.08 * Math.cos(phase) * w;
+  const trail = 0.046 * lag + 0.027 * Math.sin(2 * lagPhase) * lag + 0.043 * (lag - w);
+  return {
+    leftHem: trail - sweep, rightHem: trail + sweep,
+    hemYaw: -0.115 * yaw + 0.044 * Math.sin(lagPhase) * lag,
+    bagRoll: 0.065 * Math.sin(lagPhase - 0.5) * lag + 0.083 * yaw,
+    bagLift: (0.008 - 0.008 * Math.cos(2 * lagPhase)) * lag,
+    bagPitch: 0.066 * lag + 0.038 * Math.cos(lagPhase * 2) * lag + 0.09 * (lag - w),
+  };
+}

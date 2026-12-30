@@ -3,7 +3,7 @@ export type { StaggerProps } from "./Stagger.js";
 export { Animate } from "./Animate.js";
 export type { AnimateProps } from "./Animate.js";
 export {
-  walkCycle,
+  groundedWalk, walkDrape, walkCycle,
   clampProgress,
   ease,
   easingCurves,

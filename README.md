@@ -275,4 +275,18 @@ Before the first public npm release:
 FrilCraft is licensed under the [MIT License](LICENSE). Copyright (c) 2026 FrilLab. Copies and substantial portions must retain the copyright and permission notice.
 
 ### Walking a jointed figure
-The Animate timing source exports `walkCycle(phase, weight)`. For a Y-up character facing +Z, drive phase from distance in metres times 2π divided by stride length. Fade weight from 1 to 0 to stop. Apply left/right hip, knee, ankle, shoulder and elbow to local X rotations in radians. Subtract drop from pelvis height in metres and apply twist around Y and sway around Z. The default proportions assume 0.42 m leg segments. No clock or rendering dependency is required.
+The Animate timing source exports `walkCycle(phase, weight)`. For a Y-up character facing +Z, drive phase from distance in metres times 2π divided by stride length. Fade weight from 1 to 0 to stop. Apply left/right hip, knee, ankle, shoulder and elbow to local X rotations in radians. Subtract drop from pelvis height in metres and apply twist around Y and translate by sway along X. The default proportions assume 0.42 m leg segments. No clock or rendering dependency is required.
+
+For a rig with measurable leg lengths, use `groundedWalk(phase, weight, options)`.
+Advance phase by 2π per full stride in local units. During steady walking the
+support foot travels backward at the speed of the body. Defaults in metres are
+`upper: 0.42, lower: 0.412, bend: 0.014, stride: 1`. Measure the upper and lower
+vertical distances and knee forward offset at rest. Set `pivotPhase` and
+`pivotLift` for alternating steps while turning in place. Apply pelvis sway on
+X, subtract drop on Y, and twist the chest. Apply the leg's roll on the hip
+around Z before the X bend (ZXY), then undo it at the ankle (XZY).
+`walkDrape(phase, weight, lagPhase, lagWeight, turn)` takes the same phase and
+weight sampled again about 0.15 s earlier. The signed turn amount ranges from
+−1 to 1. Use the two hem angles around X, hem yaw around Y and bag roll and
+pitch around Z and X. Bag lift is a vertical offset in metres. Both helpers
+are pure and support frame seeking.
