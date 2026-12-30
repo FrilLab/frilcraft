@@ -319,3 +319,51 @@ function descriptor(name: ObjectMotion) {
 export const objectMotions = Object.fromEntries(
   objectMotionNames.map(name => [name, descriptor(name)]),
 ) as Record<ObjectMotion, ReturnType<typeof descriptor>>;
+
+/** Coordinate-free contact choreography. Map approach and travel onto separate local paths. */
+export const interactionNames = ["press", "slide", "hold", "hesitate", "handoff", "flick"] as const;
+export type Interaction = typeof interactionNames[number];
+
+function interactionPhases(name: Interaction) {
+  if (!interactionNames.includes(name)) throw new RangeError("Unknown interaction");
+  const contact = 0.32;
+  const release = name === "hold" ? 0.76 : name === "press" ? 0.46 : name === "flick" ? 0.49 : 0.68;
+  return name === "hesitate" ? { hover: contact, retreat: release } : { contact, release };
+}
+
+export function interactionAt(name: Interaction, progress: number) {
+  if (!Number.isFinite(progress)) throw new RangeError("Expected finite progress");
+  const p = clampProgress(progress);
+  const cues = interactionPhases(name);
+  const start = cues.contact ?? cues.hover;
+  const end = cues.release ?? cues.retreat;
+  const tween = (a: number, b: number) => ease(clampProgress((p - a) / (b - a)), "ease-in-out");
+  const approach = tween(0, start) - tween(end, 1);
+  const hover = name === "hesitate";
+  const pressure = hover ? 0 : tween(start, start + 0.05) - tween(end - 0.05, end);
+  const drag = name === "slide" || name === "handoff" || name === "flick";
+  const travel = drag ? tween(start, end) : 0;
+  const response = hover ? 0 : name === "hold" || name === "handoff" ? end : start;
+  return {
+    approach: hover ? approach * 0.83 : approach,
+    pressure, travel,
+    engaged: !hover && p >= start && p < end,
+    lift: name === "handoff" ? arc(travel) : 0,
+    // The content continues moving after the finger leaves the glass.
+    content: name === "flick" ? 1 - (1 - clampProgress((p - start) / (1 - start))) ** 3 : travel,
+    response: hover ? 0 : tween(response, response + 0.16),
+    ripple: hover ? 0 : arc(tween(response, response + 0.22)),
+  };
+}
+
+function interactionDescriptor(name: Interaction) {
+  const cues: Record<string, number> = {};
+  Object.assign(cues, interactionPhases(name));
+  return {
+    contractVersion: 1 as const, componentId: name, cues,
+    render: ({ progress }: { progress: number }) => interactionAt(name, progress),
+  };
+}
+export const interactionMotions = Object.fromEntries(
+  interactionNames.map(name => [name, interactionDescriptor(name)]),
+) as Record<Interaction, ReturnType<typeof interactionDescriptor>>;

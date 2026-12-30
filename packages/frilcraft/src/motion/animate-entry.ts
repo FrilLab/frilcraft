@@ -27,3 +27,4 @@ export type {
 export { usePlayback, useReducedMotion } from "./usePlayback.js";
 export type { Playback, PlaybackOptions } from "./usePlayback.js";
 export type { ObjectMotion, ObjectPose } from "./timing.js";
+export { interactionNames, interactionMotions, interactionAt, type Interaction } from "./timing.js";
