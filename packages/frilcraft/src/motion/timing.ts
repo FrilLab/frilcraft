@@ -123,3 +123,33 @@ export interface StaggerTiming {
 export function staggerDuration(count: number, { duration, interval }: StaggerTiming): number {
   return duration + interval * Math.max(0, count - 1);
 }
+
+/**
+ * Rigid-joint walk cycle in radians. +Y up, +Z forward, phase zero
+ * at left heel strike. Advance phase by 2π for each full stride.
+ */
+export function walkCycle(phase: number, weight = 1) {
+  if (!Number.isFinite(phase) || !Number.isFinite(weight)) {
+    throw new RangeError("Walk phase and weight must be finite");
+  }
+  const w = Math.min(1, Math.max(0, weight));
+  const side = (p: number) => {
+    const lift = Math.max(0, -Math.sin(p));
+    const knee = w * (0.09 + 0.67 * lift * lift);
+    const hip = -0.326 * Math.cos(p) * w - knee / 2;
+    return {
+      hip,
+      knee,
+      ankle: -(hip + knee) + 0.14 * lift * w,
+      shoulder: 0.225 * Math.cos(p) * w,
+      elbow: -0.15 - 0.1 * lift * w,
+    };
+  };
+  return {
+    drop: w * (0.023 + 0.021 * Math.cos(phase * 2)),
+    twist: 0.097 * Math.cos(phase) * w,
+    sway: 0.022 * Math.sin(phase) * w,
+    left: side(phase),
+    right: side(phase + Math.PI),
+  };
+}

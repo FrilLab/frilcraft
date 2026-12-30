@@ -273,3 +273,6 @@ Before the first public npm release:
 ## License
 
 FrilCraft is licensed under the [MIT License](LICENSE). Copyright (c) 2026 FrilLab. Copies and substantial portions must retain the copyright and permission notice.
+
+### Walking a jointed figure
+The Animate timing source exports `walkCycle(phase, weight)`. For a Y-up character facing +Z, drive phase from distance in metres times 2π divided by stride length. Fade weight from 1 to 0 to stop. Apply left/right hip, knee, ankle, shoulder and elbow to local X rotations in radians. Subtract drop from pelvis height in metres and apply twist around Y and sway around Z. The default proportions assume 0.42 m leg segments. No clock or rendering dependency is required.
