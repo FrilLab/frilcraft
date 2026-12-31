@@ -320,3 +320,30 @@ stamp contact cue is 0.55. Compress and unlock have a peak cue at 0.5.
 On the Animate detail page, open **Compare object motions** to play and scrub
 the full set together. This example uses its own clock and leaves the main
 Animate example and its generated code unchanged.
+
+### Coordinated interaction
+
+The Animate and Stagger entry points expose `interactionAt`, `interactionNames` and
+`interactionMotions`. The independent source copy works with any frame clock.
+
+```ts
+import { interactionAt } from "./components/animate/timing";
+const pose = interactionAt("handoff", progress);
+const objectX = startX + pose.travel * (endX - startX);
+const objectY = baseline - pose.lift * arcHeight;
+const pointerY = objectY + approachDistance * (1 - pose.approach);
+const receiverOpacity = pose.response;
+```
+
+Press reacts on contact. Hold waits for release. Slide follows a pointer.
+Handoff lifts an object on an arc and signals receipt. Flick separates finger
+travel from inertial content. Hesitate approaches and retreats without touching
+or triggering a response. Normalized channels include pressure and ripple.
+The descriptors expose contact and release (hover and retreat for hesitate).
+Use the final pose for reduced motion. Supply your own artwork and coordinates.
+
+For sequential delivery, use `relayAt(progress, legs, dwell)` from Animate or
+Stagger. A three-node route has two legs. Interpolate between nodes at
+`index` and `index + 1` using `travel`. Highlight the first `received`
+destinations, draw the payload while `inTransit` and use `settle` during
+the dwell at each node. These values work when seeking backwards too.
