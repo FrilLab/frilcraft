@@ -266,6 +266,21 @@ describe("motion", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  it("mounts the optional comparison on demand and releases its timeline", async () => {
+    const user = userEvent.setup();
+    openRoute("/components/animate");
+    const toggle = await screen.findByRole("button", { name: "Compare object motions" });
+    expect(screen.queryByLabelText("Object motion progress")).not.toBeInTheDocument();
+    await user.click(toggle);
+    const scrub = screen.getByLabelText("Object motion progress");
+    fireEvent.change(scrub, { target: { value: "55" } });
+    expect(scrub).toHaveValue("55");
+    expect(screen.getByText("stamp")).toBeInTheDocument();
+    expect(slider()).toHaveValue("100");
+    await user.click(toggle);
+    expect(scrub).not.toBeInTheDocument();
+  });
+
   it("opens at rest, scrubs to an exact point, plays, and pauses", async () => {
     const user = userEvent.setup();
     openRoute("/components/animate");

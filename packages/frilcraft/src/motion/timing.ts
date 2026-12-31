@@ -221,3 +221,101 @@ export function walkDrape(phase: number, weight: number, lagPhase: number, lagWe
     bagPitch: 0.066 * lag + 0.038 * Math.cos(lagPhase * 2) * lag + 0.09 * (lag - w),
   };
 }
+
+/** Move a marker between stops and hold at each destination, including the final stop. */
+export function stepTravel(progress: number, stops: number, dwell = 0.35): number {
+  if (!Number.isInteger(stops) || stops < 2 || !Number.isFinite(dwell) || dwell < 0 || dwell >= 1) {
+    throw new RangeError("Expected two or more stops and a dwell fraction in [0, 1)");
+  }
+  const phase = clampProgress(progress) * (stops - 1);
+  const index = Math.floor(phase);
+  return index + ease(Math.min(1, (phase - index) / (1 - dwell)), "ease-in-out");
+}
+
+/** Position and contact of a pointer that approaches, taps once and fades away. */
+export function tapAt(progress: number) {
+  const p = clampProgress(progress);
+  const arrival = ease(Math.min(1, p / 0.55), "smooth");
+  const contact = clampProgress((p - 0.55) / 0.45);
+  return {
+    arrival,
+    pressed: p >= 0.55 && p < 0.7,
+    ripple: ease(contact, "ease-out"),
+    opacity: Math.min(1, p * 8, (1 - p) * 5),
+  };
+}
+
+/** Local displacement in object widths/heights. Rotation is clockwise in degrees. */
+export interface ObjectPose {
+  x: number;
+  y: number;
+  rotation: number;
+  scaleX: number;
+  scaleY: number;
+  opacity: number;
+}
+
+const rest: ObjectPose = { x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1, opacity: 1 };
+type PoseCurve = (p: number) => Partial<ObjectPose>;
+const arc = (p: number) => Math.sin(Math.PI * p);
+const poses = {
+  // A single press, a short rebound, then contact with the surface.
+  stamp: p => {
+    const q = p < 0.55 ? 1 - (p / 0.55) ** 2 : 0;
+    const rebound = p < 0.55 ? 0 : arc((p - 0.55) / 0.45);
+    return { y: -0.36 * q - 0.04 * rebound, rotation: -12 * q,
+      scaleX: 1 + 0.24 * q, scaleY: 1 + 0.24 * q - 0.09 * rebound, opacity: clampProgress(p * 5) };
+  },
+  hinge: p => ({ scaleY: ease(p, "ease-out"), rotation: 8 * (1 - ease(p)) }),
+  swing: p => ({ rotation: 23 * Math.cos(3.5 * Math.PI * p) * (1 - p) ** 2 }),
+  glide: p => ({ x: -0.6 * (1 - ease(p)), y: -0.16 * arc(p), opacity: clampProgress(p * 4) }),
+  dock: p => ({ y: 0.44 * (1 - ease(p, "ease-in-out")), opacity: clampProgress(p * 3) }),
+  unfold: p => ({ scaleX: ease(p, "ease-out"), opacity: clampProgress(p * 4) }),
+  inspect: p => ({ x: -0.22 * arc(2 * p) * arc(p), y: -0.12 * arc(p), rotation: 9 * arc(p) }),
+  signal: p => ({ scaleX: 1 + 0.14 * arc(2 * p) ** 2, scaleY: 1 + 0.14 * arc(2 * p) ** 2 }),
+  unlock: p => ({ rotation: -48 * arc(p) ** 2, y: -0.15 * arc(p) ** 2 }),
+  drift: p => ({ x: 0.16 * arc(2 * p), y: -0.12 * arc(p), rotation: -9 * arc(2 * p) }),
+  recoil: p => ({ x: 0.12 * Math.sin(6 * Math.PI * p) * (1 - p) ** 2 }),
+  compress: p => ({ scaleX: 1 + 0.13 * arc(p), scaleY: 1 - 0.39 * arc(p), y: 0.1 * arc(p) }),
+} satisfies Record<string, PoseCurve>;
+
+export type ObjectMotion = keyof typeof poses;
+export const objectMotionNames = Object.freeze(Object.keys(poses) as ObjectMotion[]);
+
+/** Zero intensity or reduced motion returns a visible, stationary object. */
+export function objectPose(name: ObjectMotion, progress: number, intensity = 1): ObjectPose {
+  if (!Object.hasOwn(poses, name)) throw new RangeError("Unknown object motion");
+  if (!Number.isFinite(intensity) || intensity < 0 || intensity > 1) throw new RangeError("Expected intensity in [0, 1]");
+  const p = clampProgress(progress);
+  if (p === 1 || intensity === 0) return { ...rest };
+  const target = { ...rest, ...poses[name](p) };
+  const result = { ...rest };
+  for (const key of Object.keys(rest) as (keyof ObjectPose)[]) {
+    result[key] += (target[key] - rest[key]) * intensity;
+  }
+  return result;
+}
+
+export function objectStyle(name: ObjectMotion, progress: number, intensity = 1) {
+  const { x, y, rotation, scaleX, scaleY, opacity } = objectPose(name, progress, intensity);
+  const transform = `translate(${round(x * 100)}%, ${round(y * 100)}%) rotate(${round(rotation)}deg) scale(${round(scaleX)}, ${round(scaleY)})`;
+  return { transform, opacity };
+}
+
+/** Named, stateless motion descriptors for consumers with external clocks. */
+function descriptor(name: ObjectMotion) {
+  const cues: Record<string, number> = {};
+  if (name === "stamp") cues.contact = 0.55;
+  if (name === "compress" || name === "unlock") cues.peak = 0.5;
+  return {
+    contractVersion: 1 as const,
+    componentId: name,
+    cues,
+    render({ progress, props }: { progress: number; props: { intensity?: number } }) {
+      return objectPose(name, progress, props.intensity);
+    },
+  };
+}
+export const objectMotions = Object.fromEntries(
+  objectMotionNames.map(name => [name, descriptor(name)]),
+) as Record<ObjectMotion, ReturnType<typeof descriptor>>;
